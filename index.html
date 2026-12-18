@@ -70,9 +70,29 @@
   #menu .mrow { position:absolute; left:16px; right:16px; bottom:54px; display:flex; justify-content:space-between; align-items:flex-end; gap:14px; pointer-events:none; }
   #menu .mrow .card { margin:0; max-width:400px; pointer-events:auto; }
   #menu .hint { position:absolute; left:0; right:0; bottom:8px; margin:0; }
-  @media (max-width:860px), (max-height:520px) {
-    #menu .mrow { position:static; flex-direction:column; align-items:center; margin-top:12px; }
+  #bMute { position:absolute; right:14px; top:10px; margin:0; }
+  #menu > * { flex-shrink:0; }
+  /* Küçük görüş alanı (gömülü çerçeve, dizüstü, telefon): paneller akışa girer, menü kaydırılabilir, çakışma olmaz */
+  @media (max-width:1180px), (max-height:720px) {
+    #menu { padding:12px 12px 16px; }
+    #menu .mrow { position:static; flex-wrap:wrap; justify-content:center; align-items:flex-start; margin-top:12px; width:100%; pointer-events:auto; }
+    #menu .mrow .card { flex:1 1 340px; max-width:460px; }
     #menu .hint { position:static; margin-top:10px; }
+  }
+  @media (max-height:620px) {
+    #menu h1 { font-size:clamp(30px, min(8vw, 11vh), 84px); }
+    #menu h1 small { margin-top:4px; letter-spacing:4px; }
+    #menu .lore { display:none; }
+    #menu .stats { margin-top:6px; font-size:14px; }
+    #menu .stats b { font-size:22px; }
+    #menu .btn { margin-top:8px; padding:10px 24px; font-size:18px; }
+    #menu .btn.alt { font-size:14px; padding:8px 16px; }
+    #menu .card { font-size:13px; padding:8px 12px; }
+  }
+  @media (max-width:720px) {
+    #bMute { position:static; margin-top:10px; }
+    #menu .mrow .card { flex-basis:100%; }
+    #menu .lore { font-size:12px; }
   }
   #err { position:fixed; left:0; right:0; bottom:0; background:#a01030; color:#fff; font:13px Consolas,monospace; padding:8px; display:none; white-space:pre-wrap; z-index:9; }
 </style>
@@ -100,7 +120,7 @@
     <div class="card"><h3>GÖREVLER <small style="opacity:.7;letter-spacing:0">· her 3 görev rütbeyi ve skor çarpanını artırır</small></h3><div id="mMis"></div><h3 style="margin-top:8px">BAŞARIMLAR</h3><div id="mAch"></div></div>
     <div class="card"><h3>KOSTÜM</h3><div id="costumes"></div><h3 style="margin-top:10px">ATÖLYE</h3><div id="upgrades"></div></div>
   </div>
-  <button class="btn alt" id="bMute" style="position:absolute;right:14px;top:10px;margin:0">SES</button>
+  <button class="btn alt" id="bMute">SES</button>
   <div class="hint">← → şerit · ↑ / Boşluk zıpla · ↓ kay · P duraklat · M ses · F kare hızı<br>Dokunmatik: kaydır (sola, sağa, yukarı, aşağı)</div>
 </div>
 

@@ -5,7 +5,7 @@ sırtında koşar ve ışık tohumu toplar.
 
 A single-file 3D endless runner for the browser, built with three.js.
 
-**Oyna / Play:** https://furkiozknn.github.io/pirpir/
+**Oyna / Play:** https://furkiozknn.github.io/pirpir/ · [itch.io](https://furkiozknn.itch.io/pirpir)
 
 ## Kontroller
 
@@ -47,7 +47,10 @@ Hata ayıklama parametreleri: `?bot=1` (otomatik oynatıcı), `?fps=1` (kare hı
 
 ## Sürüm
 
-`v0.1.0`: ilk oynanabilir prototip. Sürümler [Releases](../../releases) sayfasında.
+- `v0.1.1`: küçük pencerelerde (960x540 ve altı) ana menü yerleşimi düzeltildi.
+- `v0.1.0`: ilk oynanabilir prototip.
+
+Sürüm etiketleri [Tags](../../tags) sayfasında.
 
 ## Lisans
 
