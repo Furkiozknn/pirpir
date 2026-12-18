@@ -43,10 +43,11 @@ Hata ayıklama parametreleri: `?bot=1` (otomatik oynatıcı), `?fps=1` (kare hı
 
 - `index.html`: oyunun tamamı (satır içi CSS ve JavaScript, derleme adımı yok)
 - `test/`: otomatik oynatıcı ve mantık testleri
-- `DURUM.md`: durum raporu, `DEGERLENDIRME.md`: oyuncu profilleriyle değerlendirme
+- `DURUM.md`: durum raporu, `DEGERLENDIRME.md`: oyuncu profilleriyle değerlendirme, `REKABET.md`: rakip incelemesi
 
 ## Sürüm
 
+- `v0.2.0`: oyun sonunda biriken ışığın neye yettiğini gösteren satır ve kostüm/atölye kısayolu; boşluğa düşüş de ilk hata affına girdi.
 - `v0.1.1`: küçük pencerelerde (960x540 ve altı) ana menü yerleşimi düzeltildi.
 - `v0.1.0`: ilk oynanabilir prototip.
 

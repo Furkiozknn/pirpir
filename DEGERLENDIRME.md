@@ -262,3 +262,19 @@ Bir gecelik tek dosyalık prototip için iyi; ticari türdeşlerin belirgin biç
 - `index.html` değiştirilmedi; öneri olarak bırakıldı.
 
 Gerçek insanın gerçek parayla nasıl davranacağı test edilemedi.
+
+## Rekabet incelemesi eki (18 Ara 2026, akşam)
+
+Ayrıntı `REKABET.md`. Bu değerlendirmenin "oynanmadı" diye geçen rakip satırları bu turda kaynağından okundu.
+Üç tarayıcı rakibi (Neon Runner, Neon Rooftop Runner 3D, Gaddar Runner) gerçek girdiyle oynandı.
+
+Değişen yerler:
+- **Ölçüt 5, zorluk dengesi:** boşluk da ilk hata affına girdi. 8 profilde boşluk ölümü 36 → 11; usta profil
+  değişmedi [ölçüm].
+- **Ölçüt 4, ilerleme:** oyun sonunda biriken ışığın neye yettiği ve kostüm/atölye kısayolu gösteriliyor.
+  - Gerçek girdili 5 dk oynayışta ilk koşudan sonra 503 ◆ boşta duruyordu [ölçüm].
+- **Ölçüt 10, performans:** "ileride" artık karşılaştırmalı ölçümle destekleniyor.
+  - Aynı makinede Pırpır 56-57 kare/sn, Neon Rooftop Runner 3D 6-15 kare/sn [ölçüm].
+- **Bölüm 8'e ek:** arayüz yalnız Türkçe; İngilizce seçenek önerildi (büyük iş).
+- Genel puan değişmedi (5,4) [yargı]: iki değişiklik küçük. Puanı yerinden oynatacak işler (içerik, dil, görsel)
+  büyük işler olarak önerildi.

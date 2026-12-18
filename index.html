@@ -52,6 +52,15 @@
   .mis { display:flex; justify-content:space-between; gap:12px; padding:3px 0; text-align:left; }
   .mis span:last-child { color:#ffe36a; white-space:nowrap; font-weight:800; }
   .mis.done { color:#7dffd9; }
+  #oShop { margin-top:8px; font-size:14px; font-weight:800; padding:6px 14px; border-radius:12px; background:rgba(255,227,106,.12); border:2px solid rgba(255,227,106,.35); max-width:520px; }
+  #oShop.can { pointer-events:auto; cursor:pointer; background:rgba(255,227,106,.22); border-color:#ffe36a; }
+  #oShop.can u { color:#ffe36a; }
+  #over { justify-content:safe center; }
+  @media (max-height:620px) {
+    #over h2 { font-size:32px; margin-bottom:2px; } #over .stats { margin-top:2px; } #over .stats b { font-size:22px; }
+    #over .card { margin-top:6px; padding:5px 14px; font-size:14px; } #over .btn { margin-top:6px; } #oShop { margin-top:5px; padding:3px 12px; font-size:13px; }
+  }
+  .card.flash { border-color:#ffe36a; box-shadow:0 0 0 3px rgba(255,227,106,.55), 0 0 26px rgba(255,227,106,.4); }
   .lore { margin-top:10px; font-size:14px; font-style:italic; opacity:.92; text-shadow:0 1px 4px rgba(0,0,0,.7); max-width:680px; }
   .stats { display:flex; gap:22px; justify-content:center; margin-top:10px; font-size:17px; font-weight:800; }
   .stats b { display:block; font-size:28px; color:#ffe36a; }
@@ -137,6 +146,7 @@
   <div class="stats"><div>SKOR<b id="oScore">0</b></div><div>MESAFE<b id="oDist">0</b></div><div>IŞIK<b id="oCoins">0</b></div></div>
   <div id="oBest" style="margin-top:8px;font-weight:800;color:#7dffd9"></div>
   <div id="oRun" style="margin-top:4px;font-size:14px;opacity:.9"></div>
+  <div id="oShop"></div>
   <div class="card"><h3>GÖREVLER</h3><div id="oMis"></div></div>
   <button class="btn" id="bAgain">TEKRAR KOŞ</button>
   <button class="btn alt" id="bMenu">ANA MENÜ</button>
@@ -571,6 +581,9 @@ Game.prototype.step = function (dt, act) {
     if (hit.type === 'gap') {
       if (safe) { /* üstünden süzülür */ }
       else if (this.shield) { this.shield = false; p.vy = K.JUMP_V * 1.15; p.ground = false; this.graceT = 0.5; this.ev('shieldbreak'); }
+      else if (this.stumbleT <= 0) { // denge yerindeyse boşluk da ilk hatayı affeder: son anda sıçrar, denge gider
+        p.vy = K.JUMP_V * 1.15; p.ground = false; this.graceT = 0.5; this.stumbleT = 10 + 8 * diffAt(p.s); this.combo = 0; this.run.stumbles++; this.ev('stumble', null, 'gap');
+      }
       else { this.falling = true; this.fallT = 0; p.ground = false; p.vy = -2; this.ev('fall'); return; }
     } else if (boosting) { hit.dead = true; hit.gone = true; this.run.smash++; this.score += 50; this.ev('smash', hit); this.mAdd('smash', 1); }
     else if (this.graceT > 0) { hit.dead = true; hit.gone = true; this.ev('smash', hit); }
@@ -1338,7 +1351,27 @@ function showOver() {
   if (game.dayKey && profile.dayRun) $('oBest').textContent += '   ·   Günün parkuru: ' + (game.dayBest ? 'yeni günlük en iyi! ' : 'en iyi ') + profile.dayRun.best.toLocaleString('tr-TR') + ' (' + profile.dayRun.tries + '. deneme)';
   $('oRun').textContent = 'En iyi kombo ' + game.bestCombo + '  ·  Kıl payı ' + game.run.near + '  ·  Güçlendirme ' + game.run.powers + '  ·  Sendeleme ' + game.run.stumbles;
   $('oMis').innerHTML = misHtml(profile.missions, profile.daily);
+  const sh = shopNote(), se = $('oShop');
+  se.innerHTML = sh.html; se.style.display = sh.html ? '' : 'none'; se.classList.toggle('can', sh.can);
   setState('over');
+}
+// Oyun sonunda biriken ışığın neye yettiğini söyler; yetiyorsa tıklayınca kostüm ve atölye paneline götürür.
+function shopNote() {
+  const w = profile.wallet, opts = [];
+  for (const c of C.COSTUMES) if (!c.secret && profile.owned.indexOf(c.id) < 0) opts.push({ n: c.name + ' kostümü', cost: c.cost, cos: true });
+  for (const k in C.UPG) { const lv = profile.up[k] || 0; if (lv < C.UP_MAX) opts.push({ n: C.UPG[k].name + ' ' + (lv + 1) + '. seviye', cost: C.upCost(lv) }); }
+  if (!opts.length) return { html: '', can: false };
+  opts.sort((a, b) => a.cost - b.cost);
+  const can = opts.filter(o => o.cost <= w), fmt = n => n.toLocaleString('tr-TR');
+  if (!can.length) return { can: false, html: `Sonraki ödül: ${opts[0].n} · ${fmt(opts[0].cost)} ◆ (sende ${fmt(w)})` };
+  const ex = can.filter(o => o.cos).pop() || can[0];
+  return { can: true, html: `${fmt(w)} ◆ yetiyor: ${ex.n}${can.length > 1 ? ' +' + (can.length - 1) : ''} · <u>KOSTÜM VE ATÖLYE ›</u>` };
+}
+function openShop() {
+  if (!$('oShop').classList.contains('can')) return;
+  auInit(); sfx('ui'); toMenu();
+  const cd = $('costumes').closest('.card'); cd.classList.add('flash'); cd.scrollIntoView({ block: 'nearest' });
+  setTimeout(() => cd.classList.remove('flash'), 2200);
 }
 
 /* ---------- İlk koşularda öğretici ipuçları ---------- */
@@ -1383,7 +1416,7 @@ function handleEvents() {
       case 'mission': if (!demo) { toast('GÖREV TAMAM: ' + e.a + '  +' + e.b + ' ◆'); sfx('mission'); save(); } break;
       case 'boostend': if (!demo) sfx('boostend'); break;
       case 'stumble': fx.shake = 0.75; if (e.a) { posAt(e.a.s, e.a.type === 'mover' ? C.moverX(e.a, p.t) : e.a.lane * K.LANE_W, 1, _p); emit(_p, 26, OBCOL[e.a.type] || 0xffffff, 10, 0.6, 0.9, 14, 4); }
-        if (!demo) { pop('SENDELEDİN!  Denge ' + Math.round(game.stumbleT) + ' sn sonra döner'); sfx('smash'); sfx('land'); } break;
+        if (!demo) { pop((e.b === 'gap' ? 'SON ANDA SIÇRADIN!' : 'SENDELEDİN!') + '  Denge ' + Math.round(game.stumbleT) + ' sn sonra döner'); sfx('smash'); sfx('land'); } break;
       case 'balance': if (!demo && state === 'play') sfx('ui'); break;
       case 'hit': fx.shake = 0.9; posAt(p.s + 0.6, p.x, 0.9, _p); emit(_p, 34, 0xffffff, 9, 0.7, 0.9, 12, 3); if (!demo) sfx('hit'); break;
       case 'fall': if (!demo) sfx('fall'); break;
@@ -1429,7 +1462,7 @@ canvas.addEventListener('pointerup', () => { if (tStart && !tStart.done && perfo
 canvas.addEventListener('pointercancel', () => { tStart = null; });
 $('bStart').onclick = () => startRun(false); $('bDaily').onclick = () => startRun(true); $('bAgain').onclick = () => startRun();
 $('bResume').onclick = togglePause; $('pbtn').onclick = togglePause;
-$('bQuit').onclick = toMenu; $('bMenu').onclick = toMenu;
+$('bQuit').onclick = toMenu; $('bMenu').onclick = toMenu; $('oShop').onclick = openShop;
 $('bMute').onclick = $('bMute2').onclick = () => { auInit(); toggleMute(); }; muteLabel();
 document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play' && !BOT) setState('pause'); });
 

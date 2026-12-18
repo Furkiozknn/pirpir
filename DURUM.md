@@ -13,6 +13,18 @@ Son yedek: `D:\Claude Code\oyunlar\_yedek\sonsuz-kosu_20261218-064325_degerlendi
 `_ortak\yedekle.ps1` ile doğrulandı; bu satır yedekten sonra eklendi, gerisi yedekle aynı). Değerlendirme öncesi
 yedek: `sonsuz-kosu_20261217-235027_degerlendirme-oncesi.zip`.
 
+## Rekabet incelemesi (18 Aralık 2026, akşam)
+
+Ayrıntı `REKABET.md`. 7 rakip incelendi, 3'ü tarayıcıda gerçek girdiyle oynandı. Yayındaki sürüm gerçek tuş ve fare
+olaylarıyla 5 dk oynatıldı. İki değişiklik yapıldı:
+- Oyun sonu ekranında ışığın neye yettiğini gösteren satır (`#oShop`). Tıklanınca kostüm ve atölye paneli açılır.
+- Boşluk da "ilk hata affı"na girdi: denge yerindeyse düşen oyuncu sıçrar ve denge gider. 8 profilde boşluk ölümü
+  36 → 11, usta profil değişmedi.
+
+Yedek: `_yedek\sonsuz-kosu_20261218-163755_rekabet-oncesi.zip`. Önerilen sürüm **v0.2.0**.
+README sürüm notu önerisi: "v0.2.0: oyun sonunda harcanabilir ödül ve kostüm/atölye kısayolu; boşluğa düşüş de ilk
+hata affına girdi."
+
 ## Nasıl çalıştırılır
 
 ```powershell
@@ -55,7 +67,7 @@ parlayan süsler). Ara sıra canlı kükrüyor: parkur daha güçlü dalgalanıy
 - Boşluklar (uyarı direkleriyle) ve yuvarlanan kirpi top.
 - Virajlı ve inişli çıkışlı prosedürel parkur. Her zaman geçilebilir olduğu testle kanıtlı.
 - İlk 260 m alıştırma bölümü.
-- Sendeleme: ilk çarpma affediliyor, denge 10-18 sn'de geri geliyor.
+- Sendeleme: ilk çarpma affediliyor (boşluğa düşüş dahil: son anda sıçrar), denge 10-18 sn'de geri geliyor.
 
 **Toplama ve puan:**
 - Işık toplama ve nadir mücevher (+10).
@@ -88,7 +100,7 @@ parlayan süsler). Ara sıra canlı kükrüyor: parkur daha güçlü dalgalanıy
 - Gökyüzü shader'ı (yıldız, kutup ışığı) ve köpüklü düşük poligon deniz.
 - Kayalar, bulutlar, ufuk kıvrımları.
 - WebAudio ile prosedürel ses efektleri; bölgeye göre akor ve tını, hıza göre tempo değiştiren müzik.
-- Ana menü (arkada demo koşusu), oyun sonu ekranı (koşu özetiyle), öğretici ipuçları.
+- Ana menü (arkada demo koşusu), oyun sonu ekranı (koşu özeti ve harcanabilir ödül satırıyla), öğretici ipuçları.
 - Kare hızı göstergesi ve otomatik çözünürlük ölçekleme.
 
 ## Testler
@@ -108,6 +120,9 @@ parlayan süsler). Ara sıra canlı kükrüyor: parkur daha güçlü dalgalanıy
   Konsol hatalarını, ekran görüntüsünü ve `window.__stats` değerlerini toplar; zamanlı adımlar çalıştırır.
   Görüntüler `test/out/` altına yazılır.
 - `node test/kilit.mjs` ve `python test/yedekle.py`: ortak kilit ve yedek betiklerinin Node/Python eşdeğerleri.
+- `node test/gercek-girdi.mjs --url ... --driver test/surucu-*.js`: oyunun bot kipini kullanmadan gerçek CDP tuş/fare
+  olaylarıyla oynatır. Sürücüler: `surucu-pirpir.js` (insan modeli), `surucu-dogrula.js` (oyun sonu satırı),
+  `surucu-rakip.js` (rakip oyunlar).
 
 ### Ölçümler (bu makinede, başsız Edge, ANGLE / Intel UHD / Direct3D11, 1280×720)
 
@@ -148,6 +163,7 @@ parlayan süsler). Ara sıra canlı kükrüyor: parkur daha güçlü dalgalanıy
 - Modeller ilkel geometri birleşimi; doku ve el yapımı animasyon yok.
 - İçerik: tek karakter, 4 engel türü, 3 bölge. Araç, patron ve ara bölüm yok.
 - Anlatı çok az. Hayaletle yarış, sıralama tablosu, seri ödülü ve ayarlar ekranı yok.
+- Yalnız Türkçe; itch.io kitlesi için İngilizce seçenek önerildi (büyük iş, `REKABET.md`).
 - Çevrimdışı çalışmıyor (three.js CDN'den gelir).
 
 ## Test edilemeyenler

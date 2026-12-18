@@ -124,6 +124,14 @@ function runBot(seed, km, cfg, noPower) {
   const g3 = new C.Game(4, pr2), bot3 = new C.Bot({}); let rec = false;
   while (!g3.over && g3.dist() < 200) { g3.step(K.DT, bot3.act(g3)); if (g3.events.some(e => e.type === 'record')) rec = true; g3.events.length = 0; }
   ok(rec, 'rekor mesafesi geçilince olay gelmedi');
+  // boşluk: denge yerindeyse ilk düşüş affedilir (sıçrar, denge gider), denge yokken ölür
+  const gg = new C.Game(9, C.defaultProfile()), mine = new Set();
+  const addGap = s => { const o = gg.world.addOb('gap', s, 0); o.len = 6; mine.add(o); };
+  const runTo = s => { while (!gg.over && gg.p.s < s) { gg.world.obs = gg.world.obs.filter(o => mine.has(o)); gg.step(K.DT, 0); } };
+  addGap(gg.p.s + 30); runTo(gg.p.s + 50);
+  ok(!gg.over && gg.run.stumbles === 1 && gg.stumbleT > 0, 'denge yerindeyken boşluk affedilmedi');
+  addGap(gg.p.s + 20); runTo(gg.p.s + 40);
+  ok(gg.over && gg.reason === 'gap', 'denge yokken boşluk öldürmedi');
 }
 
 console.log(`${fails === 0 ? 'TÜM TESTLER GEÇTİ' : fails + ' HATA'}  (${((Date.now() - t0) / 1000).toFixed(1)} sn)`);
