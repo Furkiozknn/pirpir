@@ -63,6 +63,7 @@ try {
       }
       while (si < steps.length && (Date.now() - t0) / 1000 >= steps[si].t) { const st = steps[si++];
         if (st.js.startsWith('CDP:')) { const sp = st.js.indexOf(' '); await send(st.js.slice(4, sp), JSON.parse(st.js.slice(sp + 1))); console.log(`adım ${st.t}sn: ${st.js.slice(0, 120)}`); }
+        else if (st.js.startsWith('PNG:')) { const r = await send('Page.captureScreenshot', { format: 'png' }); const f = st.js.slice(4); fs.writeFileSync(f, Buffer.from(r.data, 'base64')); console.log(`adım ${st.t}sn: png ${f}`); }
         else if (st.js.startsWith('SHOT:')) { const r = await send('Page.captureScreenshot', { format: 'jpeg', quality: 80 }); const f = `${out}-${st.js.slice(5)}.jpg`; fs.writeFileSync(f, Buffer.from(r.data, 'base64')); console.log(`adım ${st.t}sn: görüntü ${f}`); }
         else console.log(`adım ${st.t}sn: ${String(await ev(st.js)).slice(0, 300)}`); }
       await sleep(40);
