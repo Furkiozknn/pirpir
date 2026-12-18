@@ -1,0 +1,8 @@
+geçilebilirlik (paylı bot, güçlendirmesiz): 10 tohum × 12 km, ölen 0
+TÜM TESTLER GEÇTİ  (96.4 sn)
+acemi: {"kosu":20,"ilkKosuM":55,"ortancaM":142,"enIyiM":747,"ortancaSn":11,"toplamDk":4.7,"kosuBasiIsik":21,"toplamIsik":570,"isikDk":121,"gorevTamam":3,"gunluk":false,"kilPayi":1,"guc":3,"olum":{"full":5,"low":8,"high":5,"gap":2},"kostum":{"gece":{"kosu":12,"dk":2.6}},"rekor":1949}
+sıradan: {"kosu":20,"ilkKosuM":117,"ortancaM":272,"enIyiM":3382,"ortancaSn":20,"toplamDk":12.3,"kosuBasiIsik":139,"toplamIsik":3774,"isikDk":306,"gorevTamam":10,"gunluk":true,"kilPayi":0,"guc":10,"olum":{"high":6,"low":10,"gap":4},"kostum":{"gece":{"kosu":2,"dk":0.8},"kor":{"kosu":5,"dk":4.8},"mor":{"kosu":10,"dk":8.4}},"rekor":55361}
+hırslı: {"kosu":20,"ilkKosuM":2597,"ortancaM":8893,"enIyiM":12000,"ortancaSn":398,"toplamDk":114.8,"kosuBasiIsik":1951,"toplamIsik":45520,"isikDk":397,"gorevTamam":36,"gunluk":true,"kilPayi":50,"guc":157,"olum":{"gap":2,"sınır":7,"full":5,"low":2,"high":4},"kostum":{"gece":{"kosu":1,"dk":2.5},"kor":{"kosu":1,"dk":2.5},"mor":{"kosu":2,"dk":10.8}},"rekor":545315}
+gösterişçi (geç kaçan): {"kosu":20,"ilkKosuM":409,"ortancaM":2610,"enIyiM":8000,"ortancaSn":150,"toplamDk":51.6,"kosuBasiIsik":420,"toplamIsik":11072,"isikDk":214,"gorevTamam":21,"gunluk":true,"kilPayi":16,"guc":63,"olum":{"high":4,"full":9,"sınır":1,"gap":2,"low":4},"kostum":{"gece":{"kosu":3,"dk":1.7},"kor":{"kosu":4,"dk":7},"mor":{"kosu":5,"dk":13}},"rekor":66103}
+
+[exited with code 0]

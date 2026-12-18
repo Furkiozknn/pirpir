@@ -1,0 +1,181 @@
+# Pırpır: Dalgasırtı Koşusu — Durum
+
+Tarayıcıda çalışan 3D sonsuz koşu prototipi. Tek dosya: `index.html` (satır içi CSS + JS, derleme yok).
+three.js 0.160.0, sürümü sabit importmap ile jsdelivr CDN'inden yüklenir (internet gerekir; CDN erişimi doğrulandı).
+
+Son güncelleme: 18 Aralık 2026 sabahı. **Tahmini tamamlanma: %85.** 1-5. aşamaların hepsi var ve doğrulandı.
+Değerlendirme süreci (3 tur) tamamlandı. Kalan %15: içerik derinliği, görsel kalite, anlatı, geç oyun zorluğu.
+
+Değerlendirme: `_ortak\DEGERLENDIRME.md` süreci 17-18 Aralık 2026'da uygulandı, sonuç `DEGERLENDIRME.md`
+(genel puan 5,4/10, yargıya dayalı).
+
+Son yedek: `D:\Claude Code\oyunlar\_yedek\sonsuz-kosu_20261218-064325_degerlendirme-sonrasi.zip` (72 dosya,
+`_ortak\yedekle.ps1` ile doğrulandı; bu satır yedekten sonra eklendi, gerisi yedekle aynı). Değerlendirme öncesi
+yedek: `sonsuz-kosu_20261217-235027_degerlendirme-oncesi.zip`.
+
+## Nasıl çalıştırılır
+
+```powershell
+cd "D:\Claude Code\oyunlar\sonsuz-kosu"
+python -m http.server 8101
+```
+
+Sonra tarayıcıda `http://localhost:8101/` adresini aç.
+
+- **Klavye:**
+  - ← → (A/D): şerit değiştir
+  - ↑ / W / Boşluk: zıpla
+  - ↓ / S: kay (havadayken hızlı iniş)
+  - P / Esc: duraklat
+  - M: ses
+  - F: kare hızı göstergesi
+  - Enter / Boşluk: menüden ya da oyun sonundan başlat
+- **Dokunmatik / fare:** kaydır (sola, sağa, yukarı, aşağı); kısa dokunuş zıplar.
+- **Hata ayıklama parametreleri:**
+  - `?bot=1`: otomatik oynatıcı, ayrı kayıt anahtarı kullanır
+  - `&profil=acemi|siradan|hirsli|gosteris`: oyuncu modeli
+  - `?fps=1`, `?seed=N`, `?start=METRE` (ileriden başla), `?theme=0|1|2`
+  - `?aa=0`: kenar yumuşatma kapalı
+  - `?scale=sabit`, `?ses=1`
+
+## Tema ve dünya (özgün)
+
+Pırpır, başında fener taşıyan küçük bir fener kuşu. Okyanusun üstünde kıvrılarak süzülen dev canlı Dalgasırtı'nın
+sırtında koşup ışık tohumu topluyor. Parkur canlının omurga halkalarından oluşuyor: gerçek zamanlı dalgalanıyor, virajda
+yatıyor, yüzgeçlerini çırpıyor, ufukta gövdesinin başka kıvrımları sudan çıkıyor. Boşluklarda canlı suya dalıyor. Üç
+bölge 800 m'de bir yumuşak geçişle değişiyor: Şafak Körfezi, Günbatımı Akıntısı, Kutup Gecesi (yıldız, kutup ışığı,
+parlayan süsler). Ara sıra canlı kükrüyor: parkur daha güçlü dalgalanıyor ve ışık yağmuru başlıyor.
+
+## Çalışan özellikler (hepsi çalıştırılarak doğrulandı)
+
+**Oynanış:**
+- Üç şerit, zıplama, kayma ve havada hızlı iniş; zıplama ve kayma tamponu.
+- Hız 13 → 29 m/sn'ye çıkıyor, 5 km'den sonra 34'e kadar tırmanıyor.
+- Üç sabit engel: diken (zıpla), kemer (kay), kristal (şerit değiştir).
+- Boşluklar (uyarı direkleriyle) ve yuvarlanan kirpi top.
+- Virajlı ve inişli çıkışlı prosedürel parkur. Her zaman geçilebilir olduğu testle kanıtlı.
+- İlk 260 m alıştırma bölümü.
+- Sendeleme: ilk çarpma affediliyor, denge 10-18 sn'de geri geliyor.
+
+**Toplama ve puan:**
+- Işık toplama ve nadir mücevher (+10).
+- Dört güçlendirme: mıknatıs, kalkan (boşlukta geri sektirir), çift puan, hız patlaması (engel parçalar, boşluk
+  üstünden uçurur).
+- Kombo çarpanı (×5'e kadar) ve kıl payı bonusu (son anda kaçış).
+- Işık yağmuru olayı ve 500 m kilometre taşları.
+
+**İlerleme:**
+- 3 dönen görev ve günlük görev.
+- Rütbe: her 3 görev skor çarpanını +0,2 artırır.
+- 9 başarım.
+- Harcanabilir ışık cüzdanı.
+- 5 kostüm (1'i gizli, başarımla açılır, ipucu gösterilir).
+- Atölye: mıknatıs, çift puan ve hız patlaması süresi, 5'er seviye.
+
+**Üstünlük özellikleri:**
+- Rekor kapısı: önceki en uzak mesafen parkurda parlayan bir kapı olarak duruyor.
+- Günün Parkuru: herkese aynı, tarihe bağlı parkur; günlük en iyi ve deneme sayısı tutuluyor.
+
+**Kayıt ve arayüz:**
+- `localStorage` kaydı; bozuk ya da eksik kayıt tür tür onarılıyor.
+- Duraklatma (P, düğme, sekme gizlenince otomatik), ses düğmesi.
+- Dar ve geniş ekran yerleşimi.
+
+**Cila:**
+- Karakter animasyonu kodla: koşu, zıplama, kayma, düşme, devrilme; atkı, fener ve kanat hareketi.
+- Kamera sarsıntısı, şerit değiştirirken yatma, hıza bağlı görüş açısı.
+- Parçacıklar, fener halesi, gölge lekesi.
+- Gökyüzü shader'ı (yıldız, kutup ışığı) ve köpüklü düşük poligon deniz.
+- Kayalar, bulutlar, ufuk kıvrımları.
+- WebAudio ile prosedürel ses efektleri; bölgeye göre akor ve tını, hıza göre tempo değiştiren müzik.
+- Ana menü (arkada demo koşusu), oyun sonu ekranı (koşu özetiyle), öğretici ipuçları.
+- Kare hızı göstergesi ve otomatik çözünürlük ölçekleme.
+
+## Testler
+
+`test/` klasöründe:
+
+- `node test/core.test.mjs`: çekirdek mantık (pencere açmaz); `index.html` içindeki `<script id="core">` bloğunu
+  ayıklar. Kapsadıkları:
+  - yol sınırları, üretim değişmezleri, belirlenimcilik
+  - geçilebilirlik
+  - tam oyun
+  - kayıt, satın alma, 8 bozuk kayıt türü
+  - Günün Parkuru, rekor kapısı
+- `node test/profil-sim.mjs`: sekiz oyuncu profilinin hızlandırılmış simülasyonu (sonuçlar `test/sonuc/`).
+- `node test/tavan.mjs`: usta modelin sınırsız koşuda ulaştığı tavan.
+- `sh test/kilitli.sh --url ... [--stepsfile adimlar-*.json]`: ortak kilidi alıp başsız Edge'i CDP ile sürer.
+  Konsol hatalarını, ekran görüntüsünü ve `window.__stats` değerlerini toplar; zamanlı adımlar çalıştırır.
+  Görüntüler `test/out/` altına yazılır.
+- `node test/kilit.mjs` ve `python test/yedekle.py`: ortak kilit ve yedek betiklerinin Node/Python eşdeğerleri.
+
+### Ölçümler (bu makinede, başsız Edge, ANGLE / Intel UHD / Direct3D11, 1280×720)
+
+| Ölçüm | Sonuç |
+|---|---|
+| Çekirdek testleri | Tümü geçti (82 sn) |
+| Geçilebilirlik | 10 tohum × 12 km; çarpışma kutusu 0,35 m şişirilmiş, 0,2 sn'de tek hamle yapabilen bot: **0 ölüm** |
+| Tarayıcıda kesintisiz bot koşusu | **4 dakika, 4747 m, 0 ölüm, 0 konsol hatası** |
+| Kare hızı | **60 kare/sn** (en düşük saniye 57; 14.363 karede 40 ms'yi aşan 2 kare) |
+| Bellek (JS yığını) | 7,2-12,4 MB arasında iniş çıkış, sürekli artış yok |
+| Çizim yükü | ~43 çizim çağrısı, ~29.000 üçgen, ölçek 1,0, kenar yumuşatma açık |
+| Usta model tavanı (Node) | 4 koşunun 3'ü 40 km sınırına ulaştı (34 m/sn), 1'i 12,4 km'de boşlukta |
+| Klavye, dokunma, duraklatma, ses düğmesi | Betikle doğrulandı (dokunma sentetik işaretçi olayıyla) |
+| Bozuk kayıt | Bozuk JSON, yanlış türler, `null`: üçünde de menü hatasız açıldı |
+| Pencere boyutu | 600×900 ve 1600×520'ye anlık geçiş: tuval doğru boyutlandı, hata yok |
+| Art arda tıklama / tuş yağmuru | 25 başlat, 21 duraklat, 40 tuş, 15 tekrar: hata yok |
+| Ses | Bağlam çalışıyor, sıralayıcı ilerliyor, çıkış RMS ort. 0,033 (kulakla dinlenmedi) |
+
+İncelenen ekran görüntüleri:
+- menü (geniş ve dar)
+- üç tema
+- oyun sonu
+- boşluk, rekor kapısı, ışık yağmuru, kalkan ve mıknatıs
+- dar ve geniş oyun ekranı
+
+## Başarısız olan / sorunlu
+
+- `_ortak\kilit.ps1` ve `yedekle.ps1` bu makinede doğrudan çalışmıyor (PowerShell betik ilkesi). Kilit için aynı
+  protokolü uygulayan `test/kilit.mjs` kullanıldı (aynı klasör, sahip dosyası, eşikler). Yedek, ortak yönergenin izin
+  verdiği gibi yalnız o çağrı için `-ExecutionPolicy Bypass` ile alındı.
+- Uygulamanın yerleşik tarayıcı araçları bu oturumda yoktu. Doğrulama kurulu Microsoft Edge'in başsız kipiyle yapıldı
+  (geçici profil, iş bitince kapatıldı ve silindi). Ekran kartı gerçek donanım.
+
+## Bekleyen / eksik
+
+- Geç oyun zorluğu: usta model 34 m/sn'de 40 km gidebiliyor; yeni geç oyun dizilimleri gerek.
+- Sıradan ve acemi modellerde koşuların üçte biri ile yarısı 30 sn'den kısa; oyuncuya göre ayarlanan zorluk yok.
+- Modeller ilkel geometri birleşimi; doku ve el yapımı animasyon yok.
+- İçerik: tek karakter, 4 engel türü, 3 bölge. Araç, patron ve ara bölüm yok.
+- Anlatı çok az. Hayaletle yarış, sıralama tablosu, seri ödülü ve ayarlar ekranı yok.
+- Çevrimdışı çalışmıyor (three.js CDN'den gelir).
+
+## Test edilemeyenler
+
+- Sesin kulağa nasıl geldiği.
+- Gerçek dokunmatik cihaz ve gerçek telefon performansı; Chromium dışı tarayıcılar.
+- Gerçek insanların eğlenip eğlenmediği. Zorluk ve profiller bot modelleriyle ölçüldü; bot insan değildir.
+- Görünür pencerede kare hızı (başsız Edge aynı ekran kartını kullanıyor ama pencere bileşimi yok).
+
+## Varsayımlar
+
+- Bot modellerindeki dikkatsizlik oranları insan hatasının kaba bir taklidi. Sıradan model ortanca ~80-90 sn
+  koşacak biçimde seçildi; gerçek oyuncu verisi yok.
+- Günün Parkuru tarihi oyuncunun yerel saatine göre belirleniyor; farklı saat dilimlerindeki oyuncular gün dönümünde
+  farklı parkur görebilir.
+- "Herkese aynı parkur" yalnız aynı oyun sürümünde geçerli; üretim kodu değişirse parkur da değişir.
+
+## Referans türe yakınlık (dürüst değerlendirme)
+
+Paylaşımdaki türün ana hatları karşılanıyor:
+- karakterin arkasından üçüncü şahıs kamera
+- okyanusun üstünde kıvrılan dev bir canlının sırtında üç şeritli koşu
+- jeton toplama, engel ve boşluklardan kaçış
+- stilize ve çok renkli görünüm
+- tek HTML dosyası
+
+Mekanik sayısı paylaşımdaki "18"i geçiyor (~30). Kıvrılan, dalgalanan, virajda yatan, boşlukta suya dalan canlı
+parkur bu oyunun en güçlü ve en özgün yanı. Bu makinede 60 kare/sn akıyor.
+
+Geride kalan yanlar görsel zenginlik (doku, karakter modeli ve animasyon kalitesi) ve içerik çeşitliliği. Ticari
+türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü ise eksiksiz ve test edilmiş durumda.

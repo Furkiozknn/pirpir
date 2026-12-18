@@ -1,0 +1,4 @@
+[
+ {"t": 1.5, "js": "window.__iv = setInterval(() => { const g = __game(); if (g.inFest && g.world.marks[0] && g.p.s > g.world.marks[0].s + 30 && __stats.state === 'play') { dispatchEvent(new KeyboardEvent('keydown', {code: 'KeyP'})); document.getElementById('pause').style.display = 'none'; clearInterval(__iv); } }, 16); 'bekleniyor'"},
+ {"t": 40, "js": "JSON.stringify({durum: __stats.state, mesafe: __stats.dist, fest: __game().profile.fest, mucevher: __game().profile.gems, isik: __game().coins})"}
+]

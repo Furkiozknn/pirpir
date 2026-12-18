@@ -1,0 +1,4 @@
+koşu 1: 40000 m, 21.9 dk, hız 34.0 m/sn, skor 967386, sendeleme 1, bitiş: sınır
+koşu 2: 12396 m, 8.4 dk, hız 31.0 m/sn, skor 237494, sendeleme 1, bitiş: gap
+koşu 3: 40000 m, 21.7 dk, hız 34.0 m/sn, skor 1001195, sendeleme 0, bitiş: sınır
+koşu 4: 40000 m, 21.7 dk, hız 34.0 m/sn, skor 998920, sendeleme 1, bitiş: sınır

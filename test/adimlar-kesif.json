@@ -1,0 +1,15 @@
+[
+ {"t": 1.6, "js": "localStorage.setItem('pirpir_profil_v1', JSON.stringify(Object.assign(Core.defaultProfile(), {wallet: 2000}))); location.reload(); 'profil kuruldu'"},
+ {"t": 4.0, "js": "document.querySelectorAll('.cos')[1].click(); document.querySelectorAll('.upg')[0].click(); document.querySelectorAll('.upg')[2].click(); (p => JSON.stringify({cuzdan: p.wallet, kostum: p.costume, sahip: p.owned, yukseltme: p.up}))(JSON.parse(localStorage.getItem('pirpir_profil_v1')))"},
+ {"t": 5.0, "js": "document.getElementById('bStart').click(); __stats.state"},
+ {"t": 5.6, "js": "(() => { const c = document.getElementById('gl'), f = (t, x, y) => c.dispatchEvent(new PointerEvent(t, {clientX: x, clientY: y, bubbles: true})); f('pointerdown', 400, 400); f('pointermove', 470, 405); f('pointerup', 470, 405); return 'sağa kaydırıldı'; })()"},
+ {"t": 5.9, "js": "'şerit=' + __game().p.lane"},
+ {"t": 6.1, "js": "(() => { const c = document.getElementById('gl'), f = (t, x, y) => c.dispatchEvent(new PointerEvent(t, {clientX: x, clientY: y, bubbles: true})); f('pointerdown', 400, 400); f('pointermove', 402, 330); f('pointerup', 402, 330); return 'yukarı kaydırıldı'; })()"},
+ {"t": 6.4, "js": "JSON.stringify({ziplama: __game().run.jumps, y: +__game().p.y.toFixed(2)})"},
+ {"t": 6.9, "js": "(() => { const c = document.getElementById('gl'), f = (t, x, y) => c.dispatchEvent(new PointerEvent(t, {clientX: x, clientY: y, bubbles: true})); f('pointerdown', 400, 300); f('pointermove', 402, 380); f('pointerup', 402, 380); f('pointerdown', 400, 300); f('pointermove', 330, 302); f('pointerup', 330, 302); return 'aşağı + sola'; })()"},
+ {"t": 7.3, "js": "JSON.stringify({kayma: __game().run.slides, serit: __game().p.lane, ses: __audio()})"},
+ {"t": 7.6, "js": "document.getElementById('pbtn').click(); __stats.state"},
+ {"t": 8.4, "js": "(d => { document.getElementById('bResume').click(); return 'duraklatılmış mesafe ' + d + ' durum ' + __stats.state; })(Math.floor(__game().dist()))"},
+ {"t": 9.0, "js": "dispatchEvent(new KeyboardEvent('keydown', {code: 'KeyF'})); dispatchEvent(new KeyboardEvent('keydown', {code: 'KeyM'})); dispatchEvent(new KeyboardEvent('keydown', {code: 'KeyM'})); JSON.stringify(__audio())"},
+ {"t": 9.6, "js": "dispatchEvent(new KeyboardEvent('keydown', {code: 'KeyP'})); document.getElementById('bQuit').click(); 'menü'"}
+]

@@ -1,0 +1,130 @@
+// Çekirdek mantık testleri: node test/core.test.mjs [hizli]
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const dir = path.dirname(fileURLToPath(import.meta.url));
+const html = fs.readFileSync(path.join(dir, '..', 'index.html'), 'utf8');
+const m = html.match(/<script id="core">([\s\S]*?)<\/script>/);
+if (!m) { console.error('core betiği bulunamadı'); process.exit(1); }
+new Function(m[1])();
+const C = globalThis.Core, K = C.K;
+const quick = process.argv.includes('hizli');
+let fails = 0;
+const ok = (c, msg) => { if (!c) { fails++; console.log('  HATA: ' + msg); } };
+const t0 = Date.now();
+
+// 1) Yol: sınırlar ve aralık
+{
+  const w = new C.World(1234); w.genPathTo(30000);
+  let minY = 1e9, maxY = -1e9, maxYaw = 0, maxStep = 0, minDz = 1e9;
+  for (let i = 1; i < w.nx.length; i++) {
+    minY = Math.min(minY, w.ny[i]); maxY = Math.max(maxY, w.ny[i]); maxYaw = Math.max(maxYaw, Math.abs(w.nyaw[i]));
+    const d = Math.hypot(w.nx[i] - w.nx[i - 1], w.ny[i] - w.ny[i - 1], w.nz[i] - w.nz[i - 1]);
+    maxStep = Math.max(maxStep, Math.abs(d - K.DS));
+  }
+  console.log(`yol: y ${minY.toFixed(1)}..${maxY.toFixed(1)}  |yaw|max ${maxYaw.toFixed(2)}  aralık sapması ${maxStep.toExponential(1)}`);
+  ok(minY > 8 && maxY < 48, 'yol yüksekliği sınır dışı');
+  ok(maxYaw < 1.9, 'yol kendi üstüne dönüyor olabilir');
+  ok(maxStep < 1e-6, 'düğüm aralığı sabit değil');
+}
+
+// 2) Üretim değişmezleri
+for (const seed of [1, 2, 3, 4, 5]) {
+  const w = new C.World(seed); w.ensure(15000);
+  const rows = new Map(); let maxWin = 0, maxCoinWin = 0;
+  for (const o of w.obs) {
+    if (o.type === 'gap') {
+      const v = C.baseSpeed(o.s), jump = v * 2 * K.JUMP_V / K.GRAV;
+      ok(o.len <= jump * 0.62, `boşluk çok uzun s=${o.s} len=${o.len} zıplama=${jump.toFixed(1)}`);
+      ok(o.s % K.DS === 0 && o.len % K.DS === 0, 'boşluk segment sınırına oturmuyor');
+      for (const b of w.obs) if (b !== o && b.type !== 'gap') ok(b.s < o.s - 2 || b.s > o.s + o.len + 4, `boşluk içinde/dibinde engel s=${o.s}`);
+    } else if (o.type === 'full') {
+      const k = Math.round(o.s * 10); rows.set(k, (rows.get(k) || 0) + 1);
+    }
+  }
+  for (const [k, n] of rows) ok(n < 3, `üç şerit de kapalı s=${k / 10}`);
+  for (let s = 0; s < 15000; s += 100) {
+    maxWin = Math.max(maxWin, w.obs.filter(o => o.s >= s && o.s < s + 284).length);
+    maxCoinWin = Math.max(maxCoinWin, w.coins.filter(o => o.s >= s && o.s < s + 284).length);
+  }
+  ok(maxWin <= 60 && maxCoinWin <= 200, `pencere başına nesne fazla: engel ${maxWin}, ışık ${maxCoinWin}`);
+  if (seed === 1) console.log(`üretim: 15 km'de ${w.obs.length} engel, ${w.coins.length} ışık, ${w.pups.length} güçlendirme; pencere en çok ${maxWin} engel / ${maxCoinWin} ışık`);
+  // belirlenimcilik
+  const w2 = new C.World(seed); w2.ensure(15000);
+  ok(JSON.stringify(w.obs) === JSON.stringify(w2.obs), 'aynı tohum farklı parkur üretti');
+}
+
+// 3) Geçilebilirlik: paylı (şişirilmiş çarpışma kutusu + yavaş tepki) planlayıcı ölmemeli
+function runBot(seed, km, cfg, noPower) {
+  const g = new C.Game(seed, C.defaultProfile()), bot = new C.Bot(cfg);
+  let steps = 0, maxObs = 0, maxCoins = 0, maxNodes = 0;
+  while (!g.over && g.dist() < km * 1000) {
+    if (noPower) for (const u of g.world.pups) u.taken = true;
+    g.step(K.DT, bot.act(g)); g.events.length = 0; steps++;
+    if (steps % 600 === 0) { maxObs = Math.max(maxObs, g.world.obs.length); maxCoins = Math.max(maxCoins, g.world.coins.length); maxNodes = Math.max(maxNodes, g.world.nx.length); }
+  }
+  return { g, bot, steps, maxObs, maxCoins, maxNodes };
+}
+{
+  const seeds = quick ? [11, 12] : [11, 12, 13, 14, 15, 16, 17, 18, 19, 20], km = quick ? 5 : 12;
+  let dead = 0;
+  for (const seed of seeds) {
+    const r = runBot(seed, km, { inflate: 0.35, decSteps: 12, depth: 8 }, true);
+    if (r.g.over) { dead++; console.log(`  tohum ${seed}: ${r.g.dist().toFixed(0)} m'de öldü (${r.g.reason}), plan başarısız ${r.bot.fail}`); }
+  }
+  console.log(`geçilebilirlik (paylı bot, güçlendirmesiz): ${seeds.length} tohum × ${km} km, ölen ${dead}`);
+  ok(dead === 0, 'paylı bot bazı parkurları geçemedi');
+}
+
+// 4) Tam oyun: normal bot, ışık toplama, güçlendirme, görev, bellek sınırı
+{
+  const seeds = quick ? [101] : [101, 102, 103, 104], km = quick ? 4 : 10;
+  for (const seed of seeds) {
+    const r = runBot(seed, km, { coins: true }, false), g = r.g;
+    console.log(`  tohum ${seed}: ${g.dist().toFixed(0)} m, skor ${Math.floor(g.score)}, ışık ${g.coins}, kıl payı ${g.run.near}, güç ${g.run.powers}, parçalanan ${g.run.smash}, en iyi kombo ${g.bestCombo}, görev seviyesi ${g.profile.mlevel}, dizi en çok engel ${r.maxObs}/ışık ${r.maxCoins}/düğüm ${r.maxNodes}`);
+    ok(!g.over, `normal bot öldü: tohum ${seed} ${g.dist().toFixed(0)} m (${g.reason})`);
+    ok(g.coins > km * 100, 'bot çok az ışık topladı');
+    ok(g.run.powers > 0, 'güçlendirme alınmadı');
+    ok(g.profile.mlevel > 0, 'hiç görev tamamlanmadı');
+    ok(r.maxObs < 80 && r.maxCoins < 260 && r.maxNodes < 500, 'diziler sınırsız büyüyor');
+  }
+}
+
+// 5) Ölüm ve profil: hiç tuşa basmayan oyuncu ölmeli, profil güncellenmeli
+{
+  const pr = C.defaultProfile(), g = new C.Game(7, pr);
+  let n = 0; while (!g.over && n++ < 60 * 120) g.step(K.DT, 0);
+  ok(g.over, 'eylemsiz oyuncu 2 dakikada ölmedi');
+  ok(pr.runs === 1 && pr.best === g.score, 'profil güncellenmedi');
+  ok(pr.wallet === g.coins + g.earned, 'cüzdan koşu sonunda güncellenmedi');
+  pr.wallet = 700;
+  ok(C.buyUpgrade(pr, 'magnet') && pr.up.magnet === 1 && pr.wallet === 500, 'yükseltme satın alınamadı');
+  ok(C.buyCostume(pr, 'gece') && pr.costume === 'gece' && pr.wallet === 100, 'kostüm satın alınamadı');
+  ok(!C.buyCostume(pr, 'kor') && !C.buyUpgrade(pr, 'x2') && !C.buyCostume(pr, 'altin') && pr.wallet === 100, 'yetersiz ışıkla / gizli kostüm satın alma engellenmedi');
+  const g2 = new C.Game(7, pr); ok(Math.abs(g2.T.magnet - K.T_MAGNET * 1.15) < 1e-9, 'yükseltme süreye yansımadı');
+  const d = C.makeDaily('2026-12-17'); ok(d.target > 0 && C.missionText(d).length > 3, 'günlük görev bozuk');
+  ok(C.fixProfile(null).missions.length === 3 && C.fixProfile({ missions: [{ type: 'yok' }] }).missions.length === 3, 'profil onarımı bozuk');
+  // bozuk kayıt türleri: hiçbiri istisna atmamalı ve oynanabilir profil vermeli
+  const bad = [undefined, 5, 'metin', [], { up: null, missions: [] }, { wallet: NaN, best: -3, totalCoins: 'çok', owned: 'mint', costume: 'yok', ach: [1], up: { magnet: 99, x2: 'a' } },
+    { missions: 7, daily: { type: 'jumps' }, dayRun: 3, mute: 'evet' }, { missions: [null, { type: 'jumps', target: -1 }, { type: 'jumps', target: 10, prog: 'x' }] }];
+  for (const b of bad) {
+    let fp = null, err = '';
+    try { fp = C.fixProfile(b === undefined ? b : JSON.parse(JSON.stringify(b))); const gg = new C.Game(3, fp); for (let i = 0; i < 300; i++) gg.step(K.DT, 0); gg.die('test'); } catch (e) { err = e.message; }
+    ok(!err && fp && fp.missions.length === 3 && fp.up.magnet <= C.UP_MAX && Array.isArray(fp.owned) && fp.owned.includes(fp.costume) && Number.isFinite(fp.wallet) && fp.wallet >= 0,
+      `bozuk kayıt onarılamadı: ${JSON.stringify(b)} ${err}`);
+  }
+  // günün parkuru: aynı gün aynı parkur, farklı gün farklı
+  const ds = C.daySeed('2026-12-18'), wa = new C.World(ds), wb = new C.World(C.daySeed('2026-12-18')), wc = new C.World(C.daySeed('2026-12-19'));
+  wa.ensure(3000); wb.ensure(3000); wc.ensure(3000);
+  ok(JSON.stringify(wa.obs) === JSON.stringify(wb.obs) && JSON.stringify(wa.obs) !== JSON.stringify(wc.obs), 'günün parkuru belirlenimci değil');
+  const pd = C.defaultProfile(), gd = new C.Game(ds, pd); gd.dayKey = '2026-12-18'; gd.score = 500; gd.die('test');
+  ok(pd.dayRun && pd.dayRun.best === 500 && pd.dayRun.tries === 1, 'günün parkuru sonucu kaydedilmedi');
+  // rekor kapısı olayı
+  const pr2 = C.defaultProfile(); pr2.bestDist = 150;
+  const g3 = new C.Game(4, pr2), bot3 = new C.Bot({}); let rec = false;
+  while (!g3.over && g3.dist() < 200) { g3.step(K.DT, bot3.act(g3)); if (g3.events.some(e => e.type === 'record')) rec = true; g3.events.length = 0; }
+  ok(rec, 'rekor mesafesi geçilince olay gelmedi');
+}
+
+console.log(`${fails === 0 ? 'TÜM TESTLER GEÇTİ' : fails + ' HATA'}  (${((Date.now() - t0) / 1000).toFixed(1)} sn)`);
+process.exit(fails ? 1 : 0);

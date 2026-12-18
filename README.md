@@ -1,0 +1,54 @@
+# Pırpır: Dalgasırtı Koşusu
+
+Tarayıcıda çalışan 3D sonsuz koşu oyunu. Fener kuşu Pırpır, okyanusun üstünde kıvrılan dev canlı Dalgasırtı'nın
+sırtında koşar ve ışık tohumu toplar.
+
+A single-file 3D endless runner for the browser, built with three.js.
+
+**Oyna / Play:** https://furkiozknn.github.io/pirpir/
+
+## Kontroller
+
+| Eylem | Klavye | Dokunmatik |
+|---|---|---|
+| Şerit değiştir | ← → ya da A / D | Sola, sağa kaydır |
+| Zıpla | ↑, W ya da Boşluk | Yukarı kaydır ya da kısa dokun |
+| Kay / hızlı in | ↓ ya da S | Aşağı kaydır |
+| Duraklat | P ya da Esc | Duraklat düğmesi |
+| Ses | M | Ses düğmesi |
+
+## Özellikler
+
+- Üç şerit, zıplama, kayma, boşluklar, hareketli engeller; kıvrılan ve dalgalanan prosedürel parkur
+- Güçlendirmeler: mıknatıs, kalkan, çift puan, hız patlaması
+- Kombo, kıl payı bonusu, görevler, günlük görev, rütbe
+- Günün Parkuru: herkes için aynı, tarihe bağlı parkur
+- Rekor kapısı: en uzak mesafen parkurda bir kapı olarak durur
+- Üç bölge, dört kostüm, atölye yükseltmeleri
+- Bütün görseller ve sesler kodla üretilir; hazır varlık yok
+
+## Yerelde çalıştırma
+
+Kurulum gerekmez. Dosyayı bir yerel sunucudan aç:
+
+```
+python -m http.server 8101
+```
+
+Sonra tarayıcıda `http://localhost:8101/` adresine git. three.js CDN'den yüklendiği için internet gerekir.
+
+Hata ayıklama parametreleri: `?bot=1` (otomatik oynatıcı), `?fps=1` (kare hızı), `?seed=N`, `?theme=0|1|2`.
+
+## Yapı
+
+- `index.html`: oyunun tamamı (satır içi CSS ve JavaScript, derleme adımı yok)
+- `test/`: otomatik oynatıcı ve mantık testleri
+- `DURUM.md`: durum raporu, `DEGERLENDIRME.md`: oyuncu profilleriyle değerlendirme
+
+## Sürüm
+
+`v0.1.0`: ilk oynanabilir prototip. Sürümler [Releases](../../releases) sayfasında.
+
+## Lisans
+
+MIT. Bkz. [LICENSE](LICENSE).

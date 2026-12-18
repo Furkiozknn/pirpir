@@ -1,0 +1,6 @@
+[
+ {"t": 1.5, "js": "if (!sessionStorage.getItem('k')) { sessionStorage.setItem('k', 1); localStorage.setItem('pirpir_bot_v1', JSON.stringify(Object.assign(Core.defaultProfile(), {bestDist: 330, best: 4000}))); location.reload(); } 'kuruldu'"},
+ {"t": 3.5, "js": "window.__iv = setInterval(() => { const g = __game(), d = g.recD - g.dist(); if (d < 24 && d > 14 && __stats.state === 'play') { dispatchEvent(new KeyboardEvent('keydown', {code: 'KeyP'})); document.getElementById('pause').style.display = 'none'; clearInterval(__iv); } }, 16); 'rekor kapısı bekleniyor, hedef ' + __game().recD + ' m'"},
+ {"t": 30, "js": "SHOT:kapi"},
+ {"t": 30.2, "js": "sessionStorage.removeItem('k'); localStorage.removeItem('pirpir_bot_v1'); JSON.stringify({durum: __stats.state, mesafe: __stats.dist})"}
+]

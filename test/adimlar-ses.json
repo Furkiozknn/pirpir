@@ -1,0 +1,4 @@
+[
+ {"t": 2.0, "js": "window.__rms = []; setInterval(() => { const a = __audio(); if (a) __rms.push(a.rms); }, 200); 'ölçüm başladı'"},
+ {"t": 7.5, "js": "JSON.stringify({durum: __audio().state, adim: __audio().step, rmsOrt: +(__rms.reduce((a, b) => a + b, 0) / __rms.length).toFixed(4), rmsEnCok: Math.max(...__rms), n: __rms.length})"}
+]

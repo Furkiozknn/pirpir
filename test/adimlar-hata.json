@@ -1,0 +1,18 @@
+[
+ {"t": 1.5, "js": "localStorage.setItem('pirpir_profil_v1', '{bozuk json'); location.reload(); 'kayıt 1: bozuk JSON'"},
+ {"t": 3.5, "js": "JSON.stringify({durum: __stats.state, hata: (window.__errs||[]).length, gorev: document.querySelectorAll('#mMis .mis').length, kostum: document.querySelectorAll('.cos').length})"},
+ {"t": 3.7, "js": "localStorage.setItem('pirpir_profil_v1', JSON.stringify({up: null, missions: 'x', owned: 5, wallet: -50, best: 'çok', costume: 'yok', ach: [1], daily: {type: 'yok'}, dayRun: 7})); location.reload(); 'kayıt 2: yanlış türler'"},
+ {"t": 5.7, "js": "JSON.stringify({durum: __stats.state, hata: (window.__errs||[]).length, isik: document.getElementById('mTotal').textContent, en_iyi: document.getElementById('mBest').textContent, gorev: document.querySelectorAll('#mMis .mis').length})"},
+ {"t": 5.9, "js": "localStorage.setItem('pirpir_profil_v1', 'null'); location.reload(); 'kayıt 3: null'"},
+ {"t": 7.9, "js": "JSON.stringify({durum: __stats.state, hata: (window.__errs||[]).length})"},
+ {"t": 8.0, "js": "for (let i = 0; i < 25; i++) document.getElementById('bStart').click(); for (let i = 0; i < 21; i++) document.getElementById('pbtn').click(); JSON.stringify({durum: __stats.state, kosu: __stats.runs})"},
+ {"t": 8.6, "js": "for (let i = 0; i < 31; i++) { dispatchEvent(new KeyboardEvent('keydown', {code: 'KeyP'})); } for (let i = 0; i < 40; i++) dispatchEvent(new KeyboardEvent('keydown', {code: ['ArrowLeft','ArrowRight','Space','ArrowDown'][i % 4]})); JSON.stringify({durum: __stats.state, kuyruk: 'ok', serit: __game().p.lane})"},
+ {"t": 9.2, "js": "CDP:Emulation.setDeviceMetricsOverride {\"width\": 600, \"height\": 900, \"deviceScaleFactor\": 1, \"mobile\": false}"},
+ {"t": 10.2, "js": "SHOT:dar"},
+ {"t": 10.4, "js": "CDP:Emulation.setDeviceMetricsOverride {\"width\": 1600, \"height\": 520, \"deviceScaleFactor\": 1, \"mobile\": false}"},
+ {"t": 11.4, "js": "SHOT:genis"},
+ {"t": 11.6, "js": "JSON.stringify({canvas: [document.getElementById('gl').width, document.getElementById('gl').height], aspect: +(innerWidth / innerHeight).toFixed(2), hata: (window.__errs||[]).length})"},
+ {"t": 11.8, "js": "CDP:Emulation.clearDeviceMetricsOverride {}"},
+ {"t": 12.0, "js": "window.__iv2 = setInterval(() => { if (__stats.state === 'over') { for (let i = 0; i < 15; i++) document.getElementById('bAgain').click(); clearInterval(__iv2); window.__again = __stats.state + ' / koşu ' + __stats.runs; } }, 50); 'oyun sonu bekleniyor (oyuncu hiçbir şey yapmıyor)'"},
+ {"t": 40.0, "js": "JSON.stringify({sonra: window.__again || 'oyun sonu gelmedi', hata: (window.__errs||[]).length})"}
+]
