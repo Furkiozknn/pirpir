@@ -230,3 +230,35 @@ Bir gecelik tek dosyalık prototip için iyi; ticari türdeşlerin belirgin biç
 - Gerçek para harcaması: oyunda yok, eklenmedi.
 - Gerçek dokunmatik cihaz, telefon performansı, Chromium dışı tarayıcılar.
 - Görünür pencerede kare hızı. Başsız kipte aynı ekran kartıyla ölçüldü.
+
+## 2b eki. Varsayımsal harcama senaryosu (18 Ara 2026)
+**Para ne satın alırdı?**
+- **Işık paketi** (oyun içi para): Atölye yükseltmelerini erken açar, yani güç satar. Yükseltmeler mıknatıs, çift puan ve hız patlaması sürelerini uzatır; 3×5 seviye, toplam 18 600 ışık.
+- **Kostümler:** Yalnız görünüm. 3 kostüm, toplam 4 600 ışık; gizli kostüm satılamaz.
+- **Yeniden canlanma ve bekleme atlama:** Oyunda karşılığı yok (bekleme sayacı ve canlanma yok); uydurulmadı.
+
+Üç düzey aynı beceriyle oynatıldı: aynı bot ayarı ve aynı parkurlar, her düzey 90 dk. Fark yalnız cüzdana eklenen ışık.
+- Bedava hiçbir şey eklemez.
+- Az harcayan ilk sıkıcı beklemede (3 koşu üst üste alım yoksa) bir kez 3 000 ışık ekler.
+- Bol harcayan sınırsız ekler ve her şeyi hemen alır.
+
+| Ölçüm (`node test/harcama-sim.mjs`) | Bedava | Az harcayan | Bol harcayan |
+|---|---|---|---|
+| İlk açılım | 1 dk | 1 dk | 0 dk |
+| Yarısı (9/18) | 7 dk | 7 dk | 0 dk |
+| Hepsi (18/18) | 58 dk (~3 oturum) | 54 dk | 0 dk |
+| En uzun bekleme | 12 dk (son, 3 200'lük yükseltmeler) | 12 dk | yok |
+| Ortanca skor (90 dk) | 53 005 | 53 005 | 49 865 |
+| Ortanca mesafe, ilk 10 koşu | 1 799 m | 1 799 m | 1 535 m |
+| 90 dk sonunda rütbe | 13 | 13 | 12 |
+
+**Yanıtlar:**
+- **Bedava oynayan duvara çarpıyor mu?** Hayır. Her şeye yaklaşık 1 saatte ulaşıyor. En uzun bekleme 12 dk ve oyunun sonunda.
+- **Az harcayan ne zaman alım yapmak isterdi?** Tek alım isteği son pahalı yükseltmelerde doğuyor. Kazancı 4 dk. Bu sıkıcı bir bekleme değil, makul bir kısayol (ölçüm).
+- **Harcama adil mi?** Bol harcayanın skor ve mesafe üstünlüğü yok: ölçülen fark gürültü içinde, hatta biraz geride. Yükseltmeler yalnız güçlendirme süresini uzatıyor; beceri belirleyici kalıyor. Satılan güç küçük ve adil.
+- **Bol harcayan için oyun ne kadar sürer?** Açılım ekonomisi 0. dakikada bitiyor. Geriye görevler ve rütbe (sınırsız), rekor ve günün parkuru kalıyor. Kıtlık kalkınca da oyun koşu becerisiyle sürüyor (akıl yürütme).
+
+**Asıl bulgu:** Bedava oyuncu da 1 saatte her şeyi alıyor. Sonrasında ışık birikiyor ama harcanacak yer kalmıyor. Bu, bölüm 8'deki "içerik derinliği" eksiğini doğruluyor. Öneri: ışığa uzun vadeli bir kullanım (örneğin rütbeyle açılan yeni kostüm katmanı) eklemek.
+- `index.html` değiştirilmedi; öneri olarak bırakıldı.
+
+Gerçek insanın gerçek parayla nasıl davranacağı test edilemedi.
