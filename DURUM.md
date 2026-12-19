@@ -195,3 +195,11 @@ parkur bu oyunun en güçlü ve en özgün yanı. Bu makinede 60 kare/sn akıyor
 
 Geride kalan yanlar görsel zenginlik (doku, karakter modeli ve animasyon kalitesi) ve içerik çeşitliliği. Ticari
 türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü ise eksiksiz ve test edilmiş durumda.
+
+## Görsel yenileme (19.12.2026)
+- "Siluet + sis katmanları": uzak kemerler üç sis katmanında koyulaşıyor. Şafak Körfezi teması daha derin renkli. HUD koyu rozetli, afiş/bildirim konturlu.
+- Menüler 960x540 ve 640x360'ta kaydırmasız (önce kayıyordu). Ayrıntı ve ölçümler REKABET.md §9.
+- Önerilen sürüm **v0.3.0**. README satırı: "v0.3.0: siluetli uzak plan, okunur HUD; menüler küçük pencerede kaydırmasız sığıyor."
+- Yedekler: aşağıda.
+- Görsel yenileme sonrası: `_yedek\sonsuz-kosu_20261219-024259_gorsel-yenileme.zip`. Değişiklik öncesi ayrı yedek alınmadı; önceki hâl git'teki v0.2.0 sürümüdür.
+- İkon değişmedi (elmas ışık tohumu yeni görünüşle uyumlu); kapak, afiş ve 4 ekran görüntüsü yeniden üretildi.

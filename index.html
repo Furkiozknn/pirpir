@@ -11,8 +11,9 @@
   canvas#gl { position:fixed; inset:0; width:100%; height:100%; display:block; }
   .hud { position:fixed; pointer-events:none; text-shadow:0 2px 0 rgba(0,0,0,.35), 0 0 12px rgba(0,0,0,.25); }
   #hudL { left:12px; top:10px; }
-  #hudR { right:12px; top:10px; text-align:right; padding:6px 10px; border-radius:14px; background:rgba(8,14,44,.28); }
-  #hudL { padding:6px 10px; border-radius:14px; background:rgba(8,14,44,.18); }
+  #hudR { right:12px; top:10px; text-align:right; padding:6px 10px; border-radius:14px; background:rgba(34,22,62,.62); box-shadow:0 3px 0 rgba(20,12,40,.35); }
+  #hudL { padding:6px 10px; border-radius:14px; background:rgba(34,22,62,.62); box-shadow:0 3px 0 rgba(20,12,40,.35); }
+  #hudL:has(#combo:empty) #combo { display:none; }
   #score { font-size:38px; font-weight:900; letter-spacing:1px; line-height:1; }
   #dist { font-size:16px; opacity:.9; margin-top:4px; }
   #coins { font-size:26px; font-weight:800; color:#ffe36a; }
@@ -23,22 +24,23 @@
   #pbtn { pointer-events:auto; display:inline-block; margin-top:8px; width:40px; height:40px; line-height:40px; text-align:center;
     border-radius:12px; background:rgba(255,255,255,.18); font-weight:900; font-size:18px; cursor:pointer; }
   #pups { left:16px; bottom:16px; display:flex; flex-direction:column; gap:6px; }
-  .pup { display:flex; align-items:center; gap:8px; font-weight:800; font-size:14px; }
+  .pup { display:flex; align-items:center; gap:8px; font-weight:800; font-size:14px; padding:4px 10px; border-radius:12px; background:rgba(34,22,62,.62); }
   .pup i { display:block; width:120px; height:10px; border-radius:6px; background:rgba(0,0,0,.35); overflow:hidden; }
   .pup i b { display:block; height:100%; border-radius:6px; }
   #banner { left:0; right:0; top:22%; text-align:center; font-size:34px; font-weight:900; opacity:0; transform:scale(.8);
-    transition:opacity .25s, transform .25s; color:#fff7c2; }
+    transition:opacity .25s, transform .25s; color:#fff7c2; text-shadow:0 3px 0 #3a2266, 0 0 3px #3a2266, 0 0 14px rgba(40,20,80,.8); }
   #banner.on { opacity:1; transform:scale(1); }
-  #toast { left:0; right:0; top:13%; text-align:center; font-size:18px; font-weight:800; opacity:0; transition:opacity .3s; color:#b8ffe9; }
+  #toast { left:0; right:0; top:13%; text-align:center; font-size:18px; font-weight:800; opacity:0; transition:opacity .3s; color:#b8ffe9; text-shadow:0 2px 0 #3a2266, 0 0 3px #3a2266, 0 0 12px rgba(40,20,80,.8); }
   #toast.on { opacity:1; }
-  #pop { left:0; right:0; top:36%; text-align:center; font-size:22px; font-weight:900; color:#ffd6f2; opacity:0; }
+  #pop { left:0; right:0; top:36%; text-align:center; font-size:22px; font-weight:900; color:#ffd6f2; opacity:0; text-shadow:0 2px 0 #3a2266, 0 0 3px #3a2266; }
   #pop.on { animation:popA .7s ease-out; }
   @keyframes popA { 0%{opacity:0; transform:translateY(12px) scale(.7)} 20%{opacity:1; transform:translateY(0) scale(1.1)} 100%{opacity:0; transform:translateY(-26px) scale(1)} }
   #fps { right:16px; bottom:12px; font:12px/1.35 Consolas,monospace; text-align:right; display:none; background:rgba(0,0,0,.45);
     padding:6px 8px; border-radius:8px; text-shadow:none; white-space:pre; }
   .ovl { position:fixed; inset:0; display:none; align-items:center; justify-content:center; flex-direction:column;
-    background:radial-gradient(ellipse at 50% 40%, rgba(10,20,60,.25), rgba(6,10,34,.78)); text-align:center; padding:16px; box-sizing:border-box; overflow:auto; }
+    background:radial-gradient(ellipse at 50% 40%, rgba(40,20,70,.25), rgba(24,12,44,.78)); text-align:center; padding:16px; box-sizing:border-box; overflow:hidden; }
   .ovl.on { display:flex; }
+  .ic { display:flex; flex-direction:column; align-items:center; width:100%; }
   h1 { margin:0; font-size:clamp(40px,8vw,84px); font-weight:900; letter-spacing:2px; line-height:.95;
     color:#fff; text-shadow:0 4px 0 #ff6f91, 0 8px 0 #7a4cff, 0 14px 30px rgba(0,0,0,.5); }
   h1 small { display:block; font-size:.3em; letter-spacing:6px; color:#ffe36a; text-shadow:0 2px 0 rgba(0,0,0,.4); margin-top:10px; }
@@ -103,6 +105,15 @@
     #menu .mrow .card { flex-basis:100%; }
     #menu .lore { font-size:12px; }
   }
+  /* Çok kısa pencere (640x360 gömülü çerçeve): önce az önemli satırlar gizlenir, kartlar yan yana; kalan sığmazsa fitOvl küçültür */
+  @media (max-height:420px) {
+    #menu h1 small, #menu .hint, #mAch, #mAchH, #menu .card h3 small { display:none; }
+    #menu .stats { margin-top:2px; } #menu .btn { margin-top:4px; padding:6px 16px; font-size:15px; } #menu .btn.alt small { display:none; }
+    #menu .mrow { flex-wrap:nowrap; margin-top:6px; gap:8px; } #menu .mrow .card { flex:1 1 0; min-width:0; padding:5px 8px; font-size:12px; }
+    #menu .card h3 { margin-bottom:2px; font-size:11px; } .cos { width:58px; padding:3px 2px; font-size:10px; } .cos i { width:24px; height:24px; } .upg { padding:3px 6px; margin-top:2px; font-size:11px; }
+    #bMute { position:absolute; right:8px; top:6px; margin:0; font-size:12px; padding:5px 10px; }
+    #over h2 { font-size:26px; } #over .stats { margin-top:0; gap:14px; } #over .stats b { font-size:18px; } #over .card { margin-top:4px; padding:4px 12px; font-size:12px; } #over .btn { margin-top:4px; padding:6px 16px; font-size:15px; }
+  }
   #err { position:fixed; left:0; right:0; bottom:0; background:#a01030; color:#fff; font:13px Consolas,monospace; padding:8px; display:none; white-space:pre-wrap; z-index:9; }
 </style>
 <script type="importmap">
@@ -120,18 +131,18 @@
 <div id="pop" class="hud"></div>
 <div id="fps" class="hud"></div>
 
-<div id="menu" class="ovl on">
+<div id="menu" class="ovl on"><div class="ic">
   <h1>PIRPIR<small>DALGASIRTI KOŞUSU</small></h1>
   <div class="lore">Dev Dalgasırtı okyanusun üstünde süzülüyor. Sırtındaki ışık tohumlarını o dalmadan topla!</div>
   <div class="stats"><div>EN İYİ<b id="mBest">0</b></div><div>IŞIK<b id="mTotal">0</b></div><div>RÜTBE<b id="mRank">1</b></div></div>
   <div><button class="btn" id="bStart">KOŞ!</button><button class="btn alt" id="bDaily">GÜNÜN PARKURU<br><small id="mDay" style="font-weight:700;opacity:.85"></small></button></div>
   <div class="mrow">
-    <div class="card"><h3>GÖREVLER <small style="opacity:.7;letter-spacing:0">· her 3 görev rütbeyi ve skor çarpanını artırır</small></h3><div id="mMis"></div><h3 style="margin-top:8px">BAŞARIMLAR</h3><div id="mAch"></div></div>
+    <div class="card"><h3>GÖREVLER <small style="opacity:.7;letter-spacing:0">· her 3 görev rütbeyi ve skor çarpanını artırır</small></h3><div id="mMis"></div><h3 id="mAchH" style="margin-top:8px">BAŞARIMLAR</h3><div id="mAch"></div></div>
     <div class="card"><h3>KOSTÜM</h3><div id="costumes"></div><h3 style="margin-top:10px">ATÖLYE</h3><div id="upgrades"></div></div>
   </div>
   <button class="btn alt" id="bMute">SES</button>
   <div class="hint">← → şerit · ↑ / Boşluk zıpla · ↓ kay · P duraklat · M ses · F kare hızı<br>Dokunmatik: kaydır (sola, sağa, yukarı, aşağı)</div>
-</div>
+</div></div>
 
 <div id="pause" class="ovl">
   <h2>DURAKLATILDI</h2>
@@ -140,7 +151,7 @@
   <button class="btn alt" id="bMute2">SES</button>
 </div>
 
-<div id="over" class="ovl">
+<div id="over" class="ovl"><div class="ic">
   <h2 id="oTitle">DÜŞTÜN!</h2>
   <div id="oReason" style="opacity:.85"></div>
   <div class="stats"><div>SKOR<b id="oScore">0</b></div><div>MESAFE<b id="oDist">0</b></div><div>IŞIK<b id="oCoins">0</b></div></div>
@@ -150,7 +161,7 @@
   <div class="card"><h3>GÖREVLER</h3><div id="oMis"></div></div>
   <button class="btn" id="bAgain">TEKRAR KOŞ</button>
   <button class="btn alt" id="bMenu">ANA MENÜ</button>
-</div>
+</div></div>
 <div id="err"></div>
 
 <script id="core">
@@ -789,7 +800,7 @@ function save() { try { localStorage.setItem(STORE, JSON.stringify(profile)); } 
 
 /* ---------- Temalar ---------- */
 const THEMES = [
-  { name: 'Şafak Körfezi', top: 0x3f8fff, hor: 0xffe6c8, fog: 0xf7dcc6, sun: 0xfff2c0, sunDir: [0.30, 0.30, -0.90], hemiS: 0xe6f3ff, hemiG: 0x6fa8a0, dir: 0xfff0d8, dirI: 2.0, hemiI: 1.5,
+  { name: 'Şafak Körfezi', top: 0x3d6ee0, hor: 0xffd6b4, fog: 0xf2c8b2, sun: 0xfff2c0, sunDir: [0.30, 0.30, -0.90], hemiS: 0xe6f3ff, hemiG: 0x6fa8a0, dir: 0xfff0d8, dirI: 2.0, hemiI: 1.5,
     deep: 0x1c64b0, shal: 0x58dcd0, bodyA: 0x40d6b8, bodyB: 0x27ab9b, edge: 0xfff0a0, fin: 0xff7a9a, cloud: 0xffffff, aurora: 0, stars: 0 },
   { name: 'Günbatımı Akıntısı', top: 0x3a2c8c, hor: 0xff9470, fog: 0xf28d7c, sun: 0xffd590, sunDir: [-0.28, 0.13, -0.95], hemiS: 0xffcdb4, hemiG: 0x6a4a8a, dir: 0xffb480, dirI: 1.9, hemiI: 1.25,
     deep: 0x38297a, shal: 0xff7f9a, bodyA: 0x6477ff, bodyB: 0x4253d6, edge: 0xffe07a, fin: 0x39e0c8, cloud: 0xffc6b4, aurora: 0, stars: 0.18 },
@@ -812,7 +823,12 @@ const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0xffffff, 90, 268);
 const camera = new THREE.PerspectiveCamera(62, 1, 0.3, 1600);
 function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
-window.addEventListener('resize', resize); resize();
+window.addEventListener('resize', () => { resize(); fitOvl(); }); resize(); window.addEventListener('load', () => setTimeout(fitOvl, 50));
+// açık menü pencereye sığmıyorsa içeriği orantılı küçült (kaydırma yok)
+function fitOvl() {
+  for (const o of document.querySelectorAll('.ovl.on')) { const ic = o.querySelector('.ic'); if (!ic) continue; let z = 1; ic.style.zoom = '';
+    while (o.scrollHeight > o.clientHeight + 1 && z > 0.45) { z -= 0.04; ic.style.zoom = z.toFixed(2); } }
+}
 const hemi = new THREE.HemisphereLight(0xffffff, 0x888888, 1.4); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xffffff, 2); scene.add(sun);
 
@@ -1056,7 +1072,8 @@ const cloudMesh = inst(cloudGeo, cloudMat, 40);
 const farMat = new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false });
 const farGeo = new THREE.TorusGeometry(95, 15, 6, 14, Math.PI);
 const farArcs = [];
-for (let i = 0; i < 6; i++) { const m = new THREE.Mesh(farGeo, farMat); m.frustumCulled = false; scene.add(m); farArcs.push(m); }
+const farMats = [0.78, 0.6, 0.42].map(() => new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false })), SIL = new THREE.Color(0x2e1f52), SILc = new THREE.Color();
+for (let i = 0; i < 6; i++) { const m = new THREE.Mesh(farGeo, farMats[i % 3]); m.frustumCulled = false; scene.add(m); farArcs.push(m); }
 const hash2 = (x, z, k) => { let h = Math.imul(x | 0, 374761393) ^ Math.imul(z | 0, 668265263) ^ Math.imul(k | 0, 2147483647); h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
 let decorKey = '';
 const _m = new THREE.Matrix4(), _l = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = V3(0, 0, 0), _v2 = V3(0, 0, 0), _c = new THREE.Color();
@@ -1274,7 +1291,7 @@ function newGame(demo) {
 }
 function setState(s) {
   state = s; stats.state = s;
-  $('menu').classList.toggle('on', s === 'menu'); $('pause').classList.toggle('on', s === 'pause'); $('over').classList.toggle('on', s === 'over');
+  $('menu').classList.toggle('on', s === 'menu'); $('pause').classList.toggle('on', s === 'pause'); $('over').classList.toggle('on', s === 'over'); fitOvl();
   const hudOn = s === 'play' || s === 'pause' || s === 'dying';
   for (const id of ['hudL', 'hudR', 'pups']) $(id).style.display = hudOn ? '' : 'none';
   musicMode = (s === 'play' || s === 'dying') ? 1 : 0;
@@ -1290,7 +1307,7 @@ function misHtml(list, daily) {
   if (daily) h += `<div class="mis ${daily.done ? 'done' : ''}"><span>★ Günlük: ${C.missionText(daily)}</span><span>${daily.done ? 'TAMAM' : Math.min(Math.floor(daily.prog), daily.target) + '/' + daily.target + ' · +' + daily.reward + '◆'}</span></div>`;
   return h;
 }
-function renderMenu() {
+function renderMenu() { setTimeout(fitOvl, 0);
   $('mBest').textContent = profile.best.toLocaleString('tr-TR'); $('mTotal').textContent = profile.wallet.toLocaleString('tr-TR');
   $('mRank').textContent = C.rankOf(profile) + '  (×' + C.rankMul(profile).toFixed(1) + ')';
   $('mMis').innerHTML = misHtml(profile.missions, profile.daily);
@@ -1342,7 +1359,7 @@ function updateHud() {
   if (game.shield) bar('shield', 1);
   if (hudCache.pups !== h) { hudCache.pups = h; $('pups').innerHTML = h; }
 }
-function showOver() {
+function showOver() { setTimeout(fitOvl, 0);
   const R = { gap: 'Boşluğa düştün', low: 'Dikenlere takıldın', high: 'Kemere çarptın', full: 'Kristale çarptın', mover: 'Kirpi top seni devirdi' };
   $('oTitle').textContent = game.reason === 'gap' ? 'DÜŞTÜN!' : 'ÇARPTIN!';
   $('oReason').textContent = R[game.reason] || '';
@@ -1479,7 +1496,7 @@ function applyTheme(dist) {
   sun.color.copy(pal.dir); sun.intensity = pal.dirI; sun.position.set(22, 60, 38);
   skyMat.uniforms.uStars.value = pal.stars; skyMat.uniforms.uAurora.value = pal.aurora;
   trimMat.color.copy(pal.edge); trimMat.emissive.copy(pal.edge).multiplyScalar(0.1 + 0.55 * pal.aurora); finMat.emissive.copy(pal.fin).multiplyScalar(0.3 * pal.aurora); finMat.color.copy(pal.fin); cloudMat.color.copy(pal.cloud); cloudMat.emissive.copy(pal.cloud).multiplyScalar(0.3);
-  farMat.color.lerpColors(pal.hor, pal.bodyB, 0.42);
+  farMat.color.lerpColors(pal.hor, pal.bodyB, 0.42); SILc.copy(SIL).lerp(pal.top, 0.25); [0.78, 0.6, 0.42].forEach((k, j) => farMats[j].color.lerpColors(pal.fog, SILc, k));
   if (zi !== lastZone) { if (lastZone >= 0 && state === 'play') banner(a.name, 1800); lastZone = zi; }
   musicZone = ((zi + themeOff + (t > 0.5 ? 1 : 0)) % n + n) % n;
 }

@@ -196,3 +196,40 @@ Acemi ve sıradan profillerin ortanca süresi değişmedi [yargı]:
   - Rakiplerin zorluğu ve eğlencesi hakkında bu yüzden yargı yazmadım.
 - Steam yorum API'si, Google Play, Reddit ve Threads referansı açılamadı.
 - Telefon, gerçek dokunmatik ve ses.
+
+## 9. Görsel yenileme (6b, 19 Aralık 2026)
+
+- **Yön:** "Siluet + sis katmanları". Sıcak şeftali ufkun önünde koyu erik-lacivert uzak kemer siluetleri, sisle üç derinlik katmanı, nane yol ve altın ışık tohumları. Oyun içi yazılar koyu erik rozetlerin üstünde.
+- **Ders (fikir düzeyi):**
+  - Koşu oyunlarında oyuncunun gözü yola kilitli. Uzak plan yalnız derinlik ve hız hissi vermeli, dikkat çekmemeli.
+  - Eski görünüşte sis neredeyse beyazdı. Uzak kemerler gökle aynı açıklıkta olduğu için derinlik okunmuyordu.
+  - Açık gök üstündeki beyaz/sarı HUD yazıları da kayboluyordu.
+- **Palet (tema tablosu `THEMES`, tek yer):**
+  - Şafak Körfezi teması: tepe `#3d6ee0` (eski `#3f8fff`), ufuk `#ffd6b4` (eski `#ffe6c8`), sis `#f2c8b2` (eski `#f7dcc6`).
+  - Siluet rengi `#2e1f52`, temanın tepe rengine %25 karışıyor. Kemerler sis rengine üç oranda karışıyor (yakın %78, orta %60, uzak %42). Diğer iki tema da aynı kuralla siluet kazanıyor.
+  - HUD rozeti `rgba(34,22,62,.62)`. Afiş, bildirim ve parlama yazılarında koyu erik kontur (`#3a2266`).
+- **Kontrast [ölçüm, açık gök #e2daf0 üstünde]:**
+
+  | Öğe | Eski | Yeni |
+  |---|---|---|
+  | Skor (beyaz) | 2.0 | 5.8 |
+  | Işık sayısı (sarı) | 1.5 | 4.5 |
+  | Güç etiketi (yeşil) | 1.1 | 4.6 |
+  | Afiş (krem) | 1.2 | kontura karşı 12.1 |
+
+- **Menü sığması [ölçüm, başsız Edge]:**
+
+  | Pencere | Ana menü önce | Ana menü sonra | Oyun sonu önce | Oyun sonu sonra |
+  |---|---|---|---|---|
+  | 1280x720 | sığıyor | sığıyor | sığıyor | sığıyor |
+  | 960x540 | kayıyordu (623/540 px) | sığıyor, %84 | sığıyor | sığıyor |
+  | 640x360 | kayıyordu (854/360 px) | sığıyor, %88 | kayıyordu (459/360 px) | sığıyor, %92 |
+
+  - Yöntem: kısa pencerede (≤420 px) az önemli satırlar gizleniyor (alt başlık, başarım listesi, tuş ipucu). Görev ve kostüm kartları yan yana diziliyor. Kalan taşma `fitOvl` ile orantılı küçültülüyor. Kaydırma yok.
+  - Gizlenen başarım listesi 640x360'ta menüde görünmüyor. Başarım açılınca oyun içinde yine bildirim çıkıyor.
+- **İki kişi kipi:** yok. Sonsuz koşu tek kişilik.
+- **Önce/sonra görüntüleri:** `ekran/v6b-once-*.jpg`, `ekran/v6b-sonra-*.jpg` (menü 960x540 ve 640x360, oyun, oyun sonu 640x360).
+- **Kare hızı:** önce 57, sonra 57 (başsız Edge, 1280x720, aynı tohum).
+- **Konsol hatası:** 0. Çekirdek testleri geçti.
+- **Test edilemeyen:** Intel UHD gerçek pencere, telefon dokunmatiği, renk körlüğü simülasyonu.
+

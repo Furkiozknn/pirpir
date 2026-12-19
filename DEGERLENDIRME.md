@@ -278,3 +278,8 @@ Değişen yerler:
 - **Bölüm 8'e ek:** arayüz yalnız Türkçe; İngilizce seçenek önerildi (büyük iş).
 - Genel puan değişmedi (5,4) [yargı]: iki değişiklik küçük. Puanı yerinden oynatacak işler (içerik, dil, görsel)
   büyük işler olarak önerildi.
+
+## Görsel yenileme sonrası not (19.12.2026)
+- HUD yazı kontrastı açık gökte 1.1–2.0'dan 4.5–5.8'e çıktı. Menüler 640x360'ta kaydırmasız (REKABET.md §9).
+- Oynanış ve denge değişmedi; profil ölçümleri geçerli. Kare hızı 57 → 57.
+
