@@ -43,7 +43,7 @@ Hata ayıklama parametreleri: `?bot=1` (otomatik oynatıcı), `?fps=1` (kare hı
 
 - `index.html`: oyunun tamamı (satır içi CSS ve JavaScript, derleme adımı yok)
 - `test/`: otomatik oynatıcı ve mantık testleri
-- `DURUM.md`: durum raporu, `DEGERLENDIRME.md`: oyuncu profilleriyle değerlendirme, `REKABET.md`: rakip incelemesi
+- `DURUM.md`: durum raporu
 
 ## Sürüm
 

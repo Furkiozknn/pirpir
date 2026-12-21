@@ -6,7 +6,7 @@ three.js 0.160.0, sürümü sabit importmap ile jsdelivr CDN'inden yüklenir (in
 Son güncelleme: 18 Aralık 2026 sabahı. **Tahmini tamamlanma: %85.** 1-5. aşamaların hepsi var ve doğrulandı.
 Değerlendirme süreci (3 tur) tamamlandı. Kalan %15: içerik derinliği, görsel kalite, anlatı, geç oyun zorluğu.
 
-Değerlendirme: `_ortak\DEGERLENDIRME.md` süreci 17-18 Aralık 2026'da uygulandı, sonuç `DEGERLENDIRME.md`
+Değerlendirme: `_ortak\DEGERLENDIRME.md` süreci 17-18 Aralık 2026'da uygulandı
 (genel puan 5,4/10, yargıya dayalı).
 
 Son yedek: `D:\Claude Code\oyunlar\_yedek\sonsuz-kosu_20261218-064325_degerlendirme-sonrasi.zip` (72 dosya,
@@ -15,7 +15,7 @@ yedek: `sonsuz-kosu_20261217-235027_degerlendirme-oncesi.zip`.
 
 ## Rekabet incelemesi (18 Aralık 2026, akşam)
 
-Ayrıntı `REKABET.md`. 7 rakip incelendi, 3'ü tarayıcıda gerçek girdiyle oynandı. Yayındaki sürüm gerçek tuş ve fare
+7 rakip incelendi, 3'ü tarayıcıda gerçek girdiyle oynandı. Yayındaki sürüm gerçek tuş ve fare
 olaylarıyla 5 dk oynatıldı. İki değişiklik yapıldı:
 - Oyun sonu ekranında ışığın neye yettiğini gösteren satır (`#oShop`). Tıklanınca kostüm ve atölye paneli açılır.
 - Boşluk da "ilk hata affı"na girdi: denge yerindeyse düşen oyuncu sıçrar ve denge gider. 8 profilde boşluk ölümü
@@ -163,7 +163,7 @@ parlayan süsler). Ara sıra canlı kükrüyor: parkur daha güçlü dalgalanıy
 - Modeller ilkel geometri birleşimi; doku ve el yapımı animasyon yok.
 - İçerik: tek karakter, 4 engel türü, 3 bölge. Araç, patron ve ara bölüm yok.
 - Anlatı çok az. Hayaletle yarış, sıralama tablosu, seri ödülü ve ayarlar ekranı yok.
-- Yalnız Türkçe; itch.io kitlesi için İngilizce seçenek önerildi (büyük iş, `REKABET.md`).
+- Yalnız Türkçe; itch.io kitlesi için İngilizce seçenek önerildi (büyük iş).
 - Çevrimdışı çalışmıyor (three.js CDN'den gelir).
 
 ## Test edilemeyenler
@@ -198,7 +198,7 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 
 ## Görsel yenileme (19.12.2026)
 - "Siluet + sis katmanları": uzak kemerler üç sis katmanında koyulaşıyor. Şafak Körfezi teması daha derin renkli. HUD koyu rozetli, afiş/bildirim konturlu.
-- Menüler 960x540 ve 640x360'ta kaydırmasız (önce kayıyordu). Ayrıntı ve ölçümler REKABET.md §9.
+- Menüler 960x540 ve 640x360'ta kaydırmasız (önce kayıyordu).
 - Önerilen sürüm **v0.3.0**. README satırı: "v0.3.0: siluetli uzak plan, okunur HUD; menüler küçük pencerede kaydırmasız sığıyor."
 - Yedekler: aşağıda.
 - Görsel yenileme sonrası: `_yedek\sonsuz-kosu_20261219-024259_gorsel-yenileme.zip`. Değişiklik öncesi ayrı yedek alınmadı; önceki hâl git'teki v0.2.0 sürümüdür.

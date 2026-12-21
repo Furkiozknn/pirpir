@@ -1,8 +1,0 @@
-yol: y 11.4..38.7  |yaw|max 1.20  aralık sapması 1.8e-12
-üretim: 15 km'de 1048 engel, 4600 ışık, 44 güçlendirme; pencere en çok 31 engel / 136 ışık
-geçilebilirlik (paylı bot, güçlendirmesiz): 10 tohum × 12 km, ölen 0
-  tohum 101: 10000 m, skor 182544, ışık 2531, kıl payı 122, güç 7, parçalanan 0, en iyi kombo 2861, görev seviyesi 11, dizi en çok engel 36/ışık 142/düğüm 427
-  tohum 102: 10000 m, skor 179680, ışık 2607, kıl payı 104, güç 4, parçalanan 1, en iyi kombo 2892, görev seviyesi 10, dizi en çok engel 34/ışık 145/düğüm 427
-  tohum 103: 10000 m, skor 187027, ışık 2613, kıl payı 104, güç 8, parçalanan 4, en iyi kombo 2898, görev seviyesi 11, dizi en çok engel 36/ışık 137/düğüm 426
-  tohum 104: 10000 m, skor 190488, ışık 2637, kıl payı 101, güç 10, parçalanan 9, en iyi kombo 2913, görev seviyesi 11, dizi en çok engel 30/ışık 133/düğüm 431
-TÜM TESTLER GEÇTİ  (82.0 sn)
