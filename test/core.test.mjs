@@ -38,7 +38,7 @@ for (const seed of [1, 2, 3, 4, 5]) {
       ok(o.len <= jump * 0.62, `boşluk çok uzun s=${o.s} len=${o.len} zıplama=${jump.toFixed(1)}`);
       ok(o.s % K.DS === 0 && o.len % K.DS === 0, 'boşluk segment sınırına oturmuyor');
       for (const b of w.obs) if (b !== o && b.type !== 'gap') ok(b.s < o.s - 2 || b.s > o.s + o.len + 4, `boşluk içinde/dibinde engel s=${o.s}`);
-    } else if (o.type === 'full') {
+    } else if (o.type === 'full' || o.type === 'geyser') {
       const k = Math.round(o.s * 10); rows.set(k, (rows.get(k) || 0) + 1);
     }
   }
@@ -134,5 +134,13 @@ function runBot(seed, km, cfg, noPower) {
   ok(gg.over && gg.reason === 'gap', 'denge yokken boşluk öldürmedi');
 }
 
+// 6) Fıskiye: 600 m'den sonra çıkar; açıkken çarpar, kapalıyken geçilir; kapalı geçiş kıl payı sayılır
+{
+  const w = new C.World(3); w.ensure(8000); const gs = w.obs.filter(o => o.type === 'geyser');
+  ok(gs.length > 10, 'fıskiye üretilmedi (' + gs.length + ')'); ok(gs.every(o => o.s > 600), '600 m öncesi fıskiye');
+  const o = { type: 'geyser', s: 50, lane: 0, ph: 0, id: 1 }, p = C.newPlayer(); p.s = 50; p.x = 0; p.y = 0;
+  p.t = 0.1; ok(C.hitTest(p, [o], 0) === o, 'açık fıskiye çarpmadı'); p.t = 1.2; ok(C.hitTest(p, [o], 0) === null, 'kapalı fıskiye çarptı');
+  console.log(`fıskiye: 8 km'de ${gs.length} adet, ilk ${gs[0] && gs[0].s.toFixed(0)} m`);
+}
 console.log(`${fails === 0 ? 'TÜM TESTLER GEÇTİ' : fails + ' HATA'}  (${((Date.now() - t0) / 1000).toFixed(1)} sn)`);
 process.exit(fails ? 1 : 0);

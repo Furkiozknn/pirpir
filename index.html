@@ -181,6 +181,7 @@ const OB = {
   high:  { hd: 0.35, hw: 1.10, bottom: 1.05 },
   full:  { hd: 0.60, hw: 0.85 },
   mover: { hd: 0.60, hw: 0.70, h: 1.0 },
+  geyser: { hd: 0.55, hw: 0.85 }, // fıskiye: periyodik su sütunu; açıkken kristal gibi, kapalıyken geçilir
 };
 const A = { NONE: 0, LEFT: 1, RIGHT: 2, JUMP: 3, SLIDE: 4 };
 
@@ -199,6 +200,8 @@ function baseSpeed(s) { // 13 → 29 m/sn'ye yaklaşır; 5 km'den sonra yavaşç
 }
 function diffAt(s) { return clamp(s / 5000, 0, 1); }
 function moverX(o, t) { return o.amp * Math.sin(o.w * t + o.ph); }
+const GEY_T = 1.5, GEY_ON = 0.55; // periyot (sn) ve açık oranı
+function geyserOn(o, t) { const f = ((t + o.ph) / GEY_T) % 1; return f < GEY_ON; }
 
 /* ---------- Dünya: yol + engel üretimi ---------- */
 function World(seed) {
@@ -238,6 +241,11 @@ World.prototype.genPathTo = function (sEnd) {
     const cp = Math.cos(this.pitch);
     this.cx += Math.sin(this.yaw) * cp * DS; this.cz -= Math.cos(this.yaw) * cp * DS; this.cy += Math.sin(this.pitch) * DS;
   }
+};
+// 600 m'den sonra kristallerin bir kısmı fıskiye olur (yanında hep boş şerit kalır: geçilebilirlik değişmez)
+World.prototype.gOb = function (s, lane, s0) {
+  if (s0 > 600 && this.grng() < Math.min(0.45, (s0 - 600) / 2500)) { const o = this.addOb('geyser', s, lane); o.ph = this.grng() * GEY_T; return o; }
+  return this.addOb('full', s, lane);
 };
 World.prototype.addOb = function (type, s, lane) {
   const o = { id: this.nid++, type: type, s: s, lane: lane, len: 0, amp: 0, w: 0, ph: 0, dead: false, passed: false };
@@ -284,8 +292,8 @@ World.prototype.genPattern = function () {
       for (let k = 0; k < n; k++) for (let l = -1; l <= 1; l++) this.coinLine(s + beat * k, s + beat * (k + 0.7), l, k % 2 ? 1.5 : 0.9);
       this.marks.push({ s: s - 12, len: n * beat + 24, hit: false }); len = n * beat; break;
     }
-    case 'single': { const bl = rl(); this.addOb('full', s + beat * 0.5, bl); this.coinLine(s, s + beat, other(bl)); break; }
-    case 'double': { const fr = rl(); for (let l = -1; l <= 1; l++) if (l !== fr) this.addOb('full', s + beat * 0.5, l); this.coinLine(s, s + beat, fr); break; }
+    case 'single': { const bl = rl(); this.gOb(s + beat * 0.5, bl, s); this.coinLine(s, s + beat, other(bl)); break; }
+    case 'double': { const fr = rl(); for (let l = -1; l <= 1; l++) if (l !== fr) this.gOb(s + beat * 0.5, l, s); this.coinLine(s, s + beat, fr); break; }
     case 'lowrow': {
       const fl = R() < 0.4 && s > 260 ? rl() : 9;
       for (let l = -1; l <= 1; l++) this.addOb(l === fl ? 'full' : 'low', s + beat * 0.5, l);
@@ -406,6 +414,7 @@ function hitTest(p, obs, inf) {
     const dx = p.x - ox, lim = sp.hw + K.P_HW + inf * 0.2;
     if (dx > lim || dx < -lim) continue;
     if (o.type === 'full') return o;
+    if (o.type === 'geyser') { if (geyserOn(o, p.t)) return o; continue; }
     if (o.type === 'high') { if (p.y + (p.slideT > 0 ? K.P_HS : K.P_H) > sp.bottom - inf * 0.2) return o; }
     else if (p.y < sp.h + inf * 0.3) return o;
   }
@@ -617,6 +626,7 @@ Game.prototype.step = function (dt, act) {
       if (gapX >= 0) near = gapX < 0.55 || (o.type !== 'mover' && o.lane === this.prevLane && p.t - this.tLane < 0.25); // son anda şerit değiştirme
       else if (sp.h) near = p.y - sp.h < 0.4 || p.t - this.tJump < 0.22;   // son anda zıplama
       else if (o.type === 'high') near = p.t - this.tSlide < 0.18;        // son anda kayma
+      else if (o.type === 'geyser') near = true;                            // kapalı fıskiyenin içinden geçiş
       if (near) {
         this.run.near++; this.combo += 3; this.comboT = 1.7;
         const bonus = Math.round(40 * this.mult() * this.rm); this.score += bonus;
@@ -770,7 +780,7 @@ Bot.prototype.act = function (g) {
   return a;
 };
 
-root.Core = { K: K, OB: OB, A: A, World: World, Game: Game, Bot: Bot, BOT_PROFILES: BOT_PROFILES, plan: plan, baseSpeed: baseSpeed, diffAt: diffAt, moverX: moverX,
+root.Core = { K: K, OB: OB, A: A, World: World, Game: Game, Bot: Bot, BOT_PROFILES: BOT_PROFILES, plan: plan, baseSpeed: baseSpeed, diffAt: diffAt, moverX: moverX, geyserOn: geyserOn, GEY_T: GEY_T,
   movePlayer: movePlayer, hitTest: hitTest, newPlayer: newPlayer, defaultProfile: defaultProfile, fixProfile: fixProfile, makeDaily: makeDaily,
   missionText: missionText, MDEF: MDEF, COSTUMES: COSTUMES, ACH: ACH, UPG: UPG, UP_MAX: UP_MAX, daySeed: daySeed, rankOf: rankOf, rankMul: rankMul, upCost: upCost, buyUpgrade: buyUpgrade, buyCostume: buyCostume, mulberry32: mulberry32, clamp: clamp, lerp: lerp };
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -947,7 +957,12 @@ const gate = new THREE.Mesh(merge([
   [new THREE.OctahedronGeometry(0.42, 0), M(0, 4.95, 0), 0xffe36a],
 ]), lamb({ emissive: 0x2a6a5a }));
 gate.matrixAutoUpdate = false; gate.frustumCulled = false; scene.add(gate);
-const obMesh = { low: inst(gLow, obMat, 48), high: inst(gHigh, obMat, 48), full: inst(gFull, obMat, 48), mover: inst(gMover, obMat, 12) };
+// fıskiye: taban halkası ayrı (hep görünür), su sütunu açık/kapalı ölçeklenir
+const gGeyBase = merge([[new THREE.CylinderGeometry(0.95, 1.1, 0.25, 8), M(0, 0.12, 0), 0x4a8fb8], [new THREE.TorusGeometry(0.75, 0.12, 4, 10), M(0, 0.26, 0, Math.PI / 2, 0, 0), 0xbff6ff]]);
+const gGeyCol = merge([[new THREE.CylinderGeometry(0.55, 0.8, 3.2, 8, 1, true), M(0, 1.6, 0), 0xffffff], [new THREE.IcosahedronGeometry(0.75, 0), M(0, 3.25, 0), 0xffffff]]);
+const geyMat = new THREE.MeshLambertMaterial({ vertexColors: true, color: 0x9fefff, emissive: 0x2a7fa0, transparent: true, opacity: 0.82 });
+const obMesh = { low: inst(gLow, obMat, 48), high: inst(gHigh, obMat, 48), full: inst(gFull, obMat, 48), mover: inst(gMover, obMat, 12), geyser: inst(gGeyBase, obMat, 24) };
+const geyCol = inst(gGeyCol, geyMat, 24);
 const coinMesh = inst(new THREE.OctahedronGeometry(0.34, 0).scale(1, 1.3, 0.55),
   new THREE.MeshLambertMaterial({ color: 0xffd84a, emissive: 0x9a6a00 }), 240);
 coinMesh.geometry.computeVertexNormals();
@@ -1360,7 +1375,7 @@ function updateHud() {
   if (hudCache.pups !== h) { hudCache.pups = h; $('pups').innerHTML = h; }
 }
 function showOver() { setTimeout(fitOvl, 0);
-  const R = { gap: 'Boşluğa düştün', low: 'Dikenlere takıldın', high: 'Kemere çarptın', full: 'Kristale çarptın', mover: 'Kirpi top seni devirdi' };
+  const R = { gap: 'Boşluğa düştün', low: 'Dikenlere takıldın', high: 'Kemere çarptın', full: 'Kristale çarptın', geyser: 'Fıskiye seni savurdu', mover: 'Kirpi top seni devirdi' };
   $('oTitle').textContent = game.reason === 'gap' ? 'DÜŞTÜN!' : 'ÇARPTIN!';
   $('oReason').textContent = R[game.reason] || '';
   $('oScore').textContent = game.score.toLocaleString('tr-TR'); $('oDist').textContent = Math.floor(game.dist()) + ' m'; $('oCoins').textContent = game.coins + (game.earned ? ' +' + game.earned : '');
@@ -1392,7 +1407,13 @@ function openShop() {
 }
 
 /* ---------- İlk koşularda öğretici ipuçları ---------- */
-let hintId = 0;
+let hintId = 0, geyHints = 0, geyHintId = 0;
+// fıskiye ilk kez geç parkurda çıkar: oturum başına ilk üç fıskiyede kısa açıklama
+function geyHint() {
+  const p = game.p, v = game.v, obs = game.world.obs;
+  for (let i = 0; i < obs.length; i++) { const o = obs[i]; if (o.type !== 'geyser' || o.id <= geyHintId) continue; const ds = o.s - p.s; if (ds < v * 0.6 || ds > v * 1.6) continue;
+    geyHintId = o.id; geyHints++; banner('FISKİYE! kapanınca içinden geç (+kıl payı) ya da şerit değiştir', 1500); return; }
+}
 function tutorial() {
   const p = game.p, v = game.v, obs = game.world.obs;
   for (let i = 0; i < obs.length; i++) {
@@ -1401,6 +1422,7 @@ function tutorial() {
     const ds = o.s - p.s; if (ds < v * 0.55 || ds > v * 1.35) continue;
     if (o.type === 'gap') { hintId = o.id; banner('BOŞLUK!  ↑ ZIPLA', 900); return; }
     if (o.type === 'mover') { hintId = o.id; banner('↑ ÜSTÜNDEN ZIPLA', 900); return; }
+    if (o.type === 'geyser') { hintId = o.id; banner('FISKİYE: KAPANINCA GEÇ ya da ŞERİT DEĞİŞTİR', 1300); return; }
     if (o.lane !== p.lane) continue;
     hintId = o.id; banner(o.type === 'low' ? '↑ ZIPLA' : o.type === 'high' ? '↓ KAY' : '← → ŞERİT DEĞİŞTİR', 900); return;
   }
@@ -1408,7 +1430,7 @@ function tutorial() {
 
 /* ---------- Olaylar ---------- */
 const _p = V3(0, 0, 0);
-const OBCOL = { low: 0xff6fa5, high: 0xffc93c, full: 0xff7a4f, mover: 0xffd23f };
+const OBCOL = { low: 0xff6fa5, high: 0xffc93c, full: 0xff7a4f, mover: 0xffd23f, geyser: 0x9fefff };
 function handleEvents() {
   const evs = game.events, demo = state === 'menu';
   for (let i = 0; i < evs.length; i++) {
@@ -1536,7 +1558,7 @@ function render(dt) {
   finL.count = finR.count = nfl; finL.instanceMatrix.needsUpdate = true; finR.instanceMatrix.needsUpdate = true;
 
   // engeller
-  const cnt = { low: 0, high: 0, full: 0, mover: 0 }, sFar = p.s + K.AHEAD - 2;
+  const cnt = { low: 0, high: 0, full: 0, mover: 0, geyser: 0 }, sFar = p.s + K.AHEAD - 2; let gc = 0;
   let nwm = 0;
   for (let g = 0; g < gaps.length && nwm < 28; g++) {
     const o = gaps[g]; if (o.s > sFar) continue;
@@ -1558,7 +1580,12 @@ function render(dt) {
     } else frameAt(o.s, o.lane * K.LANE_W, 0, _m);
     if (sc < 1) scl(_m, sc, sc, sc);
     mesh.setMatrixAt(cnt[o.type]++, _m);
+    if (o.type === 'geyser' && gc < 24) { // açılırken fışkırır, kapanırken çöker
+      const f = ((p.t + o.ph) / C.GEY_T) % 1, on = C.geyserOn(o, p.t), a = on ? Math.min(1, f / 0.08) : Math.max(0.04, 1 - (f - 0.55) / 0.1);
+      _l.copy(_m); scl(_l, 1, Math.max(0.04, a) * (0.92 + 0.08 * Math.sin(p.t * 30 + o.s)), 1); geyCol.setMatrixAt(gc++, _l);
+    }
   }
+  geyCol.count = gc; geyCol.instanceMatrix.needsUpdate = true;
   for (const k in obMesh) { obMesh[k].count = cnt[k]; obMesh[k].instanceMatrix.needsUpdate = true; }
 
   // ışıklar
@@ -1687,6 +1714,7 @@ function loop(now) {
     if (toastT > 0) { toastT -= dt; if (toastT <= 0) $('toast').classList.remove('on'); }
     if (state === 'play' || state === 'dying') updateHud();
     if (state === 'play' && !BOT && profile.runs < 3 && game.dist() < 900) tutorial();
+    if (state === 'play' && !BOT && geyHints < 3) geyHint();
   }
   render(state === 'pause' ? 0 : dt);
 }

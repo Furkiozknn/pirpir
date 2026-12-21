@@ -47,6 +47,7 @@ Hata ayıklama parametreleri: `?bot=1` (otomatik oynatıcı), `?fps=1` (kare hı
 
 ## Sürüm
 
+- `v0.4.0`: yeni engel Fıskiye (600 m'den sonra): açılıp kapanan su sütunu; kapanınca içinden geç, kıl payı kazan.
 - `v0.3.0`: siluetli uzak plan, okunur HUD; menüler küçük pencerede kaydırmasız sığıyor.
 - `v0.2.0`: oyun sonunda biriken ışığın neye yettiğini gösteren satır ve kostüm/atölye kısayolu; boşluğa düşüş de ilk hata affına girdi.
 - `v0.1.1`: küçük pencerelerde (960x540 ve altı) ana menü yerleşimi düzeltildi.

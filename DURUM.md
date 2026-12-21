@@ -203,3 +203,13 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 - Yedekler: aşağıda.
 - Görsel yenileme sonrası: `_yedek\sonsuz-kosu_20261219-024259_gorsel-yenileme.zip`. Değişiklik öncesi ayrı yedek alınmadı; önceki hâl git'teki v0.2.0 sürümüdür.
 - İkon değişmedi (elmas ışık tohumu yeni görünüşle uyumlu); kapak, afiş ve 4 ekran görüntüsü yeniden üretildi.
+
+## Yeni engel: Fıskiye (19.12.2026)
+- Neden: REKABET'te engel çeşidi dörtle sınırlıydı ve hepsi sabit zamanlıydı; zamanlama okuması isteyen engel yoktu.
+- Kural: 600 m'den sonra tek ve çift engel kalıplarında kristal yerine çıkar; payı mesafeyle artar, en çok %45. 1,5 sn döngü; 0,55'i açık (su sütunu, çarpar), kalanı kapalı (içinden geçilir). Kapalıyken içinden geçmek kıl payı sayılır. Ölüm nedeni: "Fıskiye seni savurdu".
+- Görünüm: hep görünen taban halkası + açılırken fışkıran, kapanırken çöken yarı saydam su sütunu. Oturumdaki ilk üç fıskiyede kısa açıklama şeridi.
+- Test: `node test/core.test.mjs` geçti; 8 km'de 27 fıskiye, ilki ~1100 m; açıkken çarpar, kapalıyken geçilir; paylı bot 10 tohum × 12 km'de ölmedi (fıskiye "tam" sayıldı, üç şerit kapanmıyor).
+- Tarayıcı (başsız Edge, bot, 1280x720): 6 fıskiye öne yerleştirildi, bot hepsini geçti (ölüm 0), 57 kare/sn, hata 0. Açık sütun ve kapalı taban ekranda okunuyor.
+- Test edilemeyen: insan oyuncu için 1,5 sn döngünün zorluğu; açıklama şeridi yalnız kod incelemesiyle doğrulandı (bot kipinde gösterilmiyor).
+- Önerilen sürüm **v0.4.0**. README satırı: "v0.4.0: yeni engel Fıskiye — açılıp kapanan su sütunu; kapanınca içinden geç, kıl payı kazan."
+- Yedek: `_yedek\sonsuz-kosu_20261219-042642_fiskiye.zip`.

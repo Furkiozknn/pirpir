@@ -233,3 +233,5 @@ Acemi ve sıradan profillerin ortanca süresi değişmedi [yargı]:
 - **Konsol hatası:** 0. Çekirdek testleri geçti.
 - **Test edilemeyen:** Intel UHD gerçek pencere, telefon dokunmatiği, renk körlüğü simülasyonu.
 
+## 10. Fıskiye (içerik, 19 Aralık 2026)
+Kalan en değerli eksik engel çeşidiydi: dört engelin hepsi sabitti, zamanlama gerektiren yoktu. Fıskiye eklendi (ayrıntı DURUM.md). Ölçülen: geçilebilirlik bozulmadı, kare hızı 57.
