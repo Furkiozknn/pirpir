@@ -213,3 +213,13 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 - Test edilemeyen: insan oyuncu için 1,5 sn döngünün zorluğu; açıklama şeridi yalnız kod incelemesiyle doğrulandı (bot kipinde gösterilmiyor).
 - Önerilen sürüm **v0.4.0**. README satırı: "v0.4.0: yeni engel Fıskiye — açılıp kapanan su sütunu; kapanınca içinden geç, kıl payı kazan."
 - Yedek: `_yedek\sonsuz-kosu_20261219-042642_fiskiye.zip`.
+
+## Coşku ve müzik (22.12.2026, v0.5.0)
+- Neden: geç oyun ustaya kolay, ilk koşular yeni oyuncuya sertti; hız herkese aynıydı.
+- Kural: kıl payı, mücevher ve her 100'lük kombo yarım basamak verir (5 basamak; basamak başına hız %3,5, puan %15). 12 sn kazanç olmazsa yavaşça söner. 5. basamakta Taşkın: 10 sn ışıklar çift, sonra 2. basamağa iner. Sendeleme coşkuyu sıfırlar, yol 8 sn boyunca %18'den başlayarak yavaş akar.
+- Kolaylık: ilk koşu %10, son üç koşu ortalaması 400 m altındaysa %12, 900 m altındaysa %6 yavaş. Günün Parkuru'nda kapalı.
+- Test: `node test/core.test.mjs`; tam coşkuda paylı bot 3 tohum × 8 km'de ölmedi.
+- Eski/yeni kıyas (70'er koşu, 4 km sınırlı): acemi model 354 → 369 m, koşu süresi 0,42 → 0,50 dk; sıradan model 1704 → 1569 m, 1,65 → 1,72 dk (fark gürültü düzeyinde; model tepki süresini hesaba katmıyor).
+- Ölçüm: benzetimdeki dikkatli model 12 km'de 12 kez taştı ama yine ölmedi; usta için tavan hâlâ insan oyuncuyla denenmeli.
+- Müzik: CC0 "Sketchbook 2024-08-07" (Abstraction), hızı koşuyla artar. Model paketi kullanılmadı: kuş, yol ve engeller aynı kodla üretilen düşük çokgenli biçemde, hazır paket karışık dururdu.
+- Test edilemeyen: gerçek oyuncu, müziğin kulakla dengesi.

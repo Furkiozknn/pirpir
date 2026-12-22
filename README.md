@@ -21,11 +21,13 @@ A single-file 3D endless runner for the browser, built with three.js.
 
 - Üç şerit, zıplama, kayma, boşluklar, hareketli engeller; kıvrılan ve dalgalanan prosedürel parkur
 - Güçlendirmeler: mıknatıs, kalkan, çift puan, hız patlaması
+- Coşku: kıl payı, mücevher ve uzun kombo canlıyı coşturur; hız ve puan basamak basamak artar, taşınca ışıklar 10 sn çift sayılır. Sendeleyince söner ve yol bir süre yavaşlar
+- Yeni başlayana ve kısa koşana biraz daha yavaş yol (Günün Parkuru hariç)
 - Kombo, kıl payı bonusu, görevler, günlük görev, rütbe
 - Günün Parkuru: herkes için aynı, tarihe bağlı parkur
 - Rekor kapısı: en uzak mesafen parkurda bir kapı olarak durur
 - Üç bölge, dört kostüm, atölye yükseltmeleri
-- Bütün görseller ve sesler kodla üretilir; hazır varlık yok
+- Bütün görseller ve ses efektleri kodla üretilir. Müzik: Abstraction (Tallbeard Studios), CC0; bkz. [muzik/KAYNAK.txt](muzik/KAYNAK.txt)
 
 ## Yerelde çalıştırma
 
@@ -47,6 +49,7 @@ Hata ayıklama parametreleri: `?bot=1` (otomatik oynatıcı), `?fps=1` (kare hı
 
 ## Sürüm
 
+- `v0.5.0`: Coşku ve Taşkın; yeni başlayana yavaş yol, sendeleyince nefes payı; müzik; "Taşkın" başarımı.
 - `v0.4.0`: yeni engel Fıskiye (600 m'den sonra): açılıp kapanan su sütunu; kapanınca içinden geç, kıl payı kazan.
 - `v0.3.0`: siluetli uzak plan, okunur HUD; menüler küçük pencerede kaydırmasız sığıyor.
 - `v0.2.0`: oyun sonunda biriken ışığın neye yettiğini gösteren satır ve kostüm/atölye kısayolu; boşluğa düşüş de ilk hata affına girdi.

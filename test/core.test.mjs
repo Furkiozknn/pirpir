@@ -142,5 +142,30 @@ function runBot(seed, km, cfg, noPower) {
   p.t = 0.1; ok(C.hitTest(p, [o], 0) === o, 'açık fıskiye çarpmadı'); p.t = 1.2; ok(C.hitTest(p, [o], 0) === null, 'kapalı fıskiye çarptı');
   console.log(`fıskiye: 8 km'de ${gs.length} adet, ilk ${gs[0] && gs[0].s.toFixed(0)} m`);
 }
+
+// 7) Coşku: kıl payı artırır, hız ve puan yükselir, taşınca ışık çift; sendeleme söndürür ve yolu yavaşlatır
+{
+  const CO = C.CO, mk = pr => { const g = new C.Game(21, pr || C.defaultProfile()); g.world.obs = []; g.world.coins = []; g.world.ensure = () => {}; return g; };
+  const pr = C.defaultProfile(); pr.recent = [2000, 2000, 2000]; const g = mk(pr);
+  ok(g.ease === 1 && g.vm === 1, 'usta oyuncuya kolaylık uygulandı');
+  g.addHeat(CO.near); ok(g.cosku() === 0, 'tek kıl payı basamak atlattı'); g.addHeat(CO.near); g.addHeat(CO.near); ok(g.cosku() === 1 && g.events.some(e => e.type === 'cosku'), 'coşku basamağı gelmedi');
+  for (let i = 0; i < 120; i++) g.step(K.DT, 0); ok(g.vm > 1.03 && g.coMul() === 1 + CO.score || g.cosku() === 0, 'coşku hızı artırmadı');
+  for (let i = 0; i < 12; i++) g.addHeat(CO.near); ok(g.tasT === CO.tasT && g.run.tas === 1, 'taşkın başlamadı');
+  const c0 = g.coins; g.world.coins = [{ s: g.p.s + 0.5, x: g.p.x, y: 0.9, taken: false }]; g.step(K.DT, 0); ok(g.coins === c0 + 2, 'taşkında ışık çift sayılmadı');
+  for (let i = 0; i < 60 * (CO.tasT + 0.2); i++) g.step(K.DT, 0); ok(g.tasT === 0 && g.cosku() <= CO.sonra && g.cosku() >= CO.sonra - 1, 'taşkın bitince basamak yanlış');
+  const v0 = g.vm; g.world.obs = [{ id: 1e6, type: 'full', s: g.p.s + 3, lane: g.p.lane, len: 0, dead: false, passed: false }]; for (let i = 0; i < 40; i++) g.step(K.DT, 0);
+  ok(g.run.stumbles === 1 && g.cosku() === 0 && g.vm < v0 - 0.1 && g.vm < 0.95, 'sendeleme yolu yavaşlatmadı (' + g.vm.toFixed(2) + ')');
+  ok(mk().ease < 1, 'ilk koşuda kolaylık yok'); const zor = C.defaultProfile(); zor.recent = [150, 200, 300]; zor.runs = 3; ok(mk(zor).ease === 0.88, 'kısa koşan oyuncuya kolaylık yok');
+  const gd = mk(zor); gd.dayKey = 'x'; for (let i = 0; i < 180; i++) gd.step(K.DT, 0); ok(Math.abs(gd.vm - 1) < 1e-6, 'günün parkurunda kolaylık uygulandı');
+  ok(JSON.stringify(C.fixProfile({ recent: ['a', -1, 5, 6, 7, 8] }).recent) === '[6,7,8]', 'son koşular onarılmadı');
+}
+// 8) En yüksek coşkuda da her parkur geçilebilir olmalı
+{
+  let dead = 0, tas = 0; const seeds = quick ? [31] : [31, 32, 33], km = quick ? 4 : 8;
+  for (const seed of seeds) { const pr = C.defaultProfile(); pr.recent = [5000]; const g = new C.Game(seed, pr), bot = new C.Bot({ inflate: 0.3, decSteps: 10, depth: 9 });
+    while (!g.over && g.dist() < km * 1000) { for (const u of g.world.pups) u.taken = true; if (g.dist() > 200) { g.heat = C.CO.max; g.tasT = 5; } g.step(K.DT, bot.act(g)); g.events.length = 0; }
+    if (g.over) { dead++; console.log(`  tohum ${seed}: coşkuda ${g.dist().toFixed(0)} m'de öldü (${g.reason})`); } }
+  console.log(`tam coşkuda geçilebilirlik: ${seeds.length} tohum × ${km} km, ölen ${dead}`); ok(dead === 0, 'tam coşkuda parkur geçilemedi');
+}
 console.log(`${fails === 0 ? 'TÜM TESTLER GEÇTİ' : fails + ' HATA'}  (${((Date.now() - t0) / 1000).toFixed(1)} sn)`);
 process.exit(fails ? 1 : 0);
