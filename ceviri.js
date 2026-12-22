@@ -115,6 +115,7 @@ window.CEVIRI = [
   ["Kirpi top seni devirdi", "The urchin ball knocked you over"],
   ["ÇARPTIN!", "CRASHED!"],
   ["★ YENİ REKOR! ★", "★ NEW RECORD! ★"],
+  ["En iyi koşuların", "Your best runs"],
   ["En iyi: #", "Best: #"],
   ["Başarım: {}", "Achievement: {}"],
   ["Günün parkuru: {}", "Daily course: {}"],

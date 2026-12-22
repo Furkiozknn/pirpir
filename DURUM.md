@@ -231,3 +231,7 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 ## v0.6.2 (22.12.2026)
 - Telefonda dokunmatik anlatım ve yerleşim, İngilizce arayüzde kalan Türkçeler, ses düzeyi dengesi.
 - Dokunmatikte ayrı metin: çeviri tablosunda `DOKUNMA`. Paylaşma düğmesi tıklanarak denendi.
+
+## v0.7.0 (22.12.2026)
+- Oyun sonunda en iyi beş koşun (skor, mesafe, tarih).
+- Liste: `profile.top`, `game.topRank`.

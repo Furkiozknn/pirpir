@@ -167,5 +167,9 @@ function runBot(seed, km, cfg, noPower) {
     if (g.over) { dead++; console.log(`  tohum ${seed}: coşkuda ${g.dist().toFixed(0)} m'de öldü (${g.reason})`); } }
   console.log(`tam coşkuda geçilebilirlik: ${seeds.length} tohum × ${km} km, ölen ${dead}`); ok(dead === 0, 'tam coşkuda parkur geçilemedi');
 }
+{ const pr = C.defaultProfile(), sira = [];
+  for (const s of [100, 500, 300, 0, 200, 400, 50, 450]) { const g = new C.Game(3, pr); g.score = s; g.die('test'); sira.push(g.topRank); }
+  ok(pr.top.map(x => x.s).join() === '500,450,400,300,200' && sira[7] === 1 && sira[6] >= 5, 'en iyi 5 koşu listesi: ' + pr.top.map(x => x.s).join());
+  ok(C.fixProfile({ top: [{ s: 5 }, null, { s: 'x' }, { s: 9, m: 3 }] }).top.map(x => x.s).join() === '9,5', 'bozuk liste onarılmadı'); }
 console.log(`${fails === 0 ? 'TÜM TESTLER GEÇTİ' : fails + ' HATA'}  (${((Date.now() - t0) / 1000).toFixed(1)} sn)`);
 process.exit(fails ? 1 : 0);

@@ -66,6 +66,8 @@
   .card.flash { border-color:#ffe36a; box-shadow:0 0 0 3px rgba(255,227,106,.55), 0 0 26px rgba(255,227,106,.4); }
   .lore { margin-top:10px; font-size:14px; font-style:italic; opacity:.92; text-shadow:0 1px 4px rgba(0,0,0,.7); max-width:680px; }
   .stats { display:flex; gap:22px; justify-content:center; margin-top:10px; font-size:17px; font-weight:800; }
+  #oTop { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 8px; margin-top:8px; font-size:14px; } #oTop:empty { display:none; }
+  #oTop span { padding:3px 9px; border-radius:9px; background:rgba(255,255,255,.12); } #oTop .ben { background:#ffe36a; color:#3a2350; font-weight:800; }
   .stats b { display:block; font-size:28px; color:#ffe36a; }
   #costumes { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
   .cos { pointer-events:auto; cursor:pointer; width:78px; padding:6px 3px; border-radius:12px; border:2px solid rgba(255,255,255,.2); font-size:12px; font-weight:800; }
@@ -159,6 +161,7 @@
   <div class="stats"><div>SKOR<b id="oScore">0</b></div><div>MESAFE<b id="oDist">0</b></div><div>IŞIK<b id="oCoins">0</b></div></div>
   <div id="oBest" style="margin-top:8px;font-weight:800;color:#7dffd9"></div>
   <div id="oRun" style="margin-top:4px;font-size:14px;opacity:.9"></div>
+  <div id="oTop"></div>
   <div id="oShop"></div>
   <div class="card"><h3>GÖREVLER</h3><div id="oMis"></div></div>
   <button class="btn" id="bAgain">TEKRAR KOŞ</button>
@@ -166,8 +169,8 @@
 </div></div>
 <div id="err"></div>
 
-<script src="ceviri.js?v=0.6.2"></script>
-<script src="ortak.js?v=0.6.2"></script>
+<script src="ceviri.js?v=0.7.0"></script>
+<script src="ortak.js?v=0.7.0"></script>
 <script id="core">
 /* ===== ÇEKİRDEK MANTIK (DOM'suz; Node testleri bu bloğu ayıklayıp çalıştırır) ===== */
 (function (root) {
@@ -470,7 +473,7 @@ function newMission(profile) {
   return { type: type, target: df.base + df.step * lvl, prog: 0, reward: 50 + 25 * lvl };
 }
 function defaultProfile() {
-  const p = { v: 1, best: 0, totalCoins: 0, wallet: 0, runs: 0, mlevel: 0, mseq: 0, missions: [], costume: 'mint', owned: ['mint'], up: { magnet: 0, x2: 0, boost: 0 }, ach: {}, fest: 0, gems: 0, daily: null, dayRun: null, mute: false, bestDist: 0 };
+  const p = { v: 1, best: 0, totalCoins: 0, wallet: 0, runs: 0, mlevel: 0, mseq: 0, missions: [], costume: 'mint', owned: ['mint'], up: { magnet: 0, x2: 0, boost: 0 }, ach: {}, fest: 0, gems: 0, daily: null, dayRun: null, top: [], mute: false, bestDist: 0 };
   for (let i = 0; i < 3; i++) p.missions.push(newMission(p));
   return p;
 }
@@ -493,6 +496,7 @@ function fixProfile(p) { // bozuk / eski / elle değiştirilmiş kaydı onarır;
   else { p.daily.prog = num(p.daily.prog, 0); p.daily.target = num(p.daily.target, 1) || 1; p.daily.done = p.daily.done === true; }
   if (!p.dayRun || typeof p.dayRun !== 'object' || typeof p.dayRun.date !== 'string') p.dayRun = null;
   else { p.dayRun.best = num(p.dayRun.best, 0); p.dayRun.tries = num(p.dayRun.tries, 0); }
+  p.top = Array.isArray(p.top) ? p.top.filter(x => x && num(x.s, 0) > 0).map(x => ({ s: Math.floor(x.s), m: Math.floor(num(x.m, 0)), t: num(x.t, 0) })).sort((a, b) => b.s - a.s).slice(0, 5) : [];
   p.mute = p.mute === true;
   p.recent = Array.isArray(p.recent) ? p.recent.filter(x => typeof x === 'number' && isFinite(x) && x >= 0).slice(-3) : [];
   return p;
@@ -585,6 +589,9 @@ Game.prototype.die = function (reason) {
   this.score = Math.floor(this.score);
   this.newBest = this.score > pr.best;
   if (this.newBest) pr.best = this.score;
+  if (!pr.top) pr.top = [];
+  this.topRank = this.score > 0 ? pr.top.filter(x => x.s >= this.score).length : 9;   // en iyi 5 koşu
+  if (this.topRank < 5) { pr.top.splice(this.topRank, 0, { s: this.score, m: Math.floor(this.dist()), t: Date.now() }); pr.top.length = Math.min(5, pr.top.length); }
   pr.bestDist = Math.max(pr.bestDist || 0, Math.floor(this.dist()));
   if (this.dayKey) {
     if (!pr.dayRun || pr.dayRun.date !== this.dayKey) pr.dayRun = { date: this.dayKey, best: 0, tries: 0 };
@@ -1419,6 +1426,8 @@ function showOver() { setTimeout(fitOvl, 0);
   $('oBest').textContent = (game.newBest ? '★ YENİ REKOR! ★' : 'En iyi: ' + profile.best.toLocaleString('tr-TR')) + (game.newAch && game.newAch.length ? '   ·   Başarım: ' + game.newAch.join(', ') : '');
   if (game.dayKey && profile.dayRun) $('oBest').textContent += '   ·   Günün parkuru: ' + (game.dayBest ? 'yeni günlük en iyi! ' : 'en iyi ') + profile.dayRun.best.toLocaleString('tr-TR') + ' (' + profile.dayRun.tries + '. deneme)';
   $('oRun').textContent = 'En iyi kombo ' + game.bestCombo + '  ·  Kıl payı ' + game.run.near + '  ·  Güçlendirme ' + game.run.powers + '  ·  Sendeleme ' + game.run.stumbles + (game.maxCo ? '  ·  En yüksek coşku ' + game.maxCo : '');
+  const gun = t => { const d = new Date(t); return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0'); };
+  $('oTop').innerHTML = profile.top.length < 2 ? '' : '<b style="width:100%">En iyi koşuların</b>' + profile.top.map((x, i) => `<span${i === game.topRank ? ' class="ben"' : ''}>${i + 1}. ${x.s.toLocaleString('tr-TR')} · ${x.m} m · ${gun(x.t)}</span>`).join('');
   $('oMis').innerHTML = misHtml(profile.missions, profile.daily);
   const sh = shopNote(), se = $('oShop');
   se.innerHTML = sh.html; se.style.display = sh.html ? '' : 'none'; se.classList.toggle('can', sh.can);
