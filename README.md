@@ -51,6 +51,7 @@ Hata ayıklama parametreleri: `?bot=1` (otomatik oynatıcı), `?fps=1` (kare hı
 
 ## Sürüm
 
+- `v0.6.1`: itch.io tam ekran düğmesi sağ alttaki ses ve paylaş düğmelerini örtmüyor.
 - `v0.6.0`: İngilizce arayüz (menüdeki düğme), genel ses seviyesi ve oyun sonunda skor paylaşma.
 - `v0.5.0`: Coşku ve Taşkın; yeni başlayana yavaş yol, sendeleyince nefes payı; müzik; "Taşkın" başarımı.
 - `v0.4.0`: yeni engel Fıskiye (600 m'den sonra): açılıp kapanan su sütunu; kapanınca içinden geç, kıl payı kazan.
