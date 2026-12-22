@@ -165,6 +165,8 @@
 </div></div>
 <div id="err"></div>
 
+<script src="ceviri.js?v=0.6.0"></script>
+<script src="ortak.js?v=0.6.0"></script>
 <script id="core">
 /* ===== ÇEKİRDEK MANTIK (DOM'suz; Node testleri bu bloğu ayıklayıp çalıştırır) ===== */
 (function (root) {
@@ -1243,7 +1245,7 @@ function auInit() {
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     const ctx = AU.ctx = new AC();
     AU.master = ctx.createGain(); AU.master.gain.value = profile.mute ? 0 : 0.55;
-    const comp = ctx.createDynamicsCompressor(); AU.master.connect(comp); comp.connect(ctx.destination);
+    const comp = ctx.createDynamicsCompressor(); AU.master.connect(comp); comp.connect(Ortak.ses(ctx));
     AU.an = ctx.createAnalyser(); AU.an.fftSize = 8192; comp.connect(AU.an);
     AU.sfx = ctx.createGain(); AU.sfx.gain.value = 0.9; AU.sfx.connect(AU.master);
     AU.mus = ctx.createGain(); AU.mus.gain.value = 0.3; AU.mus.connect(AU.master);
@@ -1762,6 +1764,9 @@ if (Q.get('ses') === '1') auInit();
 if (BOT) { newGame(false); setState('play'); } else toMenu();
 window.__game = () => game;
 requestAnimationFrame(loop);
+// dil, ses seviyesi, paylaşma
+Ortak.kur({ kose: { left: '8px', top: '8px' }, adres: 'https://furkiozknn.github.io/pirpir/', menude: () => state === 'menu' || state === 'pause',
+  paylas: () => state === 'over' ? `Pırpır'da ${Math.floor(game.dist())} m koştum, ${game.score} puan yaptım. Geçebilir misin?` : '' });
 </script>
 </body>
 </html>

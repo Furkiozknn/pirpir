@@ -223,3 +223,7 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 - Ölçüm: benzetimdeki dikkatli model 12 km'de 12 kez taştı ama yine ölmedi; usta için tavan hâlâ insan oyuncuyla denenmeli.
 - Müzik: CC0 "Sketchbook 2024-08-07" (Abstraction), hızı koşuyla artar. Model paketi kullanılmadı: kuş, yol ve engeller aynı kodla üretilen düşük çokgenli biçemde, hazır paket karışık dururdu.
 - Test edilemeyen: gerçek oyuncu, müziğin kulakla dengesi.
+
+## Dil, ses, paylaşma (v0.6.0, 22.12.2026)
+- `ortak.js` + `ceviri.js`. Kodda Türkçe metin anahtardır; yeni metin ekleyince `ceviri` tablosuna İngilizcesi de eklenir (`#` sayı, `{}` herhangi metin, sıra aynı kalmalı).
+- Çevrilmemiş metinler: konsolda `Ortak.eksik`.

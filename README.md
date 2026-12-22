@@ -1,5 +1,7 @@
 # Pırpır: Dalgasırtı Koşusu
 
+*English:* free browser game, [play it here](https://furkiozknn.github.io/pirpir/). The menu has a Türkçe/English button.
+
 Tarayıcıda çalışan 3D sonsuz koşu oyunu. Fener kuşu Pırpır, okyanusun üstünde kıvrılan dev canlı Dalgasırtı'nın
 sırtında koşar ve ışık tohumu toplar.
 
@@ -49,6 +51,7 @@ Hata ayıklama parametreleri: `?bot=1` (otomatik oynatıcı), `?fps=1` (kare hı
 
 ## Sürüm
 
+- `v0.6.0`: İngilizce arayüz (menüdeki düğme), genel ses seviyesi ve oyun sonunda skor paylaşma.
 - `v0.5.0`: Coşku ve Taşkın; yeni başlayana yavaş yol, sendeleyince nefes payı; müzik; "Taşkın" başarımı.
 - `v0.4.0`: yeni engel Fıskiye (600 m'den sonra): açılıp kapanan su sütunu; kapanınca içinden geç, kıl payı kazan.
 - `v0.3.0`: siluetli uzak plan, okunur HUD; menüler küçük pencerede kaydırmasız sığıyor.
