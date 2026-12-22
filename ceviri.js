@@ -161,4 +161,9 @@ window.CEVIRI = [
   ["↑ ZIPLA", "↑ JUMP"],
   ["{} #. seviye", "{} level #"],
   ["# m", "# m"],
+  ["Parmağını kaydır: sola ve sağa şerit, yukarı zıpla, aşağı kay", "Swipe: left and right change lanes, up jumps, down slides"],
+  ["Kıl payı ve uzun kombo canlıyı coşturur: hız ve puan artar", "Near misses and long combos thrill the creature: more speed and points"],
+];
+// Parmakla oynanırken: [Türkçe metin, dokunmatikte Türkçesi, dokunmatikte İngilizcesi].
+window.DOKUNMA = [
 ];

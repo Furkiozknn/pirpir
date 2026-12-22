@@ -106,6 +106,7 @@
     #menu .mrow .card { flex-basis:100%; }
     #menu .lore { font-size:12px; }
   }
+  @media (orientation:portrait) { #menu { padding-top:52px; } }   /* üst köşe dil ve ses düğmelerinin */
   /* Çok kısa pencere (640x360 gömülü çerçeve): önce az önemli satırlar gizlenir, kartlar yan yana; kalan sığmazsa fitOvl küçültür */
   @media (max-height:420px) {
     #menu h1 small, #menu .hint, #mAch, #mAchH, #menu .card h3 small { display:none; }
@@ -142,7 +143,7 @@
     <div class="card"><h3>KOSTÜM</h3><div id="costumes"></div><h3 style="margin-top:10px">ATÖLYE</h3><div id="upgrades"></div></div>
   </div>
   <button class="btn alt" id="bMute">SES</button>
-  <div class="hint">← → şerit · ↑ / Boşluk zıpla · ↓ kay · P duraklat · M ses · F kare hızı<br>Kıl payı ve uzun kombo canlıyı coşturur: hız ve puan artar · Dokunmatik: kaydır (sola, sağa, yukarı, aşağı)</div>
+  <div class="hint"><span class="kl">← → şerit · ↑ / Boşluk zıpla · ↓ kay · P duraklat · M ses · F kare hızı</span><span class="dk">Parmağını kaydır: sola ve sağa şerit, yukarı zıpla, aşağı kay</span><br>Kıl payı ve uzun kombo canlıyı coşturur: hız ve puan artar</div>
 </div></div>
 
 <div id="pause" class="ovl">
@@ -165,8 +166,8 @@
 </div></div>
 <div id="err"></div>
 
-<script src="ceviri.js?v=0.6.1"></script>
-<script src="ortak.js?v=0.6.1"></script>
+<script src="ceviri.js?v=0.6.2"></script>
+<script src="ortak.js?v=0.6.2"></script>
 <script id="core">
 /* ===== ÇEKİRDEK MANTIK (DOM'suz; Node testleri bu bloğu ayıklayıp çalıştırır) ===== */
 (function (root) {
