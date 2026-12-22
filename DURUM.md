@@ -238,3 +238,6 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 
 ## v0.7.1 (22.12.2026)
 - İngilizcede Türkçe kalan dört görev adı çevrildi.
+
+## v0.7.2 (23.12.2026)
+- Tablet düzeltmeleri. Android geri tuşu oyunu duraklatır, sayfadan çıkarmaz; duraklatınca dil ve ses düğmeleri skoru örtmez, menüde sürüm yazar.
