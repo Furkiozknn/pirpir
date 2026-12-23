@@ -276,9 +276,13 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 
 ## Market
 - Kurallar ve ekran `market.js` (yedi web oyununda aynı dosya, asıl testi `yaris/test/market.test.mjs`). Ürünler ve cüzdan oyunun kendi kodunda, `market` başlığı altında.
-- Para: `profile.wallet` (Ä±ÅŸÄ±k), `profile.mucevher` (harcanabilir mÃ¼cevher; `profile.gems` toplam sayaÃ§ olarak kalÄ±r). Seviye oyunun kendi rÃ¼tbesi (`rankOf`), `sv()` ile verilir.
-- KostÃ¼m ve kademeler yine `owned`, `costume`, `up` iÃ§inde; `esitle()` bunlarÄ± market kaydÄ±na, `kaydet()` geri yazar. Eski kayÄ±tta mÃ¼cevher cÃ¼zdanÄ± toplam mÃ¼cevherle baÅŸlar.
-- KoÅŸu Ã§antasÄ± `cantaAc()`: gÃ¼nÃ¼n parkurunda ve bot koÅŸusunda kapalÄ±. Ä°kinci nefes Ã§ekirdekte `Game.kurtar`.
+- Kademe: üründe `kd` (yoksa standart, `n` nadir, `a` altın, `e` efsane). Efsanenin fiyatı `[{}]`, koşulu `kosul()`.
+- Para: `profile.wallet` (ışık), `profile.mucevher` (harcanabilir mücevher; `profile.gems` toplam sayaç olarak kalır). Seviye oyunun kendi rütbesi (`rankOf`), `sv()` ile verilir.
+- Kostüm ve kademeler yine `owned`, `costume`, `up` içinde; `esitle()` bunları market kaydına, `kaydet()` geri yazar. Eski kayıtta mücevher cüzdanı toplam mücevherle başlar.
+- Koşu çantası `cantaAc()`: günün parkurunda ve bot koşusunda kapalı. İkinci nefes çekirdekte `Game.kurtar`.
 
 ## v0.13.0 (23.12.2026)
-- Market aÃ§Ä±ldÄ±: kostÃ¼m ve atÃ¶lye buraya taÅŸÄ±ndÄ±; kalkanlÄ± baÅŸlangÄ±Ã§, arkadan rÃ¼zgÃ¢r, ikinci nefes, iki yeni kostÃ¼m ve Ã¼Ã§ ayak izi eklendi. MÃ¼cevher artÄ±k harcanabiliyor; Ã¼rÃ¼nlerin rÃ¼tbe kilidi ve sÄ±nÄ±rÄ± var.
+- Market açıldı: kostüm ve atölye buraya taşındı; kalkanlı başlangıç, arkadan rüzgâr, ikinci nefes, iki yeni kostüm ve üç ayak izi eklendi. Mücevher artık harcanabiliyor; ürünlerin rütbe kilidi ve sınırı var.
+
+## v0.14.0 (23.12.2026)
+- Market ürünleri standart, nadir, altın ve efsane diye ayrıldı; her kademenin kendi rozeti ve çerçevesi var. Altın Tüy efsane ürün oldu.

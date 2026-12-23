@@ -33,9 +33,10 @@ A single-file 3D endless runner for the browser, built with three.js.
 
 ## Market
 
-KoÅŸuda toplanan Ä±ÅŸÄ±k ve seyrek Ã§Ä±kan mÃ¼cevherle atÃ¶lye kademeleri, kalkanlÄ± ya da rÃ¼zgÃ¢rlÄ± baÅŸlangÄ±Ã§, ikinci nefes,
-altÄ± kostÃ¼m ve Ã¼Ã§ ayak izi alÄ±nÄ±r. ÃœrÃ¼nlerin rÃ¼tbe kilidi ve sÄ±nÄ±rÄ± vardÄ±r; koÅŸu Ã§antasÄ± gÃ¼nÃ¼n parkurunda Ã§alÄ±ÅŸmaz.
-GerÃ§ek parayla satÄ±ÅŸ yoktur.
+Koşuda toplanan ışık ve seyrek çıkan mücevherle atölye kademeleri, kalkanlı ya da rüzgârlı başlangıç, ikinci nefes,
+altı kostüm ve üç ayak izi alınır. Ürünlerin rütbe kilidi ve sınırı vardır; koşu çantası günün parkurunda çalışmaz.
+Gerçek parayla satış yoktur.
+Ürünler standart, nadir, altın ve efsane diye ayrılır; efsane parayla alınmaz, yalnız oyundaki bir başarıyla açılır.
 
 ## Yerelde çalıştırma
 
@@ -57,7 +58,8 @@ Hata ayıklama parametreleri: `?bot=1` (otomatik oynatıcı), `?fps=1` (kare hı
 
 ## Sürüm
 
-- `v0.13.0`: market aÃ§Ä±ldÄ±: kostÃ¼m ve atÃ¶lye buraya taÅŸÄ±ndÄ±; kalkanlÄ± baÅŸlangÄ±Ã§, arkadan rÃ¼zgÃ¢r, ikinci nefes, iki yeni kostÃ¼m ve Ã¼Ã§ ayak izi eklendi. MÃ¼cevher artÄ±k harcanabiliyor; Ã¼rÃ¼nlerin rÃ¼tbe kilidi ve sÄ±nÄ±rÄ± var.
+- `v0.14.0`: market ürünleri standart, nadir, altın ve efsane diye ayrıldı; her kademenin kendi rozeti ve çerçevesi var. Altın Tüy efsane ürün oldu.
+- `v0.13.0`: market açıldı: kostüm ve atölye buraya taşındı; kalkanlı başlangıç, arkadan rüzgâr, ikinci nefes, iki yeni kostüm ve üç ayak izi eklendi. Mücevher artık harcanabiliyor; ürünlerin rütbe kilidi ve sınırı var.
 - `v0.12.0`: denizde yunuslar, balinalar, vatozlar ve köpek balıkları: ara ara su yüzüne çıkıp dalarlar. Yunuslar giriş sahnesinde de var.
 - `v0.11.0`: gerçek kayıt sesler: dalgalı deniz, ara ara geçen martılar ve suya düşüş.
 - `v0.10.0`: denizde palmiyeli adacıklar: kumsal, kayalar ve kıyıya çekilmiş kayıklar. Üç bölgenin ışığına göre renk alırlar.

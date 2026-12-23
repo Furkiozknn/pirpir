@@ -161,10 +161,10 @@
 </div></div>
 <div id="err"></div>
 
-<script src="ceviri.js?v=0.13.0"></script>
-<script src="ortak.js?v=0.13.0"></script>
-<script src="sahne.js?v=0.13.0"></script>
-<script src="market.js?v=0.13.0"></script>
+<script src="ceviri.js?v=0.14.0"></script>
+<script src="ortak.js?v=0.14.0"></script>
+<script src="sahne.js?v=0.14.0"></script>
+<script src="market.js?v=0.14.0"></script>
 <script id="core">
 /* ===== ÇEKİRDEK MANTIK (DOM'suz; Node testleri bu bloğu ayıklayıp çalıştırır) ===== */
 (function (root) {
@@ -1476,18 +1476,18 @@ function toMenu() { newGame(true); setState('menu'); }
 /* ---------- Market (kostüm ve atölye burada; sahip olunanlar profile.owned / profile.up içinde durur) ---------- */
 profile.market = Market.kayit(profile.market);
 let izi = null; const _iz = new THREE.Color();
-const KOSTUM = { gece: [['Gece Mavisi', 'Midnight Blue'], ['Yıldızların altında koşanlar için.', 'For those who run under the stars.'], 1], kor: [['Kor', 'Ember'], ['Dalgasırtı kızınca ortama uyar.', 'Fits right in when the Waveback heats up.'], 3], mor: [['Mor Sis', 'Purple Haze'], ['Sisin içinden süzülüp geçer.', 'Glides right through the fog.'], 5], altin: [['Altın Tüy', 'Golden Feather'], ['Satılmaz, kazanılır.', 'Never sold, only earned.'], 1], mercan: [['Mercan', 'Coral'], ['Deniz dibinden toplanmış renkler.', 'Colours gathered from the sea bed.'], 4], firtina: [['Fırtına', 'Storm'], ['Boynunda şimşek taşır.', 'Wears lightning around its neck.'], 7] };
+const KOSTUM = { gece: [['Gece Mavisi', 'Midnight Blue'], ['Yıldızların altında koşanlar için.', 'For those who run under the stars.'], 1, 's'], kor: [['Kor', 'Ember'], ['Dalgasırtı kızınca ortama uyar.', 'Fits right in when the Waveback heats up.'], 3, 'n'], mor: [['Mor Sis', 'Purple Haze'], ['Sisin içinden süzülüp geçer.', 'Glides right through the fog.'], 5, 'a'], altin: [['Altın Tüy', 'Golden Feather'], ['Satılmaz, kazanılır.', 'Never sold, only earned.'], 1, 'e'], mercan: [['Mercan', 'Coral'], ['Deniz dibinden toplanmış renkler.', 'Colours gathered from the sea bed.'], 4, 'n'], firtina: [['Fırtına', 'Storm'], ['Boynunda şimşek taşır.', 'Wears lightning around its neck.'], 7, 'a'] };
 const hex = n => '#' + n.toString(16).padStart(6, '0');
 const URUN = [
   ['magnet', 'miknatis', ['Güçlü mıknatıs', 'Strong magnet'], ['Mıknatıs her kademede %15 uzun sürer.', 'The magnet lasts 15% longer per tier.']], ['x2', 'yildiz', ['Uzun çift puan', 'Longer double points'], ['Çift puan her kademede %15 uzun sürer.', 'Double points last 15% longer per tier.']], ['boost', 'simsek', ['Uzun hız patlaması', 'Longer speed burst'], ['Hız patlaması her kademede %12 uzun sürer.', 'The speed burst lasts 12% longer per tier.']],
 ].map(x => ({ id: x[0], grup: 'atolye', tur: 'kademe', ikon: x[1], ad: x[2], acik: x[3], fiyat: Array.from({ length: C.UP_MAX }, (_, n) => ({ isik: C.upCost(n) })), sv: [1, 1, 2, 4, 6] })).concat([
   { id: 'kalkan', grup: 'canta', tur: 'stok', max: 3, ikon: 'kalkan', ad: ['Kalkanla başla', 'Shielded start'], acik: ['Koşuya kalkan takılı girersin.', 'You start the run with a shield on.'], fiyat: [{ isik: 60 }], sv: [2] },
   { id: 'ruzgar', grup: 'canta', tur: 'stok', max: 3, ikon: 'kanat', ad: ['Arkadan rüzgâr', 'Tailwind'], acik: ['İlk saniyeleri hız patlamasıyla uçarak geçersin.', 'You fly through the first seconds with a speed burst.'], fiyat: [{ isik: 90 }], sv: [3] },
-  { id: 'nefes', grup: 'canta', tur: 'stok', max: 2, ikon: 'kalp', ad: ['İkinci nefes', 'Second wind'], acik: ['Koşunu bitirecek çarpma ya da düşüş bir kez affedilir.', 'The hit or fall that would end your run is forgiven once.'], fiyat: [{ mucevher: 3 }], sv: [4] },
-], C.COSTUMES.filter(c => KOSTUM[c.id]).map(c => ({ id: c.id, grup: 'kostum', yer: 'kostum', renk: `radial-gradient(circle at 50% 38%,${hex(c.body)} 52%,${hex(c.scarf)} 56%)`, ad: KOSTUM[c.id][0], acik: KOSTUM[c.id][1], sv: [KOSTUM[c.id][2]], fiyat: [c.secret ? {} : Object.assign(c.cost ? { isik: c.cost } : {}, c.gem ? { mucevher: c.gem } : {})], kosul: c.secret ? () => ['Tek koşuda 6000 m koşunca açılır', 'Unlocks when you run 6000 m in one run'] : null })), [
-  { id: 'izKopuk', grup: 'iz', yer: 'iz', renk: 'radial-gradient(circle,#fff,#7fe3ff)', kar: [0xffffff, 0x9fefff], ad: ['Köpük izi', 'Foam trail'], acik: ['Her adımda deniz köpüğü sıçrar.', 'Sea foam splashes with every step.'], fiyat: [{ isik: 250 }], sv: [2] },
-  { id: 'izYildiz', grup: 'iz', yer: 'iz', renk: 'radial-gradient(circle,#fff7c2,#ffb23e)', kar: [0xffe36a, 0xffb23e, 0xffffff], ad: ['Yıldız tozu', 'Stardust'], acik: ['Arkanda altın bir şerit kalır.', 'Leaves a golden ribbon behind you.'], fiyat: [{ isik: 300, mucevher: 4 }], sv: [4] },
-  { id: 'izGok', grup: 'iz', yer: 'iz', renk: 'conic-gradient(#ff5a6e,#ffe36a,#6dff8a,#4fc3ff,#c77dff,#ff5a6e)', kar: null, ad: ['Gökkuşağı', 'Rainbow'], acik: ['Yağmur beklemez, koşunca çıkar.', 'No rain needed, just run.'], fiyat: [{ mucevher: 12 }], sv: [6] },
+  { id: 'nefes', grup: 'canta', kd: 'n', tur: 'stok', max: 2, ikon: 'kalp', ad: ['İkinci nefes', 'Second wind'], acik: ['Koşunu bitirecek çarpma ya da düşüş bir kez affedilir.', 'The hit or fall that would end your run is forgiven once.'], fiyat: [{ mucevher: 3 }], sv: [4] },
+], C.COSTUMES.filter(c => KOSTUM[c.id]).map(c => ({ id: c.id, grup: 'kostum', kd: KOSTUM[c.id][3], yer: 'kostum', renk: `radial-gradient(circle at 50% 38%,${hex(c.body)} 52%,${hex(c.scarf)} 56%)`, ad: KOSTUM[c.id][0], acik: KOSTUM[c.id][1], sv: [KOSTUM[c.id][2]], fiyat: [c.secret ? {} : Object.assign(c.cost ? { isik: c.cost } : {}, c.gem ? { mucevher: c.gem } : {})], kosul: c.secret ? () => ['Tek koşuda 6000 m koşunca açılır', 'Unlocks when you run 6000 m in one run'] : null })), [
+  { id: 'izKopuk', grup: 'iz', kd: 'n', yer: 'iz', renk: 'radial-gradient(circle,#fff,#7fe3ff)', kar: [0xffffff, 0x9fefff], ad: ['Köpük izi', 'Foam trail'], acik: ['Her adımda deniz köpüğü sıçrar.', 'Sea foam splashes with every step.'], fiyat: [{ isik: 250 }], sv: [2] },
+  { id: 'izYildiz', grup: 'iz', kd: 'a', yer: 'iz', renk: 'radial-gradient(circle,#fff7c2,#ffb23e)', kar: [0xffe36a, 0xffb23e, 0xffffff], ad: ['Yıldız tozu', 'Stardust'], acik: ['Arkanda altın bir şerit kalır.', 'Leaves a golden ribbon behind you.'], fiyat: [{ isik: 300, mucevher: 4 }], sv: [4] },
+  { id: 'izGok', grup: 'iz', kd: 'a', yer: 'iz', renk: 'conic-gradient(#ff5a6e,#ffe36a,#6dff8a,#4fc3ff,#c77dff,#ff5a6e)', kar: null, ad: ['Gökkuşağı', 'Rainbow'], acik: ['Yağmur beklemez, koşunca çıkar.', 'No rain needed, just run.'], fiyat: [{ mucevher: 12 }], sv: [6] },
 ]);
 function esitle() {   // profildeki kostüm ve kademeleri market kaydına taşır (başarımla açılan kostüm de böyle görünür)
   const m = profile.market; for (const k in C.UPG) m.al[k] = profile.up[k] || 0;
