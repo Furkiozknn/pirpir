@@ -315,3 +315,6 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 
 ## v0.16.0 (23.12.2026)
 - İlk ders yazıları engelden iki üç saniye önce çıkar ve engel geçilene kadar durur; hız ilk 1000 metrede daha çabuk artar. Markette ürün alınca düğme yerinden oynamaz.
+
+## v0.16.1 (23.12.2026)
+- Yan tutulan telefonda tur sonundaki Tekrar koş ve Ana menü düğmeleri artık tam görünür, uzun koşu listesi onları aşağı itmez.

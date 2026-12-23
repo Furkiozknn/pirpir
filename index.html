@@ -60,7 +60,7 @@
   .mis.done { color:#7dffd9; }
   #oShop { margin-top:8px; font-size:14px; font-weight:800; padding:6px 14px; border-radius:12px; background:rgba(255,227,106,.12); border:2px solid rgba(255,227,106,.35); max-width:520px; }
   #oShop.can { pointer-events:auto; cursor:pointer; background:rgba(255,227,106,.22); border-color:#ffe36a; }
-  #oShop.can u { color:#ffe36a; }
+  #oShop.can u { color:#ffe36a; white-space:nowrap; }
   @media (max-height:620px) {
     #over h2 { font-size:32px; margin-bottom:2px; } #over .stats { margin-top:2px; } #over .stats b { font-size:22px; }
     #over .card { margin-top:6px; padding:5px 14px; font-size:14px; } #over .btn { margin-top:6px; } #oShop { margin-top:5px; padding:3px 12px; font-size:13px; }
@@ -117,7 +117,7 @@
   .dok #menu { padding-top:calc(10px + env(safe-area-inset-top, 0px)); } .dok #menu h1 { min-height:48px; }
   .dok #bMute { position:absolute; margin:0; top:calc(8px + env(safe-area-inset-top, 0px)); right:calc(8px + env(safe-area-inset-right, 0px)); font-size:13px; padding:6px 12px; border-radius:12px; box-shadow:0 3px 0 #3a3aa8; }
   .dok #over { border-bottom:calc(62px + env(safe-area-inset-bottom, 0px)) solid transparent; background-clip:border-box; padding-bottom:8px; }   /* altta paylaşma düğmesinin yeri */
-  .dok #over .ic > * { order:1; } .dok #over .ob { order:2; } .dok #over #oRun, .dok #over #oTop, .dok #over #oShop, .dok #over .card { order:3; } .dok .ovl { scrollbar-width:none; }
+  .dok #over .ic > * { order:1; } .dok #over .ob { order:2; } .dok #over #oRun, .dok #over #oTop, .dok #over #oShop, .dok #over .card { order:3; } .dok .ovl { scrollbar-width:none; } .yan { display:contents; }
   .dok #oShop.can { padding:13px 14px; } .dok .ach { font-size:12px; }
   @media (max-width:560px) {
     .dok #menu h1 { font-size:clamp(34px, 12vw, 60px); padding:0 56px; } .dok #menu h1 small { font-size:12px; letter-spacing:3px; margin:6px -56px 0; }
@@ -131,7 +131,7 @@
     .dok #menu .ic > *, .dok #over .ic > * { grid-column:1; } .dok #menu .hint, .dok #menu .lore { display:none; }
     .dok #menu .mrow { grid-column:2; grid-row:1 / span 5; margin-top:54px; } .dok #menu .mrow .card { max-width:none; font-size:13px; padding:8px 12px; }
     .dok #menu .mb { display:grid; grid-template-columns:1fr 1fr; gap:12px 10px; margin-top:8px; } .dok #menu .mb .btn { margin:0; padding-left:6px; padding-right:6px; font-size:16px; } .dok #menu #bStart { font-size:20px; }
-    .dok #over #oRun { grid-column:2; grid-row:1; } .dok #over #oTop { grid-column:2; grid-row:2; } .dok #over #oShop { grid-column:2; grid-row:3; justify-self:center; } .dok #over .card { grid-column:2; grid-row:4 / span 3; max-width:none; width:100%; }
+    .dok #over .ic { grid-template-rows:repeat(5, auto) 1fr; align-items:start; } .dok #over .yan { display:block; grid-column:2; grid-row:1 / -1; } .dok #over #oShop { width:fit-content; margin:6px auto 0; } .dok #over .card { max-width:none; width:100%; }   /* sağdaki liste uzasa da soldaki düğmeler yerinde kalır */
     #pause { flex-flow:row wrap; align-content:safe center; gap:0 4px; } #pause h2 { width:100%; }
   }
   @media (max-width:560px) { .dok #bMute span { display:none; } .dok #bMute { width:48px; padding:6px; } }
@@ -179,19 +179,19 @@
   <div id="oReason" style="opacity:.85"></div>
   <div class="stats"><div>SKOR<b id="oScore">0</b></div><div>MESAFE<b id="oDist">0</b></div><div>IŞIK<b id="oCoins">0</b></div></div>
   <div id="oBest" style="margin-top:8px;font-weight:800;color:#7dffd9"></div>
-  <div id="oRun" style="margin-top:4px;font-size:14px;opacity:.9"></div>
+  <div class="yan"><div id="oRun" style="margin-top:4px;font-size:14px;opacity:.9"></div>
   <div id="oTop"></div>
   <div id="oShop"></div>
-  <div class="card"><h3>GÖREVLER</h3><div id="oMis"></div></div>
+  <div class="card"><h3>GÖREVLER</h3><div id="oMis"></div></div></div>
   <div class="ob"><button class="btn" id="bAgain">TEKRAR KOŞ</button>
   <button class="btn alt" id="bMenu">ANA MENÜ</button></div>
 </div></div>
 <div id="err"></div>
 
-<script src="ceviri.js?v=0.16.0"></script>
-<script src="ortak.js?v=0.16.0"></script>
-<script src="sahne.js?v=0.16.0"></script>
-<script src="market.js?v=0.16.0"></script>
+<script src="ceviri.js?v=0.16.1"></script>
+<script src="ortak.js?v=0.16.1"></script>
+<script src="sahne.js?v=0.16.1"></script>
+<script src="market.js?v=0.16.1"></script>
 <script id="core">
 /* ===== ÇEKİRDEK MANTIK (DOM'suz; Node testleri bu bloğu ayıklayıp çalıştırır) ===== */
 (function (root) {
