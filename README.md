@@ -60,6 +60,7 @@ Hata ayıklama parametreleri: `?bot=1` (otomatik oynatıcı), `?fps=1` (kare hı
 
 ## Sürüm
 
+- `v0.15.1`: İngilizcede Türkçe kalan koşu yazıları çevrildi: mıknatıs, kalkan, çift puan, hız patlaması ve coşku göstergesi.
 - `v0.15.0`: telefonda daha rahat: keskin görüntü, 48 piksellik düğmeler, dar ve yatay ekrana göre yerleşim, iki parmakla kaydırma. Devam deyince üçten geri sayar; arka planda ses susar; menüye çıkınca toplanan ışık ve görevler kalır; günlük görev gece yarısı yenilenir.
 - `v0.14.0`: market ürünleri standart, nadir, altın ve efsane diye ayrıldı; her kademenin kendi rozeti ve çerçevesi var. Altın Tüy efsane ürün oldu.
 - `v0.13.0`: market açıldı: kostüm ve atölye buraya taşındı; kalkanlı başlangıç, arkadan rüzgâr, ikinci nefes, iki yeni kostüm ve üç ayak izi eklendi. Mücevher artık harcanabiliyor; ürünlerin rütbe kilidi ve sınırı var.

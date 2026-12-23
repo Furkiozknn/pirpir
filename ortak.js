@@ -77,11 +77,12 @@
     for (const c of baglamlar) if (document.hidden) { if (c.state === 'running') { c.foDurdu = true; c.suspend(); } } else if (c.foDurdu) { c.foDurdu = false; c.resume().catch(() => { /* ilk dokunuşta açılır */ }); }
   };
   document.addEventListener('visibilitychange', gizlendi);
-  let pencere = null, kapatPencere = null, anaMenude = () => true, oyunGeri = null;
+  let pencere = null, kapatPencere = null, anaMenude = () => true, oynaniyor = () => false, oyunGeri = null;
   const O = window.Ortak = {
     T, eksik, get dok() { return dok; }, get en() { return en; }, degisti: null,
     ses(ac) { const g = ac.createGain(); g.connect(ac.destination); cikislar.push(g); baglamlar.add(ac); uygula(); return g; },   // AudioContext çıkışı yerine buna bağlanılır
     // Android geri tuşu (paketteki kopru.js çağırır): açık pencere, market, sahne ya da oyun varsa Esc gibi davranır; ana menüde false döner
+    get oyunda() { return !pencere && !(window.Market && Market.acik) && !(window.Sahne && Sahne.acik) && oynaniyor(); },   // oynanıyor: Android'de kenardan kaydırma oyuna kalır
     geri() {
       if (!pencere && !(window.Market && Market.acik) && !(window.Sahne && Sahne.acik) && anaMenude()) return false;
       if (!pencere && !(window.Market && Market.acik) && !(window.Sahne && Sahne.acik) && oyunGeri && oyunGeri()) return true;
@@ -90,8 +91,8 @@
     },
     // ust: duraklatınca köşedeki göstergenin altına inmek için piksel. ana: geri tuşunun oyundan çıkabileceği ekran. gizlilik: [Türkçe, İngilizce] metin
     // kaynak satırı: düz yazı ya da [Türkçe, İngilizce]
-    kur({ menude, paylas, adres, kose, pay, ust, kaynak, gizlilik, ana, geri: gk }) {   // geri: oyunun geri tuşuna özel cevabı, true dönerse Esc gönderilmez
-      anaMenude = ana || menude; oyunGeri = gk || null;
+    kur({ menude, paylas, adres, kose, pay, ust, kaynak, gizlilik, ana, oyunda, geri: gk }) {   // geri: oyunun geri tuşuna özel cevabı, true dönerse Esc gönderilmez. oyunda: oynanan ekran (verilmezse menude'nin tersi)
+      anaMenude = ana || menude; oynaniyor = oyunda || (() => !menude()); oyunGeri = gk || null;
       const stil = document.createElement('style');
       stil.textContent = `
 .ortak{position:fixed;z-index:40;display:none;gap:5px;align-items:center;font:600 13px system-ui,sans-serif;color:#fff}
