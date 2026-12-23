@@ -266,3 +266,10 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 
 ## v0.11.0 (23.12.2026)
 - Gerçek kayıt sesler: dalgalı deniz, ara ara geçen martılar ve suya düşüş.
+
+## Deniz canlıları
+- `model/deniz.glb` (45 KB). Kod: `CANLI`, `canliYukle`, `canliAra`, `canliTick`; deneme kancası `window.__canli('yunus')`. Parkurdan en az 30 m uzakta, ada ve teknelerin olmadığı yerde çıkarlar. Dosya gelmezse çıkmazlar.
+- Giriş sahnesinin son karesinde yunuslar var.
+
+## v0.12.0 (23.12.2026)
+- Denizde yunuslar, balinalar, vatozlar ve köpek balıkları: ara ara su yüzüne çıkıp dalarlar. Yunuslar giriş sahnesinde de var.

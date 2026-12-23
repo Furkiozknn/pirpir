@@ -29,7 +29,7 @@ A single-file 3D endless runner for the browser, built with three.js.
 - Günün Parkuru: herkes için aynı, tarihe bağlı parkur
 - Rekor kapısı: en uzak mesafen parkurda bir kapı olarak durur
 - Üç bölge, dört kostüm, atölye yükseltmeleri
-- Tekneler ve adacıklar dışındaki görseller kodla üretilir; deniz, martı ve sıçrama sesleri kayıttır, öteki efektler üretilir. Müzik: Abstraction (Tallbeard Studios), CC0; bkz. [muzik/KAYNAK.txt](muzik/KAYNAK.txt)
+- Tekneler, adacıklar ve deniz canlıları dışındaki görseller kodla üretilir; deniz, martı ve sıçrama sesleri kayıttır, öteki efektler üretilir. Müzik: Abstraction (Tallbeard Studios), CC0; bkz. [muzik/KAYNAK.txt](muzik/KAYNAK.txt)
 
 ## Yerelde çalıştırma
 
@@ -51,8 +51,9 @@ Hata ayıklama parametreleri: `?bot=1` (otomatik oynatıcı), `?fps=1` (kare hı
 
 ## Sürüm
 
-- `v0.10.0`: denizde palmiyeli adacıklar: kumsal, kayalar ve kıyıya çekilmiş kayıklar. Üç bölgenin ışığına göre renk alırlar.
+- `v0.12.0`: denizde yunuslar, balinalar, vatozlar ve köpek balıkları: ara ara su yüzüne çıkıp dalarlar. Yunuslar giriş sahnesinde de var.
 - `v0.11.0`: gerçek kayıt sesler: dalgalı deniz, ara ara geçen martılar ve suya düşüş.
+- `v0.10.0`: denizde palmiyeli adacıklar: kumsal, kayalar ve kıyıya çekilmiş kayıklar. Üç bölgenin ışığına göre renk alırlar.
 - `v0.9.0`: kısa ara sahneler: denizden yükselen Dalgasırtı, ilk kükreme, rekor kapısı ve ilk düşüş. Dokunuş ya da tuş hemen geçer; girişi menüdeki Hikâye düğmesi yeniden oynatır.
 - `v0.8.1`: three.js oyunun kendi klasöründen yüklenir; oyun başka bir siteye bağlı kalmadan açılır.
 - `v0.8.0`: denizde dalgayla sallanan yelkenliler, balıkçı tekneleri ve şamandıralar. Menüdeki sürüm yazısına dokununca hazır varlıkların kaynakları açılır.
@@ -80,5 +81,7 @@ three.js 0.160.0 (`three/`): three.js yazarları, MIT. Bkz. `three/LICENSE`.
 Tekneler: Kenney, [Watercraft Kit](https://kenney-assets.itch.io/watercraft-kit), CC0. Ayrıntı: `model/KAYNAK.txt`.
 
 Adacıklar: BOOM, [Poly Island](https://boomstudio.itch.io/poly-island), CC0. Ayrıntı: `model/KAYNAK.txt`.
+
+Yunus, balina, köpek balığı ve vatoz: Quaternius, [LowPoly Animated Fish](https://quaternius.itch.io/lowpoly-animated-fish), CC0. Ayrıntı: `model/KAYNAK.txt`.
 
 Deniz sesi: NOX SOUND, [Essentials Series](https://nox-sound-design.itch.io/essentials-series-sfx-nox-sound), CC0; martılar: Vincent Duseigne, [The gulls](https://archive.org/details/aporee_32837_37737), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), kesilip süzüldü; sıçrama: ci, [400 Sounds Pack](https://ci.itch.io/400-sounds-pack), CC0. Ayrıntı: `ses/KAYNAK.txt`.

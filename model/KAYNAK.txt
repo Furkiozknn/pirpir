@@ -6,3 +6,8 @@ Ada, palmiye, kaya ve kayık (ada/): "Poly Island", BOOM
 https://boomstudio.itch.io/poly-island
 Lisans: CC0 (kamu malı)
 Blender ile üçgenleri azaltıldı, dokusu yerine düz renk kullanılır.
+
+Yunus, balina, köpek balığı, vatoz (deniz.glb): "LowPoly Animated Fish", Quaternius
+https://quaternius.itch.io/lowpoly-animated-fish
+Lisans: CC0 (kamu malı)
+FBX'ten çevrildi, tek dosyada birleştirildi; yüzme hareketi oyunda gölgelendiriciyle yapılır.
