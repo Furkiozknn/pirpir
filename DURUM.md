@@ -254,3 +254,12 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 
 ## v0.9.0 (23.12.2026)
 - Kısa ara sahneler: denizden yükselen Dalgasırtı, ilk kükreme, rekor kapısı ve ilk düşüş. Dokunuş ya da tuş hemen geçer; girişi menüdeki Hikâye düğmesi yeniden oynatır.
+
+## Palmiyeli adacıklar (v0.10.0, 23.12.2026)
+- `model/ada/` (BOOM, Poly Island, CC0): dört model toplam 24 KB. Palmiye Blender'da 7836 üçgenden 390'a indi; kulübe küçülünce dağıldığı için kullanılmadı.
+- `adaKur` iki ada kurar (üç palmiyeli büyük, tek palmiyeli küçük), `updateDecor` onları 165 m'lik karelere dağıtır; yola, kayaya ve tekneye girmez. Çarpışması yoktur, yüklenmezse yalnız kayalar kalır.
+- Ölçüm (PC): 63-67 bin üçgen, 56 çizim, 60 kare/sn; öncesi 43-47 bin üçgen.
+- Kapak, afiş ve dört ekran görüntüsü yeni görünüşle çekildi.
+
+## v0.10.0 (23.12.2026)
+- Denizde palmiyeli adacıklar: kumsal, kayalar ve kıyıya çekilmiş kayıklar. Üç bölgenin ışığına göre renk alırlar.

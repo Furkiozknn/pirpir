@@ -170,9 +170,9 @@
 </div></div>
 <div id="err"></div>
 
-<script src="ceviri.js?v=0.9.0"></script>
-<script src="ortak.js?v=0.9.0"></script>
-<script src="sahne.js?v=0.9.0"></script>
+<script src="ceviri.js?v=0.10.0"></script>
+<script src="ortak.js?v=0.10.0"></script>
+<script src="sahne.js?v=0.10.0"></script>
 <script id="core">
 /* ===== ÇEKİRDEK MANTIK (DOM'suz; Node testleri bu bloğu ayıklayıp çalıştırır) ===== */
 (function (root) {
@@ -1141,7 +1141,30 @@ import('three/addons/loaders/GLTFLoader.js').then(async ({ GLTFLoader }) => {
     tekneler.push(t);
   }
   decorKey = '';
+  await adaKur(L); decorKey = '';
 }).catch(e => console.log('tekne modeli yok: ' + e));
+// palmiyeli adacıklar: BOOM, Poly Island (CC0, model/KAYNAK.txt; üçgenleri azaltıldı). Yüklenmezse yalnız kayalar kalır
+const adalar = [], adaYer = [], ADA_R = [15, 9];   // büyük, küçük
+async function adaKur(L) {
+  const P = {};
+  for (const n of ['island', 'palm-tree', 'rock', 'boat']) {
+    const s = (await L.loadAsync('model/ada/' + n + '.glb')).scene; s.updateMatrixWorld(true);
+    s.traverse(o => { if (!o.isMesh) return; const g = o.geometry.clone().applyMatrix4(o.matrixWorld); g.computeBoundingBox(); const b = g.boundingBox; P[n] = (g.index ? g.toNonIndexed() : g).translate(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2); });
+  }
+  const palm = P['palm-tree'], ps = palm.attributes.position, pc = palm.attributes.color, yap = [], gov = [];
+  for (let i = 0; i < ps.count; i++) (pc.getY(i) > pc.getX(i) ? yap : gov).push(ps.getX(i), ps.getY(i), ps.getZ(i));
+  const G = a => new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(a, 3)), yaprak = G(yap), govde = G(gov);
+  const yer = (k, x, z) => { let en = 1e9, y = 0; const a = P.island.attributes.position; for (let i = 0; i < a.count; i++) { const q = (a.getX(i) * k - x) ** 2 + (a.getZ(i) * k - z) ** 2 - a.getY(i) * 0.4; if (q < en) { en = q; y = a.getY(i) * k; } } return y; };   // kumun o noktadaki yüksekliği
+  const ada = (k, palmlar, kayalar, kayik) => {
+    const L2 = [[P.island, M(0, 0, 0, 0, 0, 0, k), 0xf4d9a0]];
+    for (const [x, z, b, e, a] of palmlar) { const m = M(x, yer(k, x, z) - 0.6, z, Math.cos(a) * e, a, Math.sin(a) * e, b); L2.push([govde, m, 0xb98455], [yaprak, m, 0x57c389]); }
+    for (const [x, z, b, a] of kayalar) L2.push([P.rock, M(x, yer(k, x, z) - 0.9 * b, z, 0.2, a, 0, b), 0x8d8696]);
+    if (kayik) L2.push([P.boat, M(kayik[0], yer(k, kayik[0], kayik[1]) - 0.1, kayik[1], 0.12, kayik[2], 0.28, 1.25), 0xd9694a]);
+    return merge(L2);
+  };
+  adalar.push(inst(ada(1.3, [[-2, -1, 1.25, 0.16, 0.6], [2.6, 1.8, 0.95, 0.24, 2.4], [-4.6, 3.6, 0.8, 0.2, 4.4]], [[5.6, -4.4, 0.9, 1], [7.4, -2.6, 0.5, 2.6]], [-1.5, 8.6, 1.1]), lamb(), 10));
+  adalar.push(inst(ada(0.78, [[0.4, 0.2, 1.05, 0.26, 1.7]], [[-3.4, 2, 0.7, 0.4], [3.6, -2.8, 0.45, 2]]), lamb(), 12));
+}
 function teknelerSallan(t) {   // denizle aynı dalga: tekne suyun üstünde inip kalkar
   if (tekneler.length < 4) return;
   const say = [0, 0, 0, 0];
@@ -1161,12 +1184,25 @@ function updateDecor(world, wx, wz) {
   if (key === decorKey) return; decorKey = key;
   let n = 0;
   const nn = world.nx.length;
+  adaYer.length = 0; const adaVar = (x, z, p) => { for (const a of adaYer) if ((a[0] - x) ** 2 + (a[1] - z) ** 2 < (a[2] + p) ** 2) return true; return false; };
+  if (adalar.length) {
+    const AC = 165, ax = Math.floor(wx / AC), az = Math.floor(wz / AC), say = [0, 0];
+    for (let cx = ax - 2; cx <= ax + 2; cx++) for (let cz = az - 2; cz <= az + 2; cz++) {
+      const h = hash2(cx, cz, 31), k = h < 0.62 ? 0 : 1; if (h < 0.38 || say[k] >= (k ? 12 : 10)) continue;
+      const x = (cx + 0.15 + 0.7 * hash2(cx, cz, 32)) * AC, z = (cz + 0.15 + 0.7 * hash2(cx, cz, 33)) * AC, b = 1.4 + 0.7 * hash2(cx, cz, 34), r = ADA_R[k] * b; let okk = true;
+      for (let i = 0; i < nn; i += 3) { const dx = world.nx[i] - x, dz = world.nz[i] - z; if (dx * dx + dz * dz < (r + 13) ** 2) { okk = false; break; } }
+      if (!okk) continue;
+      _m.compose(_v.set(x - origin.x, -2.6, z - origin.z), _q.setFromEuler(_e.set(0, hash2(cx, cz, 35) * 6.28, 0)), _v2.setScalar(b));
+      adalar[k].setMatrixAt(say[k]++, _m); adaYer.push([x, z, r]);
+    }
+    for (const k of [0, 1]) { adalar[k].count = say[k]; adalar[k].instanceMatrix.needsUpdate = true; }
+  }
   for (let cx = kx - 2; cx <= kx + 2; cx++) for (let cz = kz - 2; cz <= kz + 2; cz++) {
     if (hash2(cx, cz, 1) < 0.42 || n >= 40) continue;
     const x = (cx + 0.15 + 0.7 * hash2(cx, cz, 2)) * RC, z = (cz + 0.15 + 0.7 * hash2(cx, cz, 3)) * RC;
     let okk = true;
     for (let i = 0; i < nn; i += 3) { const dx = world.nx[i] - x, dz = world.nz[i] - z; if (dx * dx + dz * dz < 34 * 34) { okk = false; break; } }
-    if (!okk) continue;
+    if (!okk || adaVar(x, z, 18)) continue;
     const r = 7 + 11 * hash2(cx, cz, 4), h = 10 + 46 * hash2(cx, cz, 5) * hash2(cx, cz, 6);
     _m.compose(_v.set(x - origin.x, -2, z - origin.z), _q.setFromEuler(_e.set(0, hash2(cx, cz, 7) * 6.28, 0)), _v2.set(r, h, r));
     rockMesh.setMatrixAt(n++, _m);
@@ -1186,7 +1222,7 @@ function updateDecor(world, wx, wz) {
     if (hash2(cx, cz, 21) < 0.35) continue;
     const x = (cx + 0.2 + 0.6 * hash2(cx, cz, 22)) * TC, z = (cz + 0.2 + 0.6 * hash2(cx, cz, 23)) * TC, k = hash2(cx, cz, 24); let okk = true;
     for (let i = 0; i < nn; i += 3) { const dx = world.nx[i] - x, dz = world.nz[i] - z; if (dx * dx + dz * dz < (k < 0.2 ? 44 : 27) ** 2) { okk = false; break; } }
-    if (okk) tekneYer.push([k < 0.2 ? 0 : k < 0.55 ? 1 : k < 0.8 ? 2 : 3, x, z, hash2(cx, cz, 25) * 6.28]);
+    if (okk && !adaVar(x, z, k < 0.2 ? 24 : 12)) tekneYer.push([k < 0.2 ? 0 : k < 0.55 ? 1 : k < 0.8 ? 2 : 3, x, z, hash2(cx, cz, 25) * 6.28]);
   }
 }
 
@@ -1910,7 +1946,7 @@ if (BOT) { newGame(false); setState('play'); } else toMenu();
 window.__game = () => game;
 requestAnimationFrame(loop);
 // dil, ses seviyesi, paylaşma
-Ortak.kur({ kose: { left: '8px', top: '8px' }, adres: 'https://furkiozknn.github.io/pirpir/', kaynak: ['Abstraction · FREE Music Loop Bundle · tallbeard.itch.io · CC0', 'Kenney · Watercraft Kit · kenney-assets.itch.io · CC0'], menude: () => state === 'menu' || state === 'pause', ust: () => state === 'pause' ? $('hudL').getBoundingClientRect().bottom : 0,
+Ortak.kur({ kose: { left: '8px', top: '8px' }, adres: 'https://furkiozknn.github.io/pirpir/', kaynak: ['Abstraction · FREE Music Loop Bundle · tallbeard.itch.io · CC0', 'Kenney · Watercraft Kit · kenney-assets.itch.io · CC0', 'BOOM · Poly Island · boomstudio.itch.io · CC0'], menude: () => state === 'menu' || state === 'pause', ust: () => state === 'pause' ? $('hudL').getBoundingClientRect().bottom : 0,
   paylas: () => state === 'over' ? `Pırpır'da ${Math.floor(game.dist())} m koştum, ${game.score} puan yaptım. Geçebilir misin?` : '' });
 </script>
 </body>

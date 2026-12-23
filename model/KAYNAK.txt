@@ -1,3 +1,8 @@
 ship-large, boat-sail-a, boat-fishing-small, buoy-flag (.glb): Kenney
 Paket: Watercraft Kit, https://kenney-assets.itch.io/watercraft-kit
 Lisans: CC0 (kamu malı)
+
+Ada, palmiye, kaya ve kayık (ada/): "Poly Island", BOOM
+https://boomstudio.itch.io/poly-island
+Lisans: CC0 (kamu malı)
+Blender ile üçgenleri azaltıldı, dokusu yerine düz renk kullanılır.

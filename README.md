@@ -29,7 +29,7 @@ A single-file 3D endless runner for the browser, built with three.js.
 - Günün Parkuru: herkes için aynı, tarihe bağlı parkur
 - Rekor kapısı: en uzak mesafen parkurda bir kapı olarak durur
 - Üç bölge, dört kostüm, atölye yükseltmeleri
-- Tekneler dışındaki görseller ve ses efektleri kodla üretilir. Müzik: Abstraction (Tallbeard Studios), CC0; bkz. [muzik/KAYNAK.txt](muzik/KAYNAK.txt)
+- Tekneler ve adacıklar dışındaki görseller ve ses efektleri kodla üretilir. Müzik: Abstraction (Tallbeard Studios), CC0; bkz. [muzik/KAYNAK.txt](muzik/KAYNAK.txt)
 
 ## Yerelde çalıştırma
 
@@ -51,6 +51,7 @@ Hata ayıklama parametreleri: `?bot=1` (otomatik oynatıcı), `?fps=1` (kare hı
 
 ## Sürüm
 
+- `v0.10.0`: denizde palmiyeli adacıklar: kumsal, kayalar ve kıyıya çekilmiş kayıklar. Üç bölgenin ışığına göre renk alırlar.
 - `v0.9.0`: kısa ara sahneler: denizden yükselen Dalgasırtı, ilk kükreme, rekor kapısı ve ilk düşüş. Dokunuş ya da tuş hemen geçer; girişi menüdeki Hikâye düğmesi yeniden oynatır.
 - `v0.8.1`: three.js oyunun kendi klasöründen yüklenir; oyun başka bir siteye bağlı kalmadan açılır.
 - `v0.8.0`: denizde dalgayla sallanan yelkenliler, balıkçı tekneleri ve şamandıralar. Menüdeki sürüm yazısına dokununca hazır varlıkların kaynakları açılır.
@@ -76,3 +77,5 @@ MIT. Bkz. [LICENSE](LICENSE).
 three.js 0.160.0 (`three/`): three.js yazarları, MIT. Bkz. `three/LICENSE`.
 
 Tekneler: Kenney, [Watercraft Kit](https://kenney-assets.itch.io/watercraft-kit), CC0. Ayrıntı: `model/KAYNAK.txt`.
+
+Adacıklar: BOOM, [Poly Island](https://boomstudio.itch.io/poly-island), CC0. Ayrıntı: `model/KAYNAK.txt`.
