@@ -168,6 +168,18 @@ window.CEVIRI = [
   ["# m", "# m"],
   ["Parmağını kaydır: sola ve sağa şerit, yukarı zıpla, aşağı kay", "Swipe: left and right change lanes, up jumps, down slides"],
   ["Kıl payı ve uzun kombo canlıyı coşturur: hız ve puan artar", "Near misses and long combos thrill the creature: more speed and points"],
+  ["Geç", "Skip"],
+  ["HİKÂYE", "STORY"],
+  ["Bu bir ada değil: Dalgasırtı uyandı.", "That's no island: the Waveback is awake."],
+  ["Sırtı ışık tohumuyla dolu.", "Its back is covered in light seeds."],
+  ["Fener kuşu Pırpır ışık gördü mü duramaz.", "Pırpır the lantern bird can't resist a light."],
+  ["Canlı yer yer suya dalar. Boşlukta zıpla!", "Parts of the giant dip underwater. Jump the gaps!"],
+  ["Dalgasırtı kükredi, sırtı dalga dalga kabardı.", "The Waveback roared, and its back rose in waves."],
+  ["Kızgın değil: ışık yağdırıyor. Topla!", "It isn't angry: it's raining light. Catch it!"],
+  ["Pırpır daha önce bu kadar uzağa gelmemişti.", "Pırpır had never made it this far before."],
+  ["Rekor kapısı artık burada. Bir dahaki koşuda geç!", "The record gate stands here now. Beat it next run!"],
+  ["Pırpır dengesini bulamadan suya düştü.", "Pırpır lost balance and fell into the sea."],
+  ["Feneri sönmedi. Dalgasırtı yine yükselecek.", "The lantern still burns. The Waveback will rise again."],
 ];
 // Parmakla oynanırken: [Türkçe metin, dokunmatikte Türkçesi, dokunmatikte İngilizcesi].
 window.DOKUNMA = [

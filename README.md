@@ -51,6 +51,7 @@ Hata ayıklama parametreleri: `?bot=1` (otomatik oynatıcı), `?fps=1` (kare hı
 
 ## Sürüm
 
+- `v0.9.0`: kısa ara sahneler: denizden yükselen Dalgasırtı, ilk kükreme, rekor kapısı ve ilk düşüş. Dokunuş ya da tuş hemen geçer; girişi menüdeki Hikâye düğmesi yeniden oynatır.
 - `v0.8.1`: three.js oyunun kendi klasöründen yüklenir; oyun başka bir siteye bağlı kalmadan açılır.
 - `v0.8.0`: denizde dalgayla sallanan yelkenliler, balıkçı tekneleri ve şamandıralar. Menüdeki sürüm yazısına dokununca hazır varlıkların kaynakları açılır.
 - `v0.7.2`: tablet düzeltmeleri. Android geri tuşu oyunu duraklatır, sayfadan çıkarmaz; duraklatınca dil ve ses düğmeleri skoru örtmez, menüde sürüm yazar.

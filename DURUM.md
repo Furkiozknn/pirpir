@@ -247,3 +247,10 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 
 ## v0.8.1 (23.12.2026)
 - Three.js oyunun kendi klasöründen yüklenir; oyun başka bir siteye bağlı kalmadan açılır.
+
+## Ara sahneler (23.12.2026)
+- `sahne.js` ortak katman (bantlar, alt yazı, geçme, bir kez kaydı); kareler `index.html` "Ara sahneler" bölümünde, oyunun kendi modelleriyle canlı çizilir. Giriş ilk KOŞ!'ta ve menüdeki HİKÂYE'de; ilk kükreme koşu ortasında bir kez; kapanışta rekor kapısını ilk geçiş ve her yeni bin metre, düşüş yalnız ilk kez. Günün Parkuru'nda ve `?bot=1`'de sahne yok.
+- Sahne sırasında koşu durur; kuşun yeri, tohumlar ve kamera sahneden sonra geri konur. Deneme: `__sahne.giris()`, `__sahne.orta()`, `__sahne.son(1)` rekor, `__sahne.son(0)` düşüş.
+
+## v0.9.0 (23.12.2026)
+- Kısa ara sahneler: denizden yükselen Dalgasırtı, ilk kükreme, rekor kapısı ve ilk düşüş. Dokunuş ya da tuş hemen geçer; girişi menüdeki Hikâye düğmesi yeniden oynatır.
