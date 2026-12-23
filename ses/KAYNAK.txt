@@ -1,0 +1,6 @@
+deniz.ogg: "Ambiance_Ocean_Praia_dos_Moinhos", NOX SOUND, Essentials Series, CC0; kısaltıldı, döngü
+  https://nox-sound-design.itch.io/essentials-series-sfx-nox-sound
+marti1, marti2, marti3 (.ogg): "Arcole Brindeau, 76600 Le Havre, France - The gulls", Vincent Duseigne, CC BY 3.0
+  https://archive.org/details/aporee_32837_37737  (https://creativecommons.org/licenses/by/3.0/)
+  kısa parçalar kesildi, rüzgâr uğultusu süzüldü, ses düzeyi ayarlandı
+sicrama.ogg: "splash_quick", ci, 400 Sounds Pack, CC0. https://ci.itch.io/400-sounds-pack

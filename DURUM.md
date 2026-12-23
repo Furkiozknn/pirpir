@@ -263,3 +263,6 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 
 ## v0.10.0 (23.12.2026)
 - Denizde palmiyeli adacıklar: kumsal, kayalar ve kıyıya çekilmiş kayıklar. Üç bölgenin ışığına göre renk alırlar.
+
+## v0.11.0 (23.12.2026)
+- Gerçek kayıt sesler: dalgalı deniz, ara ara geçen martılar ve suya düşüş.

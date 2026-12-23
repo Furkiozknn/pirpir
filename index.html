@@ -1314,8 +1314,8 @@ function scl(m, sx, sy, sz) { const e = m.elements; e[0] *= sx; e[1] *= sx; e[2]
 function spinY(m, ang) { const e = m.elements, c = Math.cos(ang), s = Math.sin(ang); for (let j = 0; j < 3; j++) { const X = e[j], Z = e[8 + j]; e[j] = c * X - s * Z; e[8 + j] = s * X + c * Z; } }
 function posAt(s, x, y, out) { frameAt(s, x, y, _m); const e = _m.elements; return out.set(e[12], e[13], e[14]); }
 
-/* ---------- Ses (WebAudio, tamamen prosedürel) ---------- */
-const AU = { ctx: null, master: null, sfx: null, mus: null, nbuf: null, step: 0, next: 0, on: false };
+/* ---------- Ses (WebAudio: üretilen sesler; deniz, martı ve sıçrama kayıt, bkz. ses/KAYNAK.txt) ---------- */
+const AU = { ctx: null, master: null, sfx: null, mus: null, nbuf: null, step: 0, next: 0, on: false, kayit: {}, deniz: null, martiT: 0 };
 function auInit() {
   if (AU.ctx) { if (AU.ctx.state === 'suspended') AU.ctx.resume(); return; }
   try {
@@ -1332,7 +1332,17 @@ function auInit() {
     setInterval(musicTick, 30);
     // müzik: Abstraction (CC0), bkz. muzik/KAYNAK.txt; hız koşuyla artar, dosya açılamazsa eski üretilen döngü çalar
     fetch('muzik/dalga.ogg').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)).then(b => { const m = AU.trk = ctx.createBufferSource(); m.buffer = b; m.loop = true; m.connect(AU.mus); m.start(); window.__muzik = b.duration; }).catch(() => { });
+    for (const k of ['deniz', 'marti1', 'marti2', 'marti3', 'sicrama']) fetch('ses/' + k + '.ogg').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)).then(b => {
+      if (k !== 'deniz') { AU.kayit[k] = b; return; }
+      const s = ctx.createBufferSource(), g = AU.deniz = ctx.createGain(); s.buffer = b; s.loop = true; g.gain.value = 0; s.connect(g); g.connect(AU.master); s.start();
+    }).catch(() => { });
+    AU.martiT = ctx.currentTime + 5;
   } catch (e) { AU.ctx = null; }
+}
+function kayitCal(ad, v, hiz) { const ctx = AU.ctx, b = ctx && AU.kayit[ad]; if (!b) return false; const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; s.playbackRate.value = hiz * (0.94 + Math.random() * 0.12); g.gain.value = v; s.connect(g); g.connect(AU.sfx); s.start(); return true; }
+function denizTick() {   // dalga sesi menüde öne çıkar; martılar ara ara geçer
+  const t = AU.ctx.currentTime; if (AU.deniz) AU.deniz.gain.setTargetAtTime(musicMode ? 0.4 : 0.7, t, 0.6);
+  if (t > AU.martiT) { AU.martiT = t + 11 + Math.random() * 16; kayitCal('marti' + (1 + (Math.random() * 3 | 0)), musicMode ? 0.12 : 0.2, 1); }
 }
 function tone(f, dur, type, vol, f2, when, dest) {
   const ctx = AU.ctx; if (!ctx) return;
@@ -1371,7 +1381,7 @@ const SFX = {
   smash() { noise(0.2, 900, 0.3, 'bandpass', 250); tone(220, 0.15, 'sawtooth', 0.12, 90); },
   shield() { noise(0.35, 3000, 0.25, 'highpass'); tone(700, 0.4, 'sine', 0.2, 180); },
   hit() { noise(0.45, 400, 0.5, 'lowpass', 90); tone(190, 0.5, 'sawtooth', 0.25, 45); },
-  fall() { tone(520, 0.75, 'sine', 0.25, 70); },
+  fall() { tone(520, 0.75, 'sine', 0.25, 70); setTimeout(() => { if (kayitCal('sicrama', 0.9, 0.6)) noise(0.5, 1200, 0.2, 'lowpass', 300); }, 480); },
   boostend() { tone(600, 0.3, 'triangle', 0.12, 240); },
   ui() { tone(660, 0.07, 'square', 0.06); },
   roar() { tone(70, 1.4, 'sawtooth', 0.35, 38); noise(1.2, 220, 0.3, 'lowpass', 90); tone(140, 1.0, 'triangle', 0.2, 60); },
@@ -1382,6 +1392,7 @@ let musicZone = 0;
 let musicSpeed = 13, musicMode = 0; // 0 menü, 1 oyun
 function musicTick() {
   const ctx = AU.ctx; if (!ctx || ctx.state !== 'running' || profile.mute) { if (ctx) AU.next = Math.max(AU.next, ctx.currentTime + 0.05); return; }
+  denizTick();
   if (AU.trk) { AU.trk.playbackRate.setTargetAtTime(musicMode ? clamp(0.96 + (musicSpeed - 13) * 0.008, 0.9, 1.2) : 0.92, ctx.currentTime, 0.5); AU.mus.gain.setTargetAtTime(musicMode ? 0.5 : 0.35, ctx.currentTime, 0.4); return; }
   if (AU.next < ctx.currentTime) AU.next = ctx.currentTime + 0.03;
   const bpm = 104 + (musicSpeed - 13) * 2.3, stepDur = 60 / bpm / 2;
@@ -1946,7 +1957,7 @@ if (BOT) { newGame(false); setState('play'); } else toMenu();
 window.__game = () => game;
 requestAnimationFrame(loop);
 // dil, ses seviyesi, paylaşma
-Ortak.kur({ kose: { left: '8px', top: '8px' }, adres: 'https://furkiozknn.github.io/pirpir/', kaynak: ['Abstraction · FREE Music Loop Bundle · tallbeard.itch.io · CC0', 'Kenney · Watercraft Kit · kenney-assets.itch.io · CC0', 'BOOM · Poly Island · boomstudio.itch.io · CC0'], menude: () => state === 'menu' || state === 'pause', ust: () => state === 'pause' ? $('hudL').getBoundingClientRect().bottom : 0,
+Ortak.kur({ kose: { left: '8px', top: '8px' }, adres: 'https://furkiozknn.github.io/pirpir/', kaynak: ['Abstraction · FREE Music Loop Bundle · tallbeard.itch.io · CC0', 'Kenney · Watercraft Kit · kenney-assets.itch.io · CC0', 'BOOM · Poly Island · boomstudio.itch.io · CC0', 'NOX SOUND · Essentials Series · nox-sound-design.itch.io · CC0', 'Vincent Duseigne · The gulls · archive.org · CC BY 3.0', 'ci · 400 Sounds Pack · ci.itch.io · CC0'], menude: () => state === 'menu' || state === 'pause', ust: () => state === 'pause' ? $('hudL').getBoundingClientRect().bottom : 0,
   paylas: () => state === 'over' ? `Pırpır'da ${Math.floor(game.dist())} m koştum, ${game.score} puan yaptım. Geçebilir misin?` : '' });
 </script>
 </body>
