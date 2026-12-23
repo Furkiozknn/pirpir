@@ -25,6 +25,18 @@ Yedek: `_yedek\sonsuz-kosu_20261218-163755_rekabet-oncesi.zip`. Önerilen sürü
 README sürüm notu önerisi: "v0.2.0: oyun sonunda harcanabilir ödül ve kostüm/atölye kısayolu; boşluğa düşüş de ilk
 hata affına girdi."
 
+## Android öncesi düzeltmeler (23 Aralık 2026, v0.15.0)
+
+- Arka plana geçince ses bağlamı durur, dönünce yalnız ses açıksa sürer (`ortak.js`).
+- Her parmak `pointerId` ile izlenir; ikinci parmağın kaydırması kaybolmaz.
+- Çizim yoğun ekranda 2 kata kadar keskin başlar, `Core.Olcek` hıza göre indirir. Galaxy Tab A7'de 1200x1747 ve 1999x948, iki yönde 60 kare.
+- Menüye çıkınca ve arka plana geçince ışık, görev ve rekor kaydedilir (`Game.aktar`, `cik`, `biriktir`).
+- Devam deyince 3 saniye geri sayım (`sayim` durumu). Telefon dönünce koşu durur.
+- Dar ve yatay ekranda köşede tek ayar düğmesi; bütün düğmeler en az 48 piksel; sığmayan menü kayar.
+- Günlük görev menüde, koşu başında ve dönüşte tarihe yeniden bakar. Hata iletisi sade; ayrıntı konsolda.
+- Kaynaklar ekranında three.js, martı kaydının değişiklik notu ve lisans adresi var. Müziğin içindeki kapak resmi çıkarıldı, ses birebir aynı.
+- Tarayıcıda dokunuşla 102 denetim geçti: 8 ekran boyu, iki dil, menü, koşu, duraklama, oyun sonu, geri tuşu.
+
 ## Nasıl çalıştırılır
 
 ```powershell
@@ -286,3 +298,6 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 
 ## v0.14.0 (23.12.2026)
 - Market ürünleri standart, nadir, altın ve efsane diye ayrıldı; her kademenin kendi rozeti ve çerçevesi var. Altın Tüy efsane ürün oldu.
+
+## v0.15.0 (23.12.2026)
+- Telefonda daha rahat: keskin görüntü, 48 piksellik düğmeler, dar ve yatay ekrana göre yerleşim, iki parmakla kaydırma. Devam deyince üçten geri sayar; arka planda ses susar; menüye çıkınca toplanan ışık ve görevler kalır; günlük görev gece yarısı yenilenir.

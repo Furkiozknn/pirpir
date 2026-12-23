@@ -175,5 +175,16 @@ function runBot(seed, km, cfg, noPower) {
 { const pr = C.fixProfile({ gems: 7, owned: ['mint'] }); ok(pr.mucevher === 7 && C.fixProfile({ gems: 7, mucevher: 2 }).mucevher === 2, 'mücevher cüzdanı'); pr.wallet = 9999; ok(!C.buyCostume(pr, 'firtina'), 'mücevherli kostüm ışıkla alındı');
   const son = kurtar => { const g = new C.Game(11, C.defaultProfile()); g.kurtar = kurtar; let n = 0; for (let i = 0; i < 60 * 240 && !g.over; i++) { g.events.length = 0; g.step(K.DT, 0); n += g.events.filter(e => e.type === 'kurtar').length; } return { n, m: g.dist() }; };
   const a = son(0), b = son(1); ok(a.n === 0 && b.n === 1 && b.m > a.m, `ikinci nefes ${JSON.stringify([a, b])}`); console.log(`market: hareketsiz koşu ${a.m.toFixed(0)} m, ikinci nefesle ${b.m.toFixed(0)} m`); }
+// kazanç aktarma: menüye çıkış ve arka plan ışığı kaydeder, koşu bitince aynı ışık ikinci kez sayılmaz
+{ const pr = C.defaultProfile(), g = new C.Game(5, pr); pr.wallet = 10; pr.best = 50; const g2 = new C.Game(5, pr);
+  g2.coins = 25; g2.earned = 5; g2.score = 80.7; g2.aktar(); ok(pr.wallet === 40 && pr.totalCoins === 30 && pr.best === 80, 'arka planda aktarılmadı'); g2.aktar(); ok(pr.wallet === 40, 'ışık iki kez sayıldı');
+  g2.coins = 30; g2.score = 90; const ach = g2.earned; g2.die('low'); ok(pr.wallet === 10 + 30 + g2.earned && g2.newBest && pr.best === 90 && pr.runs === 1 && pr.recent.length === 1, `bitişte ${pr.wallet} ${g2.earned} ${ach}`);
+  const g3 = new C.Game(6, pr), w = pr.wallet; g3.p.s = 400; g3.coins = 7; g3.die('cikis'); ok(pr.wallet === w + 7 + g3.earned && pr.recent.length === 1 && !g3.newBest, 'menüye çıkış'); ok(!!g, ''); }
+// çözünürlük: yavaşta iner, akıcıda çıkar, tutunamadıkça seyrek dener, sabit 30 karede bulanık bırakmaz
+{ const cihaz = (taban, hiz, sn) => { const o = new C.Olcek(taban); let n = 0; const iz = []; for (let i = 0; i < sn; i++) { if (o.kare(hiz(o.o, i))) n++; iz.push(o.o); } return { o, n, iz }; };
+  const guclu = cihaz(2, () => 60, 60); ok(guclu.o.o === 2 && guclu.n === 0, 'güçlü cihazda keskin kalmadı');
+  const orta = cihaz(2, o => Math.min(60, 60 * 1.3 ** 2 / (o * o)), 600); ok(orta.iz.slice(20).every(x => x > 0.95 && x < 1.75) && orta.n < 24, `orta cihaz ${orta.n} değişim, son ${orta.o.o.toFixed(2)}`);
+  const zayif = cihaz(1.5, o => Math.min(60, 26 / (o * o)), 120); ok(zayif.iz[8] < 0.95 && zayif.o.o >= 0.5, `zayıf cihaz ${zayif.o.o.toFixed(2)}`);
+  const pil = cihaz(2, () => 30, 60); ok(pil.o.o === 1 && pil.o.sabit, `sabit 30 kare ${pil.o.o}`); ok(new C.Olcek(2, 0.9).o === 0.9 && new C.Olcek(1, 1.8).o === 1, 'son ölçek'); }
 console.log(`${fails === 0 ? 'TÜM TESTLER GEÇTİ' : fails + ' HATA'}  (${((Date.now() - t0) / 1000).toFixed(1)} sn)`);
 process.exit(fails ? 1 : 0);
