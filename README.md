@@ -39,7 +39,7 @@ Kurulum gerekmez. Dosyayı bir yerel sunucudan aç:
 python -m http.server 8101
 ```
 
-Sonra tarayıcıda `http://localhost:8101/` adresine git. three.js CDN'den yüklendiği için internet gerekir.
+Sonra tarayıcıda `http://localhost:8101/` adresine git. three.js `three/` klasöründedir, internet gerekmez.
 
 Hata ayıklama parametreleri: `?bot=1` (otomatik oynatıcı), `?fps=1` (kare hızı), `?seed=N`, `?theme=0|1|2`.
 
@@ -51,6 +51,7 @@ Hata ayıklama parametreleri: `?bot=1` (otomatik oynatıcı), `?fps=1` (kare hı
 
 ## Sürüm
 
+- `v0.8.1`: three.js oyunun kendi klasöründen yüklenir; oyun başka bir siteye bağlı kalmadan açılır.
 - `v0.8.0`: denizde dalgayla sallanan yelkenliler, balıkçı tekneleri ve şamandıralar. Menüdeki sürüm yazısına dokununca hazır varlıkların kaynakları açılır.
 - `v0.7.2`: tablet düzeltmeleri. Android geri tuşu oyunu duraklatır, sayfadan çıkarmaz; duraklatınca dil ve ses düğmeleri skoru örtmez, menüde sürüm yazar.
 - `v0.7.1`: İngilizcede Türkçe kalan dört görev adı çevrildi.
@@ -70,5 +71,7 @@ Sürüm etiketleri [Tags](../../tags) sayfasında.
 ## Lisans
 
 MIT. Bkz. [LICENSE](LICENSE).
+
+three.js 0.160.0 (`three/`): three.js yazarları, MIT. Bkz. `three/LICENSE`.
 
 Tekneler: Kenney, [Watercraft Kit](https://kenney-assets.itch.io/watercraft-kit), CC0. Ayrıntı: `model/KAYNAK.txt`.

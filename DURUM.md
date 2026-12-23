@@ -1,7 +1,7 @@
 # Pırpır: Dalgasırtı Koşusu — Durum
 
 Tarayıcıda çalışan 3D sonsuz koşu prototipi. Tek dosya: `index.html` (satır içi CSS + JS, derleme yok).
-three.js 0.160.0, sürümü sabit importmap ile jsdelivr CDN'inden yüklenir (internet gerekir; CDN erişimi doğrulandı).
+three.js 0.160.0, `three/` klasöründen importmap ile yüklenir (v0.8.1'den beri; internet gerekmez).
 
 Son güncelleme: 18 Aralık 2026 sabahı. **Tahmini tamamlanma: %85.** 1-5. aşamaların hepsi var ve doğrulandı.
 Değerlendirme süreci (3 tur) tamamlandı. Kalan %15: içerik derinliği, görsel kalite, anlatı, geç oyun zorluğu.
@@ -9,7 +9,7 @@ Değerlendirme süreci (3 tur) tamamlandı. Kalan %15: içerik derinliği, görs
 Değerlendirme: `_ortak\DEGERLENDIRME.md` süreci 17-18 Aralık 2026'da uygulandı
 (genel puan 5,4/10, yargıya dayalı).
 
-Son yedek: `D:\Claude Code\oyunlar\_yedek\sonsuz-kosu_20261218-064325_degerlendirme-sonrasi.zip` (72 dosya,
+Son yedek: `..\_yedek\sonsuz-kosu_20261218-064325_degerlendirme-sonrasi.zip` (72 dosya,
 `_ortak\yedekle.ps1` ile doğrulandı; bu satır yedekten sonra eklendi, gerisi yedekle aynı). Değerlendirme öncesi
 yedek: `sonsuz-kosu_20261217-235027_degerlendirme-oncesi.zip`.
 
@@ -28,7 +28,7 @@ hata affına girdi."
 ## Nasıl çalıştırılır
 
 ```powershell
-cd "D:\Claude Code\oyunlar\sonsuz-kosu"
+cd sonsuz-kosu
 python -m http.server 8101
 ```
 
@@ -164,7 +164,7 @@ parlayan süsler). Ara sıra canlı kükrüyor: parkur daha güçlü dalgalanıy
 - İçerik: tek karakter, 4 engel türü, 3 bölge. Araç, patron ve ara bölüm yok.
 - Anlatı çok az. Hayaletle yarış, sıralama tablosu, seri ödülü ve ayarlar ekranı yok.
 - Yalnız Türkçe; itch.io kitlesi için İngilizce seçenek önerildi (büyük iş).
-- Çevrimdışı çalışmıyor (three.js CDN'den gelir).
+- Çevrimdışı açılması için bir hizmet çalışanı (PWA) yok; three.js artık depodan gelir.
 
 ## Test edilemeyenler
 
@@ -244,3 +244,6 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 
 ## v0.8.0 (23.12.2026)
 - Denizde dalgayla sallanan yelkenliler, balıkçı tekneleri ve şamandıralar. Menüdeki sürüm yazısına dokununca hazır varlıkların kaynakları açılır.
+
+## v0.8.1 (23.12.2026)
+- Three.js oyunun kendi klasöründen yüklenir; oyun başka bir siteye bağlı kalmadan açılır.
