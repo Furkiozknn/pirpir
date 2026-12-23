@@ -29,7 +29,7 @@ A single-file 3D endless runner for the browser, built with three.js.
 - Günün Parkuru: herkes için aynı, tarihe bağlı parkur
 - Rekor kapısı: en uzak mesafen parkurda bir kapı olarak durur
 - Üç bölge, dört kostüm, atölye yükseltmeleri
-- Bütün görseller ve ses efektleri kodla üretilir. Müzik: Abstraction (Tallbeard Studios), CC0; bkz. [muzik/KAYNAK.txt](muzik/KAYNAK.txt)
+- Tekneler dışındaki görseller ve ses efektleri kodla üretilir. Müzik: Abstraction (Tallbeard Studios), CC0; bkz. [muzik/KAYNAK.txt](muzik/KAYNAK.txt)
 
 ## Yerelde çalıştırma
 
@@ -51,6 +51,7 @@ Hata ayıklama parametreleri: `?bot=1` (otomatik oynatıcı), `?fps=1` (kare hı
 
 ## Sürüm
 
+- `v0.8.0`: denizde dalgayla sallanan yelkenliler, balıkçı tekneleri ve şamandıralar. Menüdeki sürüm yazısına dokununca hazır varlıkların kaynakları açılır.
 - `v0.7.2`: tablet düzeltmeleri. Android geri tuşu oyunu duraklatır, sayfadan çıkarmaz; duraklatınca dil ve ses düğmeleri skoru örtmez, menüde sürüm yazar.
 - `v0.7.1`: İngilizcede Türkçe kalan dört görev adı çevrildi.
 - `v0.7.0`: oyun sonunda en iyi beş koşun (skor, mesafe, tarih).
@@ -69,3 +70,5 @@ Sürüm etiketleri [Tags](../../tags) sayfasında.
 ## Lisans
 
 MIT. Bkz. [LICENSE](LICENSE).
+
+Tekneler: Kenney, [Watercraft Kit](https://kenney-assets.itch.io/watercraft-kit), CC0. Ayrıntı: `model/KAYNAK.txt`.
