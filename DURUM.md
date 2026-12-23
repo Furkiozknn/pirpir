@@ -312,3 +312,6 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 
 ## v0.15.2 (23.12.2026)
 - En büyük yazı boyunda market başlığındaki sayı kapatma düğmesinin altında kalmaz.
+
+## v0.16.0 (23.12.2026)
+- İlk ders yazıları engelden iki üç saniye önce çıkar ve engel geçilene kadar durur; hız ilk 1000 metrede daha çabuk artar. Markette ürün alınca düğme yerinden oynamaz.

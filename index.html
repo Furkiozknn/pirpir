@@ -188,10 +188,10 @@
 </div></div>
 <div id="err"></div>
 
-<script src="ceviri.js?v=0.15.2"></script>
-<script src="ortak.js?v=0.15.2"></script>
-<script src="sahne.js?v=0.15.2"></script>
-<script src="market.js?v=0.15.2"></script>
+<script src="ceviri.js?v=0.16.0"></script>
+<script src="ortak.js?v=0.16.0"></script>
+<script src="sahne.js?v=0.16.0"></script>
+<script src="market.js?v=0.16.0"></script>
 <script id="core">
 /* ===== ÇEKİRDEK MANTIK (DOM'suz; Node testleri bu bloğu ayıklayıp çalıştırır) ===== */
 (function (root) {
@@ -223,8 +223,9 @@ function mulberry32(a) {
 }
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
-function baseSpeed(s) { // 13 → 29 m/sn'ye yaklaşır; 5 km'den sonra yavaşça 34'e kadar tırmanır
-  return K.V0 + (K.V1 - K.V0) * (1 - Math.exp(-Math.max(0, s - K.START_S) / K.VK)) + (s > 5000 ? Math.min(5, (s - 5000) / 3000) : 0);
+function baseSpeed(s) { // 13 → 29 m/sn'ye yaklaşır; ilk kilometrede daha çabuk hızlanır, 5 km'den sonra yavaşça 34'e kadar tırmanır
+  const y = Math.max(0, s - K.START_S);
+  return K.V0 + (K.V1 - K.V0) * (1 - Math.exp(-(y + 800 * (1 - Math.exp(-y / 450))) / K.VK)) + (s > 5000 ? Math.min(5, (s - 5000) / 3000) : 0);
 }
 // Coşku: kıl payı, mücevher ve her 100'lük kombo canlıyı coşturur; her basamak hızı ve puanı artırır, sendeleme sıfırlar. Taşınca ışıklar 10 sn çift sayılır.
 const CO = { near: 0.5, gem: 0.5, zincir: 0.5, decay: 0.08, bekle: 12, v: 0.035, score: 0.15, max: 5, tasT: 10, sonra: 2, nefesT: 8, nefes: 0.18 };
@@ -1521,7 +1522,7 @@ function newGame(demo) {
   if (!demo && dailyMode) game.dayKey = today();
   if (!demo) kosu = game;
   bot = (demo || BOT) ? new C.Bot(Object.assign({}, (!demo && C.BOT_PROFILES[Q.get('profil')]) || { coins: true })) : null;
-  acc = 0; overT = 0; deathT = 0; inputQ.length = 0; fx.camX = 0; fx.shake = 0; lastZone = -1; hintId = 0;
+  acc = 0; overT = 0; deathT = 0; inputQ.length = 0; fx.camX = 0; fx.shake = 0; lastZone = -1; hintId = 0; hintO = null;
   stats.runs++;
 }
 function setState(s) {
@@ -1647,24 +1648,26 @@ function shopNote() {
 function openShop() { if ($('oShop').classList.contains('can')) { auInit(); Market.ac(); } }
 
 /* ---------- İlk koşularda öğretici ipuçları ---------- */
-let hintId = 0, geyHints = 0, geyHintId = 0;
+let hintId = 0, hintO = null, geyHints = 0, geyHintId = 0;
 // fıskiye ilk kez geç parkurda çıkar: oturum başına ilk üç fıskiyede kısa açıklama
 function geyHint() {
   const p = game.p, v = game.v, obs = game.world.obs;
   for (let i = 0; i < obs.length; i++) { const o = obs[i]; if (o.type !== 'geyser' || o.id <= geyHintId) continue; const ds = o.s - p.s; if (ds < v * 0.6 || ds > v * 1.6) continue;
     geyHintId = o.id; geyHints++; banner('FISKİYE!  Su inince geç', 1500); return; }
 }
-function tutorial() {
+function tutorial() {   // yazı engelden 2-3 saniye önce çıkar, engel geçilene kadar durur; sıradaki ondan sonra
   const p = game.p, v = game.v, obs = game.world.obs;
+  if (hintO && !hintO.dead && hintO.s > p.s) return;
   for (let i = 0; i < obs.length; i++) {
     const o = obs[i];
     if (o.dead || o.id <= hintId) continue;
-    const ds = o.s - p.s; if (ds < v * 0.55 || ds > v * 1.35) continue;
-    if (o.type === 'gap') { hintId = o.id; banner('BOŞLUK!  ↑ ZIPLA', 900); return; }
-    if (o.type === 'mover') { hintId = o.id; banner('↑ ÜSTÜNDEN ZIPLA', 900); return; }
-    if (o.type === 'geyser') { hintId = o.id; banner('FISKİYE!  SU İNİNCE GEÇ', 1300); return; }
+    const ds = o.s - p.s; if (ds < v * 0.55 || ds > v * 2.6) continue;
+    const de = t => { hintId = o.id; hintO = o; banner(t, Math.max(900, ds / v * 1000 - 100)); };
+    if (o.type === 'gap') return de('BOŞLUK!  ↑ ZIPLA');
+    if (o.type === 'mover') return de('↑ ÜSTÜNDEN ZIPLA');
+    if (o.type === 'geyser') return de('FISKİYE!  SU İNİNCE GEÇ');
     if (o.lane !== p.lane) continue;
-    hintId = o.id; banner(o.type === 'low' ? '↑ ZIPLA' : o.type === 'high' ? '↓ KAY' : '← → ŞERİT DEĞİŞTİR', 900); return;
+    return de(o.type === 'low' ? '↑ ZIPLA' : o.type === 'high' ? '↓ KAY' : '← → ŞERİT DEĞİŞTİR');
   }
 }
 
@@ -1699,7 +1702,7 @@ function handleEvents() {
       case 'boostend': if (!demo) sfx('boostend'); break;
       case 'stumble': fx.shake = 0.75; if (e.a) { posAt(e.a.s, e.a.type === 'mover' ? C.moverX(e.a, p.t) : e.a.lane * K.LANE_W, 1, _p); emit(_p, 26, OBCOL[e.a.type] || 0xffffff, 10, 0.6, 0.9, 14, 4); }
         if (!demo) { pop((e.b === 'gap' ? 'SON ANDA SIÇRADIN!' : 'SENDELEDİN!') + '  Denge ' + Math.round(game.stumbleT) + ' sn sonra döner'); sfx('smash'); sfx('land'); } break;
-      case 'kurtar': Market.kullan('nefes'); fx.shake = 0.8; posAt(p.s, p.x, 1, _p); emit(_p, 46, 0xff8fb0, 10, 0.9, 1, 6, 3); if (e.a) { posAt(e.a.s, e.a.type === 'mover' ? C.moverX(e.a, p.t) : e.a.lane * K.LANE_W, 1, _p); emit(_p, 26, OBCOL[e.a.type] || 0xffffff, 10, 0.6, 0.9, 14, 4); } banner('İKİNCİ NEFES!', 1600); sfx('shield'); sfx('power'); break;
+      case 'kurtar': Market.kullan('nefes', true); fx.shake = 0.8; posAt(p.s, p.x, 1, _p); emit(_p, 46, 0xff8fb0, 10, 0.9, 1, 6, 3); if (e.a) { posAt(e.a.s, e.a.type === 'mover' ? C.moverX(e.a, p.t) : e.a.lane * K.LANE_W, 1, _p); emit(_p, 26, OBCOL[e.a.type] || 0xffffff, 10, 0.6, 0.9, 14, 4); } banner('İKİNCİ NEFES!', 1600); sfx('shield'); sfx('power'); break;
       case 'balance': if (!demo && state === 'play') sfx('ui'); break;
       case 'hit': fx.shake = 0.9; posAt(p.s + 0.6, p.x, 0.9, _p); emit(_p, 34, 0xffffff, 9, 0.7, 0.9, 12, 3); if (!demo) sfx('hit'); break;
       case 'fall': if (!demo) sfx('fall'); break;
