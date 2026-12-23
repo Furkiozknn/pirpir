@@ -304,3 +304,8 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 
 ## v0.15.1 (23.12.2026)
 - İngilizcede Türkçe kalan koşu yazıları çevrildi: mıknatıs, kalkan, çift puan, hız patlaması ve coşku göstergesi.
+
+## Android paketi (23.12.2026)
+- Paket adı `io.github.furkiozknn.pirpir`, v0.15.1, sürüm kodu 1. Kaynak bu deponun dışında, `D:\Claude Code\android` klasöründe; oyun dosyaları buradan kopyalanır. Oyun tarafındaki kancalar: `Ortak.geri()`, `Ortak.oyunda`, `window.GIZLILIK`.
+- Tablet (Galaxy Tab A7, Android 12) denemesi 37/37: temiz kurulum, uçak kipinde ilk açılış, geri tuşu, arka plan, zorla kapatma, güncelleme, döndürme, kenar kaydırması, çentik payı, büyük yazı, paylaşma, İngilizce. 20 dakikada 60 kare/sn, 31 derecenin altında.
+- Elde denenemeyen: gelen arama, dar ve çentikli gerçek telefon, kulaklık çıkınca ses.
