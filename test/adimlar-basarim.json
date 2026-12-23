@@ -1,4 +1,4 @@
 [
  {"t": 1.5, "js": "localStorage.setItem('pirpir_profil_v1', JSON.stringify(Object.assign(Core.defaultProfile(), {wallet: 640, best: 48210, mlevel: 7, ach: {m1000: true, kombo: true, m6000: true}, owned: ['mint', 'altin'], costume: 'altin'}))); location.reload(); 'profil kuruldu'"},
- {"t": 4.0, "js": "document.querySelectorAll('.ach.on').length + ' başarım açık, kostüm kutusu: ' + [...document.querySelectorAll('.cos')].map(e => e.textContent.trim()).join(' | ')"}
+ {"t": 4.0, "js": "document.querySelectorAll('.ach.on').length + ' başarım açık'"}
 ]

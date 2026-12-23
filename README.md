@@ -28,8 +28,14 @@ A single-file 3D endless runner for the browser, built with three.js.
 - Kombo, kıl payı bonusu, görevler, günlük görev, rütbe
 - Günün Parkuru: herkes için aynı, tarihe bağlı parkur
 - Rekor kapısı: en uzak mesafen parkurda bir kapı olarak durur
-- Üç bölge, dört kostüm, atölye yükseltmeleri
+- Üç bölge, markette altı kostüm ve atölye yükseltmeleri
 - Tekneler, adacıklar ve deniz canlıları dışındaki görseller kodla üretilir; deniz, martı ve sıçrama sesleri kayıttır, öteki efektler üretilir. Müzik: Abstraction (Tallbeard Studios), CC0; bkz. [muzik/KAYNAK.txt](muzik/KAYNAK.txt)
+
+## Market
+
+KoÅŸuda toplanan Ä±ÅŸÄ±k ve seyrek Ã§Ä±kan mÃ¼cevherle atÃ¶lye kademeleri, kalkanlÄ± ya da rÃ¼zgÃ¢rlÄ± baÅŸlangÄ±Ã§, ikinci nefes,
+altÄ± kostÃ¼m ve Ã¼Ã§ ayak izi alÄ±nÄ±r. ÃœrÃ¼nlerin rÃ¼tbe kilidi ve sÄ±nÄ±rÄ± vardÄ±r; koÅŸu Ã§antasÄ± gÃ¼nÃ¼n parkurunda Ã§alÄ±ÅŸmaz.
+GerÃ§ek parayla satÄ±ÅŸ yoktur.
 
 ## Yerelde çalıştırma
 
@@ -51,6 +57,7 @@ Hata ayıklama parametreleri: `?bot=1` (otomatik oynatıcı), `?fps=1` (kare hı
 
 ## Sürüm
 
+- `v0.13.0`: market aÃ§Ä±ldÄ±: kostÃ¼m ve atÃ¶lye buraya taÅŸÄ±ndÄ±; kalkanlÄ± baÅŸlangÄ±Ã§, arkadan rÃ¼zgÃ¢r, ikinci nefes, iki yeni kostÃ¼m ve Ã¼Ã§ ayak izi eklendi. MÃ¼cevher artÄ±k harcanabiliyor; Ã¼rÃ¼nlerin rÃ¼tbe kilidi ve sÄ±nÄ±rÄ± var.
 - `v0.12.0`: denizde yunuslar, balinalar, vatozlar ve köpek balıkları: ara ara su yüzüne çıkıp dalarlar. Yunuslar giriş sahnesinde de var.
 - `v0.11.0`: gerçek kayıt sesler: dalgalı deniz, ara ara geçen martılar ve suya düşüş.
 - `v0.10.0`: denizde palmiyeli adacıklar: kumsal, kayalar ve kıyıya çekilmiş kayıklar. Üç bölgenin ışığına göre renk alırlar.

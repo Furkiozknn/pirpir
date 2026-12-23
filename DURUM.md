@@ -273,3 +273,12 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 
 ## v0.12.0 (23.12.2026)
 - Denizde yunuslar, balinalar, vatozlar ve köpek balıkları: ara ara su yüzüne çıkıp dalarlar. Yunuslar giriş sahnesinde de var.
+
+## Market
+- Kurallar ve ekran `market.js` (yedi web oyununda aynı dosya, asıl testi `yaris/test/market.test.mjs`). Ürünler ve cüzdan oyunun kendi kodunda, `market` başlığı altında.
+- Para: `profile.wallet` (Ä±ÅŸÄ±k), `profile.mucevher` (harcanabilir mÃ¼cevher; `profile.gems` toplam sayaÃ§ olarak kalÄ±r). Seviye oyunun kendi rÃ¼tbesi (`rankOf`), `sv()` ile verilir.
+- KostÃ¼m ve kademeler yine `owned`, `costume`, `up` iÃ§inde; `esitle()` bunlarÄ± market kaydÄ±na, `kaydet()` geri yazar. Eski kayÄ±tta mÃ¼cevher cÃ¼zdanÄ± toplam mÃ¼cevherle baÅŸlar.
+- KoÅŸu Ã§antasÄ± `cantaAc()`: gÃ¼nÃ¼n parkurunda ve bot koÅŸusunda kapalÄ±. Ä°kinci nefes Ã§ekirdekte `Game.kurtar`.
+
+## v0.13.0 (23.12.2026)
+- Market aÃ§Ä±ldÄ±: kostÃ¼m ve atÃ¶lye buraya taÅŸÄ±ndÄ±; kalkanlÄ± baÅŸlangÄ±Ã§, arkadan rÃ¼zgÃ¢r, ikinci nefes, iki yeni kostÃ¼m ve Ã¼Ã§ ayak izi eklendi. MÃ¼cevher artÄ±k harcanabiliyor; Ã¼rÃ¼nlerin rÃ¼tbe kilidi ve sÄ±nÄ±rÄ± var.

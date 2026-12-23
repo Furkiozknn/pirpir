@@ -1,6 +1,6 @@
 [
  {"t": 1.6, "js": "localStorage.setItem('pirpir_profil_v1', JSON.stringify(Object.assign(Core.defaultProfile(), {wallet: 2000}))); location.reload(); 'profil kuruldu'"},
- {"t": 4.0, "js": "document.querySelectorAll('.cos')[1].click(); document.querySelectorAll('.upg')[0].click(); document.querySelectorAll('.upg')[2].click(); (p => JSON.stringify({cuzdan: p.wallet, kostum: p.costume, sahip: p.owned, yukseltme: p.up}))(JSON.parse(localStorage.getItem('pirpir_profil_v1')))"},
+ {"t": 4.0, "js": "document.getElementById('bMarket').click(); for (const i of ['gece', 'magnet', 'boost']) { const b = document.querySelector('[data-al=' + i + ']'); if (b) b.click(); } Market.kapat(); (p => JSON.stringify({cuzdan: p.wallet, kostum: p.costume, sahip: p.owned, yukseltme: p.up}))(JSON.parse(localStorage.getItem('pirpir_profil_v1')))"},
  {"t": 5.0, "js": "document.getElementById('bStart').click(); __stats.state"},
  {"t": 5.6, "js": "(() => { const c = document.getElementById('gl'), f = (t, x, y) => c.dispatchEvent(new PointerEvent(t, {clientX: x, clientY: y, bubbles: true})); f('pointerdown', 400, 400); f('pointermove', 470, 405); f('pointerup', 470, 405); return 'sağa kaydırıldı'; })()"},
  {"t": 5.9, "js": "'şerit=' + __game().p.lane"},

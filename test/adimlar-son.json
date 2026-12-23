@@ -1,6 +1,6 @@
 [
  {"t": 1.5, "js": "localStorage.removeItem('pirpir_profil_v1'); location.reload(); 'temiz profil'"},
- {"t": 3.5, "js": "[...document.querySelectorAll('.cos')].pop().click(); document.getElementById('toast').textContent"},
+ {"t": 3.5, "js": "document.getElementById('bMarket').click(); const y = document.querySelector('[data-id=altin] small').textContent; Market.kapat(); y"},
  {"t": 4.0, "js": "document.getElementById('bDaily').click(); JSON.stringify({durum: __stats.state, tohum: __game().world.seed === Core.daySeed(new Date().toISOString().slice(0,10)) || __game().world.seed, gun: __game().dayKey, afis: document.getElementById('banner').textContent})"},
  {"t": 30, "js": "JSON.stringify({durum: __stats.state, sonuc: document.getElementById('oBest').textContent, menu: (()=>{document.getElementById('bMenu').click(); return document.getElementById('mDay').textContent})()})"},
  {"t": 31, "js": "SHOT:menu-son"}

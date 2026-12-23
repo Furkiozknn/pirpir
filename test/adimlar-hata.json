@@ -1,6 +1,6 @@
 [
  {"t": 1.5, "js": "localStorage.setItem('pirpir_profil_v1', '{bozuk json'); location.reload(); 'kayıt 1: bozuk JSON'"},
- {"t": 3.5, "js": "JSON.stringify({durum: __stats.state, hata: (window.__errs||[]).length, gorev: document.querySelectorAll('#mMis .mis').length, kostum: document.querySelectorAll('.cos').length})"},
+ {"t": 3.5, "js": "JSON.stringify({durum: __stats.state, hata: (window.__errs||[]).length, gorev: document.querySelectorAll('#mMis .mis').length})"},
  {"t": 3.7, "js": "localStorage.setItem('pirpir_profil_v1', JSON.stringify({up: null, missions: 'x', owned: 5, wallet: -50, best: 'çok', costume: 'yok', ach: [1], daily: {type: 'yok'}, dayRun: 7})); location.reload(); 'kayıt 2: yanlış türler'"},
  {"t": 5.7, "js": "JSON.stringify({durum: __stats.state, hata: (window.__errs||[]).length, isik: document.getElementById('mTotal').textContent, en_iyi: document.getElementById('mBest').textContent, gorev: document.querySelectorAll('#mMis .mis').length})"},
  {"t": 5.9, "js": "localStorage.setItem('pirpir_profil_v1', 'null'); location.reload(); 'kayıt 3: null'"},

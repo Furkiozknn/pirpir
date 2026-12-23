@@ -15,7 +15,7 @@ const SPECTACLE = { near: 1, smash: 1, roar: 1, record: 1, stumble: 1, power: 1,
 function buyMostExpensive(pr, log) { // çok harcayan: her koşudan sonra alabildiği en pahalıyı alır
   for (;;) {
     const opts = [];
-    for (const c of C.COSTUMES) if (!c.secret && pr.owned.indexOf(c.id) < 0 && pr.wallet >= c.cost) opts.push({ cost: c.cost, f: () => C.buyCostume(pr, c.id), n: 'kostüm:' + c.id });
+    for (const c of C.COSTUMES) if (!c.secret && !c.gem && pr.owned.indexOf(c.id) < 0 && pr.wallet >= c.cost) opts.push({ cost: c.cost, f: () => C.buyCostume(pr, c.id), n: 'kostüm:' + c.id });
     for (const k in C.UPG) if (pr.up[k] < C.UP_MAX && pr.wallet >= C.upCost(pr.up[k])) opts.push({ cost: C.upCost(pr.up[k]), f: () => C.buyUpgrade(pr, k), n: 'yükseltme:' + k });
     if (!opts.length) return;
     opts.sort((a, b) => b.cost - a.cost); opts[0].f(); log.push(opts[0].n);
@@ -27,7 +27,7 @@ function buySaver(pr, log) { // idareli: önce hedef kostüm (Mor Sis, 3000), so
   if (best && pr.wallet >= C.upCost(pr.up[best]) * 1.5) { C.buyUpgrade(pr, best); log.push('yükseltme:' + best); }
 }
 function buyExplorer(pr, log) { // keşifçi: her sistemi bir kez dener: en ucuz yeni kostüm, sonra her yükseltmeden birer seviye
-  const c = C.COSTUMES.filter(c => !c.secret && pr.owned.indexOf(c.id) < 0).sort((a, b) => a.cost - b.cost)[0];
+  const c = C.COSTUMES.filter(c => !c.secret && !c.gem && pr.owned.indexOf(c.id) < 0).sort((a, b) => a.cost - b.cost)[0];
   if (c && pr.wallet >= c.cost) { C.buyCostume(pr, c.id); log.push('kostüm:' + c.id); return; }
   for (const k in C.UPG) if (pr.up[k] === 0 && pr.wallet >= C.upCost(0)) { C.buyUpgrade(pr, k); log.push('yükseltme:' + k); return; }
 }

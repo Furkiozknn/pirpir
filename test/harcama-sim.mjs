@@ -9,7 +9,7 @@ const LIMIT_DK = 90, OTURUM_DK = 20, PAKET = 3000;
 const items = pr => {
   const o = [];
   for (const k in C.UPG) if (pr.up[k] < C.UP_MAX) o.push({ n: 'yükseltme:' + k, cost: C.upCost(pr.up[k]), f: () => C.buyUpgrade(pr, k) });
-  for (const c of C.COSTUMES) if (!c.secret && !pr.owned.includes(c.id)) o.push({ n: 'kostüm:' + c.id, cost: c.cost, f: () => C.buyCostume(pr, c.id) });
+  for (const c of C.COSTUMES) if (!c.secret && !c.gem && !pr.owned.includes(c.id)) o.push({ n: 'kostüm:' + c.id, cost: c.cost, f: () => C.buyCostume(pr, c.id) });
   return o.sort((a, b) => a.cost - b.cost);
 };
 const TOTAL = items(C.defaultProfile()).length + 3 * (C.UP_MAX - 1); // her yükseltmenin 5 seviyesi ayrı açılım

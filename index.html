@@ -70,14 +70,6 @@
   #oTop { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 8px; margin-top:8px; font-size:14px; } #oTop:empty { display:none; }
   #oTop span { padding:3px 9px; border-radius:9px; background:rgba(255,255,255,.12); } #oTop .ben { background:#ffe36a; color:#3a2350; font-weight:800; }
   .stats b { display:block; font-size:28px; color:#ffe36a; }
-  #costumes { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
-  .cos { pointer-events:auto; cursor:pointer; width:78px; padding:6px 3px; border-radius:12px; border:2px solid rgba(255,255,255,.2); font-size:12px; font-weight:800; }
-  .cos i { display:block; width:34px; height:34px; border-radius:50%; margin:0 auto 4px; border:3px solid #fff; }
-  .cos.sel { border-color:#ffe36a; background:rgba(255,227,106,.15); }
-  .cos.lock { opacity:.5; }
-  .upg { pointer-events:auto; cursor:pointer; display:flex; justify-content:space-between; gap:10px; padding:5px 8px; margin-top:4px; border-radius:10px; background:rgba(255,255,255,.08); font-size:13px; font-weight:800; text-align:left; }
-  .upg span:first-child { flex:1; } .upg .pips { color:#7dffd9; letter-spacing:2px; } .upg span:last-child { color:#ffe36a; min-width:62px; text-align:right; }
-  .upg.lock { opacity:.55; }
   #mAch { display:flex; flex-wrap:wrap; gap:4px; } .ach { font-size:11px; font-weight:800; padding:3px 7px; border-radius:9px; background:rgba(255,255,255,.08); opacity:.5; pointer-events:auto; }
   .ach.on { opacity:1; background:rgba(255,227,106,.22); color:#ffe36a; }
   .hint { margin-top:12px; font-size:13px; opacity:.85; line-height:1.5; text-shadow:0 1px 3px rgba(0,0,0,.6); }
@@ -115,7 +107,7 @@
     #menu h1 small, #menu .hint, #mAch, #mAchH, #menu .card h3 small { display:none; }
     #menu .stats { margin-top:2px; } #menu .btn { margin-top:4px; padding:6px 16px; font-size:15px; } #menu .btn.alt small { display:none; }
     #menu .mrow { flex-wrap:nowrap; margin-top:6px; gap:8px; } #menu .mrow .card { flex:1 1 0; min-width:0; padding:5px 8px; font-size:12px; }
-    #menu .card h3 { margin-bottom:2px; font-size:11px; } .cos { width:58px; padding:3px 2px; font-size:10px; } .cos i { width:24px; height:24px; } .upg { padding:3px 6px; margin-top:2px; font-size:11px; }
+    #menu .card h3 { margin-bottom:2px; font-size:11px; }
     #bMute { position:absolute; right:8px; top:6px; margin:0; font-size:12px; padding:5px 10px; }
     #over h2 { font-size:26px; } #over .stats { margin-top:0; gap:14px; } #over .stats b { font-size:18px; } #over .card { margin-top:4px; padding:4px 12px; font-size:12px; } #over .btn { margin-top:4px; padding:6px 16px; font-size:15px; }
   }
@@ -140,10 +132,9 @@
   <h1>PIRPIR<small>DALGASIRTI KOŞUSU</small></h1>
   <div class="lore">Dev Dalgasırtı okyanusun üstünde süzülüyor. Sırtındaki ışık tohumlarını o dalmadan topla!</div>
   <div class="stats"><div>EN İYİ<b id="mBest">0</b></div><div>IŞIK<b id="mTotal">0</b></div><div>RÜTBE<b id="mRank">1</b></div></div>
-  <div><button class="btn" id="bStart">KOŞ!</button><button class="btn alt" id="bDaily">GÜNÜN PARKURU<br><small id="mDay" style="font-weight:700;opacity:.85"></small></button><button class="btn alt" id="hikaye">HİKÂYE</button></div>
+  <div><button class="btn" id="bStart">KOŞ!</button><button class="btn alt" id="bDaily">GÜNÜN PARKURU<br><small id="mDay" style="font-weight:700;opacity:.85"></small></button><button class="btn alt" id="bMarket">MARKET</button><button class="btn alt" id="hikaye">HİKÂYE</button></div>
   <div class="mrow">
     <div class="card"><h3>GÖREVLER <small style="opacity:.7;letter-spacing:0">· her 3 görev rütbeyi ve skor çarpanını artırır</small></h3><div id="mMis"></div><h3 id="mAchH" style="margin-top:8px">BAŞARIMLAR</h3><div id="mAch"></div></div>
-    <div class="card"><h3>KOSTÜM</h3><div id="costumes"></div><h3 style="margin-top:10px">ATÖLYE</h3><div id="upgrades"></div></div>
   </div>
   <button class="btn alt" id="bMute">SES</button>
   <div class="hint"><span class="kl">← → şerit · ↑ / Boşluk zıpla · ↓ kay · P duraklat · M ses · F kare hızı</span><span class="dk">Parmağını kaydır: sola ve sağa şerit, yukarı zıpla, aşağı kay</span><br>Kıl payı ve uzun kombo canlıyı coşturur: hız ve puan artar</div>
@@ -170,9 +161,10 @@
 </div></div>
 <div id="err"></div>
 
-<script src="ceviri.js?v=0.12.0"></script>
-<script src="ortak.js?v=0.12.0"></script>
-<script src="sahne.js?v=0.12.0"></script>
+<script src="ceviri.js?v=0.13.0"></script>
+<script src="ortak.js?v=0.13.0"></script>
+<script src="sahne.js?v=0.13.0"></script>
+<script src="market.js?v=0.13.0"></script>
 <script id="core">
 /* ===== ÇEKİRDEK MANTIK (DOM'suz; Node testleri bu bloğu ayıklayıp çalıştırır) ===== */
 (function (root) {
@@ -466,6 +458,8 @@ const COSTUMES = [
   { id: 'kor', name: 'Kor', cost: 1200, body: 0xff9a5a, scarf: 0x3fe0c5, bulb: 0xfff3a6 },
   { id: 'mor', name: 'Mor Sis', cost: 3000, body: 0xc59bff, scarf: 0x7dffd9, bulb: 0xff9bd6 },
   { id: 'altin', name: 'Altın Tüy', cost: 0, secret: 'm6000', body: 0xffcf3a, scarf: 0x6a3cff, bulb: 0xffffff },
+  { id: 'mercan', name: 'Mercan', cost: 0, gem: 6, body: 0xff8f86, scarf: 0x24c6b8, bulb: 0xffe9a8 },
+  { id: 'firtina', name: 'Fırtına', cost: 800, gem: 10, body: 0x59638c, scarf: 0xffe14d, bulb: 0x9fe8ff },
 ];
 function newMission(profile) {
   const used = profile.missions.map(m => m.type);
@@ -484,6 +478,7 @@ function fixProfile(p) { // bozuk / eski / elle değiştirilmiş kaydı onarır;
   if (!p || typeof p !== 'object' || Array.isArray(p)) return d;
   const num = (v, def) => (typeof v === 'number' && isFinite(v) && v >= 0) ? v : def;
   for (const k of ['best', 'totalCoins', 'wallet', 'runs', 'mlevel', 'mseq', 'fest', 'gems', 'bestDist']) p[k] = num(p[k], k === 'wallet' ? num(p.totalCoins, 0) : d[k]);
+  p.mucevher = num(p.mucevher, p.gems);   // harcanabilir mücevher; eski kayıtta şimdiye kadar toplananlar
   p.missions = Array.isArray(p.missions) ? p.missions.filter(m => m && typeof m === 'object' && MDEF[m.type] && num(m.target, 0) > 0)
     .map(m => ({ type: m.type, target: m.target, prog: num(m.prog, 0), reward: num(m.reward, 50) })) : [];
   if (p.missions.length > 3) p.missions.length = 3;
@@ -514,7 +509,7 @@ function buyUpgrade(pr, key) {
 }
 function buyCostume(pr, id) {
   const c = COSTUMES.find(x => x.id === id);
-  if (!c || c.secret || pr.owned.indexOf(id) >= 0 || pr.wallet < c.cost) return false;
+  if (!c || c.secret || c.gem || pr.owned.indexOf(id) >= 0 || pr.wallet < c.cost) return false;
   pr.wallet -= c.cost; pr.owned.push(id); pr.costume = id; return true;
 }
 function rankOf(pr) { return 1 + Math.min(19, Math.floor((pr.mlevel || 0) / 3)); }
@@ -531,7 +526,7 @@ function Game(seed, profile, startS) {
   this.world = new World(seed);
   this.profile = profile || defaultProfile();
   this.p = newPlayer();
-  this.magnetT = 0; this.x2T = 0; this.boostT = 0; this.graceT = 0; this.shield = false;
+  this.magnetT = 0; this.x2T = 0; this.boostT = 0; this.graceT = 0; this.shield = false; this.kurtar = 0;   // kurtar: marketten alınan ikinci nefes, koşuda bir kez
   this.score = 0; this.coins = 0; this.combo = 0; this.comboT = 0; this.bestCombo = 0;
   this.nextMile = 500; this.over = false; this.reason = ''; this.falling = false; this.fallT = 0;
   this.run = { jumps: 0, slides: 0, powers: 0, smash: 0, near: 0, stumbles: 0 };
@@ -643,6 +638,7 @@ Game.prototype.step = function (dt, act) {
       else if (this.stumbleT <= 0) { // denge yerindeyse boşluk da ilk hatayı affeder: son anda sıçrar, denge gider
         p.vy = K.JUMP_V * 1.15; p.ground = false; this.graceT = 0.5; this.stumbleT = 10 + 8 * diffAt(p.s); this.combo = 0; this.calm(); this.run.stumbles++; this.ev('stumble', null, 'gap');
       }
+      else if (this.kurtar > 0) { this.kurtar--; p.vy = K.JUMP_V * 1.15; p.ground = false; this.graceT = 1.2; this.ev('kurtar'); }
       else { this.falling = true; this.fallT = 0; p.ground = false; p.vy = -2; this.ev('fall'); return; }
     } else if (boosting) { hit.dead = true; hit.gone = true; this.run.smash++; this.score += 50; this.ev('smash', hit); this.mAdd('smash', 1); }
     else if (this.graceT > 0) { hit.dead = true; hit.gone = true; this.ev('smash', hit); }
@@ -650,6 +646,7 @@ Game.prototype.step = function (dt, act) {
     else if (this.stumbleT <= 0) { // ilk çarpma: sendele, denge 10 sn'de geri gelir
       hit.dead = true; hit.gone = true; this.stumbleT = 10 + 8 * diffAt(p.s); this.graceT = 0.7; this.combo = 0; this.calm(); this.run.stumbles++; this.ev('stumble', hit);
     }
+    else if (this.kurtar > 0) { this.kurtar--; hit.dead = true; hit.gone = true; this.graceT = 1.6; this.ev('kurtar', hit); }
     else { this.ev('hit', hit); this.die(hit.type); return; }
   }
   // geçilen engeller: kıl payı
@@ -688,7 +685,7 @@ Game.prototype.step = function (dt, act) {
     const dx = c.x - p.x, dy = c.y - (p.y + 0.8);
     if (c.s - p.s < 0.9 && c.s - s0 > -0.9 && dx < 0.95 && dx > -0.95 && dy < 1.25 && dy > -1.25) {
       c.taken = true; this.coins += (c.gem ? 10 : 1) * (this.tasT > 0 ? 2 : 1); this.combo++; this.comboT = 1.7; if (this.combo % 100 === 0) this.addHeat(CO.zincir);
-      if (c.gem) { this.profile.gems = (this.profile.gems || 0) + 1; this.ev('gem', c); this.addHeat(CO.gem); }
+      if (c.gem) { this.profile.gems = (this.profile.gems || 0) + 1; this.profile.mucevher = (this.profile.mucevher || 0) + 1; this.ev('gem', c); this.addHeat(CO.gem); }
       this.score += 10 * this.mult() * (this.x2T > 0 ? 2 : 1) * this.rm * this.coMul();
       this.ev('coin', c); this.mAdd('coinsRun', this.coins); this.mAdd('coinsTotal', 1);
     }
@@ -1473,8 +1470,48 @@ function setState(s) {
   musicMode = (s === 'play' || s === 'dying') ? 1 : 0;
   if (s === 'menu') renderMenu();
 }
-function startRun(mode) { if (mode === true || mode === false) dailyMode = mode; auInit(); newGame(false); setState('play'); sfx('ui'); if (dailyMode) banner('GÜNÜN PARKURU', 1400); }
+function startRun(mode) { if (mode === true || mode === false) dailyMode = mode; auInit(); newGame(false); cantaAc(); setState('play'); sfx('ui'); if (dailyMode) banner('GÜNÜN PARKURU', 1400); }
 function toMenu() { newGame(true); setState('menu'); }
+
+/* ---------- Market (kostüm ve atölye burada; sahip olunanlar profile.owned / profile.up içinde durur) ---------- */
+profile.market = Market.kayit(profile.market);
+let izi = null; const _iz = new THREE.Color();
+const KOSTUM = { gece: [['Gece Mavisi', 'Midnight Blue'], ['Yıldızların altında koşanlar için.', 'For those who run under the stars.'], 1], kor: [['Kor', 'Ember'], ['Dalgasırtı kızınca ortama uyar.', 'Fits right in when the Waveback heats up.'], 3], mor: [['Mor Sis', 'Purple Haze'], ['Sisin içinden süzülüp geçer.', 'Glides right through the fog.'], 5], altin: [['Altın Tüy', 'Golden Feather'], ['Satılmaz, kazanılır.', 'Never sold, only earned.'], 1], mercan: [['Mercan', 'Coral'], ['Deniz dibinden toplanmış renkler.', 'Colours gathered from the sea bed.'], 4], firtina: [['Fırtına', 'Storm'], ['Boynunda şimşek taşır.', 'Wears lightning around its neck.'], 7] };
+const hex = n => '#' + n.toString(16).padStart(6, '0');
+const URUN = [
+  ['magnet', 'miknatis', ['Güçlü mıknatıs', 'Strong magnet'], ['Mıknatıs her kademede %15 uzun sürer.', 'The magnet lasts 15% longer per tier.']], ['x2', 'yildiz', ['Uzun çift puan', 'Longer double points'], ['Çift puan her kademede %15 uzun sürer.', 'Double points last 15% longer per tier.']], ['boost', 'simsek', ['Uzun hız patlaması', 'Longer speed burst'], ['Hız patlaması her kademede %12 uzun sürer.', 'The speed burst lasts 12% longer per tier.']],
+].map(x => ({ id: x[0], grup: 'atolye', tur: 'kademe', ikon: x[1], ad: x[2], acik: x[3], fiyat: Array.from({ length: C.UP_MAX }, (_, n) => ({ isik: C.upCost(n) })), sv: [1, 1, 2, 4, 6] })).concat([
+  { id: 'kalkan', grup: 'canta', tur: 'stok', max: 3, ikon: 'kalkan', ad: ['Kalkanla başla', 'Shielded start'], acik: ['Koşuya kalkan takılı girersin.', 'You start the run with a shield on.'], fiyat: [{ isik: 60 }], sv: [2] },
+  { id: 'ruzgar', grup: 'canta', tur: 'stok', max: 3, ikon: 'kanat', ad: ['Arkadan rüzgâr', 'Tailwind'], acik: ['İlk saniyeleri hız patlamasıyla uçarak geçersin.', 'You fly through the first seconds with a speed burst.'], fiyat: [{ isik: 90 }], sv: [3] },
+  { id: 'nefes', grup: 'canta', tur: 'stok', max: 2, ikon: 'kalp', ad: ['İkinci nefes', 'Second wind'], acik: ['Koşunu bitirecek çarpma ya da düşüş bir kez affedilir.', 'The hit or fall that would end your run is forgiven once.'], fiyat: [{ mucevher: 3 }], sv: [4] },
+], C.COSTUMES.filter(c => KOSTUM[c.id]).map(c => ({ id: c.id, grup: 'kostum', yer: 'kostum', renk: `radial-gradient(circle at 50% 38%,${hex(c.body)} 52%,${hex(c.scarf)} 56%)`, ad: KOSTUM[c.id][0], acik: KOSTUM[c.id][1], sv: [KOSTUM[c.id][2]], fiyat: [c.secret ? {} : Object.assign(c.cost ? { isik: c.cost } : {}, c.gem ? { mucevher: c.gem } : {})], kosul: c.secret ? () => ['Tek koşuda 6000 m koşunca açılır', 'Unlocks when you run 6000 m in one run'] : null })), [
+  { id: 'izKopuk', grup: 'iz', yer: 'iz', renk: 'radial-gradient(circle,#fff,#7fe3ff)', kar: [0xffffff, 0x9fefff], ad: ['Köpük izi', 'Foam trail'], acik: ['Her adımda deniz köpüğü sıçrar.', 'Sea foam splashes with every step.'], fiyat: [{ isik: 250 }], sv: [2] },
+  { id: 'izYildiz', grup: 'iz', yer: 'iz', renk: 'radial-gradient(circle,#fff7c2,#ffb23e)', kar: [0xffe36a, 0xffb23e, 0xffffff], ad: ['Yıldız tozu', 'Stardust'], acik: ['Arkanda altın bir şerit kalır.', 'Leaves a golden ribbon behind you.'], fiyat: [{ isik: 300, mucevher: 4 }], sv: [4] },
+  { id: 'izGok', grup: 'iz', yer: 'iz', renk: 'conic-gradient(#ff5a6e,#ffe36a,#6dff8a,#4fc3ff,#c77dff,#ff5a6e)', kar: null, ad: ['Gökkuşağı', 'Rainbow'], acik: ['Yağmur beklemez, koşunca çıkar.', 'No rain needed, just run.'], fiyat: [{ mucevher: 12 }], sv: [6] },
+]);
+function esitle() {   // profildeki kostüm ve kademeleri market kaydına taşır (başarımla açılan kostüm de böyle görünür)
+  const m = profile.market; for (const k in C.UPG) m.al[k] = profile.up[k] || 0;
+  for (const c of C.COSTUMES) if (KOSTUM[c.id]) m.al[c.id] = profile.owned.indexOf(c.id) >= 0 ? 1 : 0;
+  if (profile.costume === 'mint') delete m.tak.kostum; else m.tak.kostum = profile.costume;
+}
+function izUygula() { izi = Market.takili('iz'); }
+Market.kur({
+  seviyeAd: ['Rütbe', 'Rank'], sv: () => { const n = C.rankOf(profile), k = 3 - profile.mlevel % 3; return n >= 20 ? { n, oran: 1, not: ['En yüksek rütbe', 'Top rank'] } : { n, oran: 1 - k / 3, not: [k + ' görev sonra rütbe atlarsın', k + (k > 1 ? ' missions' : ' mission') + ' to the next rank'] }; },
+  paralar: [{ id: 'isik', ad: ['ışık', 'light'], renk: '#ffe36a' }, { id: 'mucevher', ad: ['mücevher', 'gems'], renk: '#8ffcff' }],
+  renk: { perde: 'rgba(24,12,44,.7)', zemin: '#2a1a4a', kart: 'rgba(255,255,255,.07)', cizgi: 'rgba(255,255,255,.18)', metin: '#fff', vurgu: '#ffd84a', vurguYazi: '#3b1d00', uyari: '#ffb0c4' },
+  gruplar: [{ id: 'atolye', ad: ['Atölye', 'Workshop'], not: ['Kalıcı geliştirmeler.', 'Permanent upgrades.'] }, { id: 'canta', ad: ['Koşu çantası', 'Run kit'], not: ['Koşu başına her birinden bir tane kullanılır. Günün parkurunda çalışmaz, orada herkes eşit başlar.', 'One of each is used per run. They do not work in the daily course, where everyone starts equal.'] }, { id: 'kostum', ad: ['Kostümler', 'Outfits'] }, { id: 'iz', ad: ['Ayak izleri', 'Trails'] }],
+  nasil: ['Yoldaki her ışık cüzdanına girer; görevler ve başarımlar ek ışık verir. Mücevherler yolda seyrek çıkar. Rütben, her üç görevde bir yükselir.', 'Every light on the road goes to your wallet; missions and achievements give extra. Gems are rare finds along the way. Your rank goes up every three missions.'],
+  urunler: URUN, kayit: () => profile.market, cuzdan: () => ({ isik: profile.wallet, mucevher: profile.mucevher || 0 }), ode: f => { profile.wallet -= f.isik || 0; profile.mucevher -= f.mucevher || 0; },
+  kaydet: () => { const m = profile.market; for (const k in C.UPG) profile.up[k] = m.al[k] || 0; for (const id in KOSTUM) if (m.al[id] && profile.owned.indexOf(id) < 0) profile.owned.push(id); profile.costume = m.tak.kostum || 'mint'; save(); },
+  ses: t => { auInit(); sfx(t === 'al' ? 'power' : 'ui'); }, degisti: () => { applyCostume(); izUygula(); }, kapandi: () => { if (state === 'menu') renderMenu(); else if (state === 'over') { shopYaz(); fitOvl(); } },
+});
+esitle(); izUygula();
+function cantaAc() {   // koşu çantası: günün parkurunda ve bot koşusunda kapalı
+  if (dailyMode || BOT) return;
+  if (Market.kullan('kalkan')) { game.shield = true; game.ev('power', 'shield'); }
+  if (Market.kullan('ruzgar')) { game.boostT = game.T.boost; game.ev('power', 'boost'); }
+  game.kurtar = Market.hazir('nefes') ? 1 : 0;
+}
 
 /* ---------- Arayüz ---------- */
 function misHtml(list, daily) {
@@ -1489,28 +1526,8 @@ function renderMenu() { setTimeout(fitOvl, 0);
   $('mMis').innerHTML = misHtml(profile.missions, profile.daily);
   const dr = profile.dayRun && profile.dayRun.date === today() ? profile.dayRun : null;
   $('mDay').textContent = dr ? 'bugün en iyi ' + dr.best.toLocaleString('tr-TR') + ' · ' + dr.tries + ' deneme' : 'herkese aynı parkur, her gün yeni';
-  const box = $('costumes'); box.innerHTML = '';
   $('mAch').innerHTML = C.ACH.map(a => `<span class="ach${profile.ach[a.id] ? ' on' : ''}" title="${a.desc} (+${a.reward} ◆)">${profile.ach[a.id] ? '★ ' : ''}${a.name}</span>`).join('');
-  for (const c of C.COSTUMES) {
-    const own = profile.owned.indexOf(c.id) >= 0, can = !c.secret && profile.wallet >= c.cost, el = document.createElement('div');
-    el.className = 'cos' + (profile.costume === c.id ? ' sel' : '') + (own || can ? '' : ' lock');
-    el.innerHTML = `<i style="background:#${c.body.toString(16).padStart(6, '0')};border-color:#${c.scarf.toString(16).padStart(6, '0')}"></i>${c.secret && !own ? '???' : c.name}<br>${own ? '&nbsp;' : c.secret ? 'gizli' : c.cost + ' ◆'}`;
-    el.onclick = () => {
-      auInit();
-      if (c.secret && !own) { const a = C.ACH.find(x => x.id === c.secret); toast('Gizli kostüm: "' + a.name + '" başarımıyla açılır — ' + a.desc.replace(/ \(.*\)/, '')); return; }
-      if (own) profile.costume = c.id; else if (!C.buyCostume(profile, c.id)) { toast('Yeterli ışık yok'); return; }
-      applyCostume(); save(); renderMenu(); sfx(own ? 'ui' : 'power');
-    };
-    box.appendChild(el);
-  }
-  const ub = $('upgrades'); ub.innerHTML = '';
-  for (const k in C.UPG) {
-    const lv = profile.up[k] || 0, max = lv >= C.UP_MAX, cost = C.upCost(lv), el = document.createElement('div');
-    el.className = 'upg' + (max || profile.wallet < cost ? ' lock' : '');
-    el.innerHTML = `<span>${C.UPG[k].name}</span><span class="pips">${'●'.repeat(lv)}${'○'.repeat(C.UP_MAX - lv)}</span><span>${max ? 'TAM' : cost + ' ◆'}</span>`;
-    el.onclick = () => { auInit(); if (C.buyUpgrade(profile, k)) { save(); renderMenu(); sfx('power'); } else if (!max) toast('Yeterli ışık yok'); };
-    ub.appendChild(el);
-  }
+  $('bMarket').textContent = 'MARKET · ' + profile.wallet.toLocaleString('tr-TR') + ' ◆';
 }
 let bannerT = 0, toastT = 0;
 function banner(t, ms) { const b = $('banner'); b.textContent = t; b.classList.add('on'); bannerT = (ms || 1400) / 1000; }
@@ -1548,28 +1565,17 @@ function showOver() { setTimeout(fitOvl, 0);
   const gun = t => { const d = new Date(t); return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0'); };
   $('oTop').innerHTML = profile.top.length < 2 ? '' : '<b style="width:100%">En iyi koşuların</b>' + profile.top.map((x, i) => `<span${i === game.topRank ? ' class="ben"' : ''}>${i + 1}. ${x.s.toLocaleString('tr-TR')} · ${x.m} m · ${gun(x.t)}</span>`).join('');
   $('oMis').innerHTML = misHtml(profile.missions, profile.daily);
-  const sh = shopNote(), se = $('oShop');
-  se.innerHTML = sh.html; se.style.display = sh.html ? '' : 'none'; se.classList.toggle('can', sh.can);
-  setState('over');
+  shopYaz(); setState('over');
 }
-// Oyun sonunda biriken ışığın neye yettiğini söyler; yetiyorsa tıklayınca kostüm ve atölye paneline götürür.
+// Oyun sonunda biriken ışığın neye yettiğini söyler; yetiyorsa tıklayınca marketi açar.
+function shopYaz() { const sh = shopNote(), se = $('oShop'); se.innerHTML = sh.html; se.style.display = sh.html ? '' : 'none'; se.classList.toggle('can', sh.can); }
 function shopNote() {
-  const w = profile.wallet, opts = [];
-  for (const c of C.COSTUMES) if (!c.secret && profile.owned.indexOf(c.id) < 0) opts.push({ n: c.name + ' kostümü', cost: c.cost, cos: true });
-  for (const k in C.UPG) { const lv = profile.up[k] || 0; if (lv < C.UP_MAX) opts.push({ n: C.UPG[k].name + ' ' + (lv + 1) + '. seviye', cost: C.upCost(lv) }); }
-  if (!opts.length) return { html: '', can: false };
-  opts.sort((a, b) => a.cost - b.cost);
-  const can = opts.filter(o => o.cost <= w), fmt = n => n.toLocaleString('tr-TR');
-  if (!can.length) return { can: false, html: `Sonraki ödül: ${opts[0].n} · ${fmt(opts[0].cost)} ◆ (sende ${fmt(w)})` };
-  const ex = can.filter(o => o.cos).pop() || can[0];
-  return { can: true, html: `${fmt(w)} ◆ yetiyor: ${ex.n}${can.length > 1 ? ' +' + (can.length - 1) : ''} · <u>KOSTÜM VE ATÖLYE ›</u>` };
+  esitle(); const w = profile.wallet, fmt = n => n.toLocaleString('tr-TR'), ad = u => u.ad[Ortak.en ? 1 : 0], d = URUN.map(u => ({ u, d: Market.durum(u.id) })), can = d.filter(x => x.d.alinir);
+  if (can.length) { const ex = can.filter(x => x.u.tur !== 'stok').pop() || can[0]; return { can: true, html: `${fmt(w)} ◆ yetiyor: ${ad(ex.u)}${can.length > 1 ? ' +' + (can.length - 1) : ''} · <u>MARKET ›</u>` }; }
+  const s = d.filter(x => !x.d.dolu && !x.d.kilit && !x.d.kosul && !x.d.fiyat.mucevher).sort((a, b) => a.d.fiyat.isik - b.d.fiyat.isik)[0];
+  return s ? { can: false, html: `Sonraki ödül: ${ad(s.u)} · ${fmt(s.d.fiyat.isik)} ◆ (sende ${fmt(w)})` } : { can: false, html: '' };
 }
-function openShop() {
-  if (!$('oShop').classList.contains('can')) return;
-  auInit(); sfx('ui'); toMenu();
-  const cd = $('costumes').closest('.card'); cd.classList.add('flash'); cd.scrollIntoView({ block: 'nearest' });
-  setTimeout(() => cd.classList.remove('flash'), 2200);
-}
+function openShop() { if ($('oShop').classList.contains('can')) { auInit(); Market.ac(); } }
 
 /* ---------- İlk koşularda öğretici ipuçları ---------- */
 let hintId = 0, geyHints = 0, geyHintId = 0;
@@ -1624,6 +1630,7 @@ function handleEvents() {
       case 'boostend': if (!demo) sfx('boostend'); break;
       case 'stumble': fx.shake = 0.75; if (e.a) { posAt(e.a.s, e.a.type === 'mover' ? C.moverX(e.a, p.t) : e.a.lane * K.LANE_W, 1, _p); emit(_p, 26, OBCOL[e.a.type] || 0xffffff, 10, 0.6, 0.9, 14, 4); }
         if (!demo) { pop((e.b === 'gap' ? 'SON ANDA SIÇRADIN!' : 'SENDELEDİN!') + '  Denge ' + Math.round(game.stumbleT) + ' sn sonra döner'); sfx('smash'); sfx('land'); } break;
+      case 'kurtar': Market.kullan('nefes'); fx.shake = 0.8; posAt(p.s, p.x, 1, _p); emit(_p, 46, 0xff8fb0, 10, 0.9, 1, 6, 3); if (e.a) { posAt(e.a.s, e.a.type === 'mover' ? C.moverX(e.a, p.t) : e.a.lane * K.LANE_W, 1, _p); emit(_p, 26, OBCOL[e.a.type] || 0xffffff, 10, 0.6, 0.9, 14, 4); } banner('İKİNCİ NEFES!', 1600); sfx('shield'); sfx('power'); break;
       case 'balance': if (!demo && state === 'play') sfx('ui'); break;
       case 'hit': fx.shake = 0.9; posAt(p.s + 0.6, p.x, 0.9, _p); emit(_p, 34, 0xffffff, 9, 0.7, 0.9, 12, 3); if (!demo) sfx('hit'); break;
       case 'fall': if (!demo) sfx('fall'); break;
@@ -1667,7 +1674,7 @@ canvas.addEventListener('pointermove', e => {
 });
 canvas.addEventListener('pointerup', () => { if (tStart && !tStart.done && performance.now() - tStart.t < 250) act(A.JUMP); tStart = null; });
 canvas.addEventListener('pointercancel', () => { tStart = null; });
-$('bStart').onclick = () => basla(); $('hikaye').onclick = () => { auInit(); girisSahnesi(toMenu); }; $('bDaily').onclick = () => startRun(true); $('bAgain').onclick = () => startRun();
+$('bStart').onclick = () => basla(); $('bMarket').onclick = () => { auInit(); Market.ac(); }; $('hikaye').onclick = () => { auInit(); girisSahnesi(toMenu); }; $('bDaily').onclick = () => startRun(true); $('bAgain').onclick = () => startRun();
 $('bResume').onclick = togglePause; $('pbtn').onclick = togglePause;
 $('bQuit').onclick = toMenu; $('bMenu').onclick = toMenu; $('oShop').onclick = openShop;
 $('bMute').onclick = $('bMute2').onclick = () => { auInit(); toggleMute(); }; muteLabel();
@@ -1809,6 +1816,7 @@ function render(dt) {
   if (!paused && !game.over) {
     if (boosting) { posAt(p.s - 0.6, p.x + (Math.random() - 0.5) * 0.8, p.y + 0.4 + Math.random() * 0.9, _p); emit(_p, 2, 0x6dff8a, 1.5, 0.45, 0.8, 0, 0); }
     else if (sliding) { posAt(p.s + 0.3, p.x, 0.1, _p); emit(_p, 1, 0xffffff, 2, 0.3, 0.45, 0, 1); }
+    if (izi && !boosting && !air) for (let i = 0; i < 2; i++) { posAt(p.s - 0.2 - Math.random() * 0.4, p.x + (Math.random() - 0.5) * 0.8, 0.1 + Math.random() * 0.5, _p); emit(_p, 1, izi.kar ? izi.kar[Math.random() * izi.kar.length | 0] : _iz.setHSL(time * 0.6 % 1, 0.95, 0.62), 0.9, 0.7, 0.34, 0, 0.6); }
     if (game.magnetT > 0 && Math.random() < 0.3) { posAt(p.s, p.x, p.y + 1.9, _p); emit(_p, 1, 0xff5a6e, 1.2, 0.5, 0.5, 0, 0); }
   }
   if (!paused && hero.visible && !game.over) { posAt(p.s + 0.06, p.x - fx.lean * 0.6, p.y + 2.28 + rig.position.y, _p); if ((stats.frames & 1) === 0) emit(_p, 1, mBulb.color.getHex(), 0.1, 0.12, 0.42, 0, 0); }
@@ -1995,8 +2003,8 @@ if (BOT) { newGame(false); setState('play'); } else toMenu();
 window.__game = () => game; window.__canli = k => { if (!k) return canliO && canliO.tip; canliAra(game.world, time, k); return canliO ? k : 'yer yok'; };
 requestAnimationFrame(loop);
 // dil, ses seviyesi, paylaşma
-Ortak.kur({ kose: { left: '8px', top: '8px' }, adres: 'https://furkiozknn.github.io/pirpir/', kaynak: ['Abstraction · FREE Music Loop Bundle · tallbeard.itch.io · CC0', 'Kenney · Watercraft Kit · kenney-assets.itch.io · CC0', 'BOOM · Poly Island · boomstudio.itch.io · CC0', 'Quaternius · LowPoly Animated Fish · quaternius.itch.io · CC0', 'NOX SOUND · Essentials Series · nox-sound-design.itch.io · CC0', 'Vincent Duseigne · The gulls · archive.org · CC BY 3.0', 'ci · 400 Sounds Pack · ci.itch.io · CC0'], menude: () => state === 'menu' || state === 'pause', ust: () => state === 'pause' ? $('hudL').getBoundingClientRect().bottom : 0,
-  paylas: () => state === 'over' ? `Pırpır'da ${Math.floor(game.dist())} m koştum, ${game.score} puan yaptım. Geçebilir misin?` : '' });
+Ortak.kur({ kose: { left: '8px', top: '8px' }, adres: 'https://furkiozknn.github.io/pirpir/', kaynak: ['Abstraction · FREE Music Loop Bundle · tallbeard.itch.io · CC0', 'Kenney · Watercraft Kit · kenney-assets.itch.io · CC0', 'BOOM · Poly Island · boomstudio.itch.io · CC0', 'Quaternius · LowPoly Animated Fish · quaternius.itch.io · CC0', 'NOX SOUND · Essentials Series · nox-sound-design.itch.io · CC0', 'Vincent Duseigne · The gulls · archive.org · CC BY 3.0', 'ci · 400 Sounds Pack · ci.itch.io · CC0'], menude: () => !Market.acik && (state === 'menu' || state === 'pause'), ust: () => state === 'pause' ? $('hudL').getBoundingClientRect().bottom : 0,
+  paylas: () => state === 'over' && !Market.acik ? `Pırpır'da ${Math.floor(game.dist())} m koştum, ${game.score} puan yaptım. Geçebilir misin?` : '' });
 </script>
 </body>
 </html>

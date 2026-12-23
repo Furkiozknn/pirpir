@@ -171,5 +171,9 @@ function runBot(seed, km, cfg, noPower) {
   for (const s of [100, 500, 300, 0, 200, 400, 50, 450]) { const g = new C.Game(3, pr); g.score = s; g.die('test'); sira.push(g.topRank); }
   ok(pr.top.map(x => x.s).join() === '500,450,400,300,200' && sira[7] === 1 && sira[6] >= 5, 'en iyi 5 koşu listesi: ' + pr.top.map(x => x.s).join());
   ok(C.fixProfile({ top: [{ s: 5 }, null, { s: 'x' }, { s: 9, m: 3 }] }).top.map(x => x.s).join() === '9,5', 'bozuk liste onarılmadı'); }
+// market: eski kayıtta mücevher cüzdanı, mücevherli kostüm yalnız marketten, ikinci nefes koşuda bir kez kurtarır
+{ const pr = C.fixProfile({ gems: 7, owned: ['mint'] }); ok(pr.mucevher === 7 && C.fixProfile({ gems: 7, mucevher: 2 }).mucevher === 2, 'mücevher cüzdanı'); pr.wallet = 9999; ok(!C.buyCostume(pr, 'firtina'), 'mücevherli kostüm ışıkla alındı');
+  const son = kurtar => { const g = new C.Game(11, C.defaultProfile()); g.kurtar = kurtar; let n = 0; for (let i = 0; i < 60 * 240 && !g.over; i++) { g.events.length = 0; g.step(K.DT, 0); n += g.events.filter(e => e.type === 'kurtar').length; } return { n, m: g.dist() }; };
+  const a = son(0), b = son(1); ok(a.n === 0 && b.n === 1 && b.m > a.m, `ikinci nefes ${JSON.stringify([a, b])}`); console.log(`market: hareketsiz koşu ${a.m.toFixed(0)} m, ikinci nefesle ${b.m.toFixed(0)} m`); }
 console.log(`${fails === 0 ? 'TÜM TESTLER GEÇTİ' : fails + ' HATA'}  (${((Date.now() - t0) / 1000).toFixed(1)} sn)`);
 process.exit(fails ? 1 : 0);
