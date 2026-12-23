@@ -318,3 +318,14 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 
 ## v0.16.1 (23.12.2026)
 - Yan tutulan telefonda tur sonundaki Tekrar koş ve Ana menü düğmeleri artık tam görünür, uzun koşu listesi onları aşağı itmez.
+
+## Sonraki güncelleme (liste, 24.12.2026)
+
+23.12.2026 karakter testi ve telefon boyu denemesinden kalanlar. Hiçbiri oyunu bozmuyor; işe başlarken önce hâlâ geçerli mi bak.
+
+- Telefon: tur sonunda "Skoru paylaş", kayan sonuç listesinin üstünde duruyor.
+- İki yanı çentikli telefonda (yan) menüdeki ayar düğmesi başlığın ilk harfine geliyor; 960x540 menüde karakter görev panelinin arkasında kalıyor.
+- Marketteki "yetiyor" satırı aynı ürün için her seferinde çıkıyor: bir kez çıksın.
+- İlk kalp kaybında "bir daha çarparsan koşu biter" yazısı; ilk 15 saniyede bir hız patlaması ya da mıknatıs.
+- 1.200 ışık ve üstü kostümlere parça ya da efekt; ilk koşularda bir mücevher garanti.
+- Çarpansız mesafe rekoru ana ekranda; 10 başarım + rütbe 20 için "tamamlandı" ekranı; harcamayana rozet.
