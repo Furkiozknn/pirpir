@@ -292,6 +292,8 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 - Para: `profile.wallet` (ışık), `profile.mucevher` (harcanabilir mücevher; `profile.gems` toplam sayaç olarak kalır). Seviye oyunun kendi rütbesi (`rankOf`), `sv()` ile verilir.
 - Kostüm ve kademeler yine `owned`, `costume`, `up` içinde; `esitle()` bunları market kaydına, `kaydet()` geri yazar. Eski kayıtta mücevher cüzdanı toplam mücevherle başlar.
 - Koşu çantası `cantaAc()`: günün parkurunda ve bot koşusunda kapalı. İkinci nefes çekirdekte `Game.kurtar`.
+- Görseller (v0.17.0): `market/<ürün kimliği>.webp` (480x360), para simgeleri `p-isik` ve `p-mucevher`. Hepsi oyunun kendi sahnesinden çekilir: `D:\Claude Code\yayin\araclar\pirpir-market-gorsel.mjs` (yeni ürün eklenince oraya bir kare, `node` ile çalıştır). Gökkuşağında renklerin hepsi tek karede; oyunda sırayla döner. Resim gelmezse eski ikon görünür.
+- `market.js` burada öbür web oyunlarındakinden yeni: `gorsel` alanı eklendi. Alan olmayınca çıktı aynı; altı oyunda metin ve yerleşim birebir karşılaştırıldı. Öbür oyunlar bir sonraki sürümlerinde bu kopyayı alabilir.
 
 ## v0.13.0 (23.12.2026)
 - Market açıldı: kostüm ve atölye buraya taşındı; kalkanlı başlangıç, arkadan rüzgâr, ikinci nefes, iki yeni kostüm ve üç ayak izi eklendi. Mücevher artık harcanabiliyor; ürünlerin rütbe kilidi ve sınırı var.
@@ -318,6 +320,9 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 
 ## v0.16.1 (23.12.2026)
 - Yan tutulan telefonda tur sonundaki Tekrar koş ve Ana menü düğmeleri artık tam görünür, uzun koşu listesi onları aşağı itmez.
+
+## v0.17.0 (24.12.2026)
+- Marketteki her ürünün artık oyunun içinden çekilmiş resmi var. Kostümler, ayak izleri ve güçlerin ne yaptığı okumadan anlaşılır; kilit, kademe ve stok resmin üstünde görünür.
 
 ## Sonraki güncelleme (liste, 24.12.2026)
 

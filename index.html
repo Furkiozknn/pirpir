@@ -188,10 +188,10 @@
 </div></div>
 <div id="err"></div>
 
-<script src="ceviri.js?v=0.16.1"></script>
-<script src="ortak.js?v=0.16.1"></script>
-<script src="sahne.js?v=0.16.1"></script>
-<script src="market.js?v=0.16.1"></script>
+<script src="ceviri.js?v=0.17.0"></script>
+<script src="ortak.js?v=0.17.0"></script>
+<script src="sahne.js?v=0.17.0"></script>
+<script src="market.js?v=0.17.0"></script>
 <script id="core">
 /* ===== ÇEKİRDEK MANTIK (DOM'suz; Node testleri bu bloğu ayıklayıp çalıştırır) ===== */
 (function (root) {
@@ -1559,6 +1559,7 @@ const URUN = [
   { id: 'izYildiz', grup: 'iz', kd: 'a', yer: 'iz', renk: 'radial-gradient(circle,#fff7c2,#ffb23e)', kar: [0xffe36a, 0xffb23e, 0xffffff], ad: ['Yıldız tozu', 'Stardust'], acik: ['Arkanda altın bir şerit kalır.', 'Leaves a golden ribbon behind you.'], fiyat: [{ isik: 300, mucevher: 4 }], sv: [4] },
   { id: 'izGok', grup: 'iz', kd: 'a', yer: 'iz', renk: 'conic-gradient(#ff5a6e,#ffe36a,#6dff8a,#4fc3ff,#c77dff,#ff5a6e)', kar: null, ad: ['Gökkuşağı', 'Rainbow'], acik: ['Yağmur beklemez, koşunca çıkar.', 'No rain needed, just run.'], fiyat: [{ mucevher: 12 }], sv: [6] },
 ]);
+for (const u of URUN) u.gorsel = 'market/' + u.id + '.webp';   // her ürünün oyun sahnesinde çekilmiş resmi
 function esitle() {   // profildeki kostüm ve kademeleri market kaydına taşır (başarımla açılan kostüm de böyle görünür)
   const m = profile.market; for (const k in C.UPG) m.al[k] = profile.up[k] || 0;
   for (const c of C.COSTUMES) if (KOSTUM[c.id]) m.al[c.id] = profile.owned.indexOf(c.id) >= 0 ? 1 : 0;
@@ -1567,7 +1568,7 @@ function esitle() {   // profildeki kostüm ve kademeleri market kaydına taşı
 function izUygula() { izi = Market.takili('iz'); }
 Market.kur({
   seviyeAd: ['Rütbe', 'Rank'], sv: () => { const n = C.rankOf(profile), k = 3 - profile.mlevel % 3; return n >= 20 ? { n, oran: 1, not: ['En yüksek rütbe', 'Top rank'] } : { n, oran: 1 - k / 3, not: [k + ' görev sonra rütbe atlarsın', k + (k > 1 ? ' missions' : ' mission') + ' to the next rank'] }; },
-  paralar: [{ id: 'isik', ad: ['ışık', 'light'], renk: '#ffe36a' }, { id: 'mucevher', ad: ['mücevher', 'gems'], renk: '#8ffcff' }],
+  paralar: [{ id: 'isik', ad: ['ışık', 'light'], renk: '#ffe36a', gorsel: 'market/p-isik.webp' }, { id: 'mucevher', ad: ['mücevher', 'gems'], renk: '#8ffcff', gorsel: 'market/p-mucevher.webp' }],
   renk: { perde: 'rgba(24,12,44,.7)', zemin: '#2a1a4a', kart: 'rgba(255,255,255,.07)', cizgi: 'rgba(255,255,255,.18)', metin: '#fff', vurgu: '#ffd84a', vurguYazi: '#3b1d00', uyari: '#ffb0c4' },
   gruplar: [{ id: 'atolye', ad: ['Atölye', 'Workshop'], not: ['Kalıcı geliştirmeler.', 'Permanent upgrades.'] }, { id: 'canta', ad: ['Koşu çantası', 'Run kit'], not: ['Koşu başına her birinden bir tane kullanılır. Günün parkurunda çalışmaz, orada herkes eşit başlar.', 'One of each is used per run. They do not work in the daily course, where everyone starts equal.'] }, { id: 'kostum', ad: ['Kostümler', 'Outfits'] }, { id: 'iz', ad: ['Ayak izleri', 'Trails'] }],
   nasil: ['Yoldaki her ışık cüzdanına girer; görevler ve başarımlar ek ışık verir. Mücevherler yolda seyrek çıkar. Rütben, her üç görevde bir yükselir. Işık ve mücevher gerçek para değildir.', 'Every light on the road goes to your wallet; missions and achievements give extra. Gems are rare finds along the way. Your rank goes up every three missions. Light and gems are not real money.'],
