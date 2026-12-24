@@ -3,15 +3,8 @@
 Tarayıcıda çalışan 3D sonsuz koşu prototipi. Tek dosya: `index.html` (satır içi CSS + JS, derleme yok).
 three.js 0.160.0, `three/` klasöründen importmap ile yüklenir (v0.8.1'den beri; internet gerekmez).
 
-Son güncelleme: 18 Aralık 2026 sabahı. **Tahmini tamamlanma: %85.** 1-5. aşamaların hepsi var ve doğrulandı.
-Değerlendirme süreci (3 tur) tamamlandı. Kalan %15: içerik derinliği, görsel kalite, anlatı, geç oyun zorluğu.
-
-Değerlendirme: `_ortak\DEGERLENDIRME.md` süreci 17-18 Aralık 2026'da uygulandı
-(genel puan 5,4/10, yargıya dayalı).
-
-Son yedek: `..\_yedek\sonsuz-kosu_20261218-064325_degerlendirme-sonrasi.zip` (72 dosya,
-`_ortak\yedekle.ps1` ile doğrulandı; bu satır yedekten sonra eklendi, gerisi yedekle aynı). Değerlendirme öncesi
-yedek: `sonsuz-kosu_20261217-235027_degerlendirme-oncesi.zip`.
+Son güncelleme: 24 Aralık 2026, **v0.18.0**. Yayındaki sürüm 0.17.0; 0.18.0 yalnız bu bilgisayarda, yayını kullanıcının onayını bekliyor.
+En yeni bilgi en altta: "v0.18.0", "Android paketi" ve "Sonraki güncelleme". Yukarıdaki eski bölümler o günün kaydıdır.
 
 ## Rekabet incelemesi (18 Aralık 2026, akşam)
 
@@ -170,13 +163,10 @@ parlayan süsler). Ara sıra canlı kükrüyor: parkur daha güçlü dalgalanıy
 
 ## Bekleyen / eksik
 
-- Geç oyun zorluğu: usta model 34 m/sn'de 40 km gidebiliyor; yeni geç oyun dizilimleri gerek.
-- Sıradan ve acemi modellerde koşuların üçte biri ile yarısı 30 sn'den kısa; oyuncuya göre ayarlanan zorluk yok.
-- Modeller ilkel geometri birleşimi; doku ve el yapımı animasyon yok.
-- İçerik: tek karakter, 4 engel türü, 3 bölge. Araç, patron ve ara bölüm yok.
-- Anlatı çok az. Hayaletle yarış, sıralama tablosu, seri ödülü ve ayarlar ekranı yok.
-- Yalnız Türkçe; itch.io kitlesi için İngilizce seçenek önerildi (büyük iş).
-- Çevrimdışı açılması için bir hizmet çalışanı (PWA) yok; three.js artık depodan gelir.
+- Geç oyun zorluğu: usta model 40 km'yi 36 m/sn hızda koşabiliyor; yeni geç oyun dizilimleri gerek.
+- Kısa koşular: acemi modelde koşuların %23'ü 30 sn'den kısa (eğitim ve ilk ödüller bu ölçümde yok).
+- Kullanıcının kararı (24.12.2026): giriş, üyelik, Supabase, reklam ve internet sıralaması yok; yeni karakter, bölüm ve etkinlik sonraya.
+- Tarayıcıda çevrimdışı açılması için bir hizmet çalışanı (PWA) yok; Android paketi internetsiz çalışır.
 
 ## Test edilemeyenler
 
@@ -292,7 +282,7 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 - Para: `profile.wallet` (ışık), `profile.mucevher` (harcanabilir mücevher; `profile.gems` toplam sayaç olarak kalır). Seviye oyunun kendi rütbesi (`rankOf`), `sv()` ile verilir.
 - Kostüm ve kademeler yine `owned`, `costume`, `up` içinde; `esitle()` bunları market kaydına, `kaydet()` geri yazar. Eski kayıtta mücevher cüzdanı toplam mücevherle başlar.
 - Koşu çantası `cantaAc()`: günün parkurunda ve bot koşusunda kapalı. İkinci nefes çekirdekte `Game.kurtar`.
-- Görseller (v0.17.0): `market/<ürün kimliği>.webp` (480x360), para simgeleri `p-isik` ve `p-mucevher`. Hepsi oyunun kendi sahnesinden çekilir: `D:\Claude Code\yayin\araclar\pirpir-market-gorsel.mjs` (yeni ürün eklenince oraya bir kare, `node` ile çalıştır). Gökkuşağında renklerin hepsi tek karede; oyunda sırayla döner. Resim gelmezse eski ikon görünür.
+- Görseller (v0.17.0, zeminler v0.18.0): `market/<ürün kimliği>.webp` (480x360), para simgeleri `p-isik` ve `p-mucevher`. Hepsi oyunun kendi sahnesinden çekilir; her ürünün kendi renginde ışın zemini var, üst ve altta 90 piksel boş kalır (yatay kart 16:10 keser): `D:\Claude Code\yayin\araclar\pirpir-market-gorsel.mjs` (yeni ürün eklenince oraya bir kare, `node` ile çalıştır). Gökkuşağında renklerin hepsi tek karede; oyunda sırayla döner. Resim gelmezse eski ikon görünür.
 - `market.js` burada öbür web oyunlarındakinden yeni: `gorsel` alanı eklendi. Alan olmayınca çıktı aynı; altı oyunda metin ve yerleşim birebir karşılaştırıldı. Öbür oyunlar bir sonraki sürümlerinde bu kopyayı alabilir.
 
 ## v0.13.0 (23.12.2026)
@@ -307,11 +297,15 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 ## v0.15.1 (23.12.2026)
 - İngilizcede Türkçe kalan koşu yazıları çevrildi: mıknatıs, kalkan, çift puan, hız patlaması ve coşku göstergesi.
 
-## Android paketi (23.12.2026)
-- Paket adı `io.github.furkiozknn.pirpir`, v0.17.0, sürüm kodu 2 (reklam, satın alma ve Google Play puan penceresi yok; pencereyi 24.12.2026'da kullanıcı çıkarttı, çünkü oyun 9-12 yaşa da açık). Kaynak bu deponun dışında, `D:\Claude Code\android` klasöründe; oyun dosyaları buradan kopyalanır. Oyun tarafındaki kancalar: `Ortak.geri()`, `Ortak.oyunda`, `window.GIZLILIK`.
+## Android paketi (24.12.2026)
+- Paket adı `io.github.furkiozknn.pirpir`, v0.18.0, sürüm kodu 3 (reklam, satın alma ve Google Play puan penceresi yok; pencereyi 24.12.2026'da kullanıcı çıkarttı, çünkü oyun 9-12 yaşa da açık). Tek izin titreşim.
+- **Bu paket kapalı test içindir** (`oyunlar.mjs` içinde `test: true`): test oyuncusu hediyesi açıktır. Herkese açılacak pakette `test` satırı kaldırılır, sürüm kodu artırılır.
+- v0.18.0 tablette (24.12.2026, kablosuz): eski sürümün üstüne güncellendi, kayıt durdu; sayfa kaydı köprüden habersiz silinince Android tarafındaki kopyadan geri geldi. Ders parmakla dik ve yatay bitirildi. Bütün ekranlar dik ve yatay, Türkçe ve İngilizce: taşan yazı yok. Geri tuşu, arka plan, döndürme, kenar, çentik, en büyük yazı, paylaşma 29/29. Hız iki yönde 59-60 kare/sn; bellek (uygulama ve çizim süreci birlikte) açılışta 208 MB, 2,5 dakikalık koşuda 244-290 MB, sonunda 252 MB; büyümüyor.
+- Tablette titreşim motoru olmadığı için titreşimin kendisi hissedilmedi; çağrı hatasız. Kaynak bu deponun dışında, `D:\Claude Code\android` klasöründe; oyun dosyaları buradan kopyalanır. Oyun tarafındaki kancalar: `Ortak.geri()`, `Ortak.oyunda`, `window.GIZLILIK`.
 - Tablet (Galaxy Tab A7, Android 12) denemesi v0.15.1 ile 37/37, v0.16.1 ve v0.17.0 ile 38/38: temiz kurulum, uçak kipinde ilk açılış, geri tuşu, arka plan, zorla kapatma, güncelleme, döndürme, kenar kaydırması, çentik payı, büyük yazı, paylaşma, İngilizce. 20 dakikada 60 kare/sn, 31 derecenin altında.
 - v0.17.0 kablosuz tablette denendi: uçak kipi adımı atlandı (pakette internet izni zaten yok). AAB, Google'ın aracıyla (bundletool) parçalara ayrılıp kuruldu, oyun ve market açıldı. Puan penceresi çıkan paket yeniden denendi: geri tuşu, arka plan, kayıt ve çökme sonrası açılış 21/21; ölçüm paketinde ve yüklenecek pakette birer tur sonuna kadar oynandı, pencere çıkmadı.
-- Google Play'e yüklenecekler tek klasörde: `D:\Claude Code\android\pirpir\yukleme`. `python -X utf8 yukleme.py pirpir` klasörü yeniden kurar ve Google'ın koşullarına göre denetler. Gizlilik sayfası yayında (24.12.2026): `furkiozknn.github.io/pirpir/gizlilik.html`; 9 yaş ve üstü der (reklamlı sürüm dahil her yerde 9); aynı metin oyunun içinde de var, biri değişirse öteki de değişmeli.
+- Mağaza görüntüleri 0.18.0'dan (24.12.2026): 8 telefon ve 5 tablet görüntüsü, kapak ve 27,9 saniyelik video, iki dilde. Üstte tek cümlelik bant, altta oyunun kendisi; `android/pirpir/magaza.mjs`, `video.mjs`, `android/kapak.mjs pirpir`.
+- Google Play'e yüklenecekler tek klasörde: `D:\Claude Code\android\pirpir\yukleme`. `python -X utf8 yukleme.py pirpir` klasörü yeniden kurar ve Google'ın koşullarına göre denetler. Gizlilik sayfası yayında (24.12.2026): `furkiozknn.github.io/pirpir/gizlilik.html`; titreşimi anlatan yeni metin bu depoda hazır, yayını 0.18.0 ile birlikte. Sayfa 9 yaş ve üstü der (reklamlı sürüm dahil her yerde 9); aynı metin oyunun içinde de var, biri değişirse öteki de değişmeli.
 - Elde denenemeyen: gelen arama, dar ve çentikli gerçek telefon, kulaklık çıkınca ses.
 
 ## v0.15.2 (23.12.2026)
@@ -326,14 +320,39 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 ## v0.17.0 (24.12.2026)
 - Marketteki her ürünün artık oyunun içinden çekilmiş resmi var. Kostümler, ayak izleri ve güçlerin ne yaptığı okumadan anlaşılır; kilit, kademe ve stok resmin üstünde görünür.
 
+## v0.18.0 (24.12.2026)
+
+Baştan sona denetim ve rakip karşılaştırmasından çıkan liste (kullanıcının 11 maddesi) yapıldı.
+
+**Denetimde bulunanlar.** Eksik olan: hareketleri gerçekten öğreten ders (eli değmeyen yeni oyuncu 14-20 saniyede ölüyordu), ilk koşudan önce 13,8 sn hikâye, ana sayfada panellerin arkasında ve arkadan görünen karakter, ilk 15 saniyede ödül, son can uyarısı, duraklatmada baştan başlama, rekor ve sonuç sesi, birbirinden yalnız renkle ayrılan kostümler, birbirine benzeyen karanlık ürün resimleri. Fazla olan: iki yerde yazan ışık sayısı, kare hızı yazısı, ilk koşudan önce görev ve başarım listesi, uzun hikâye satırları, her açılışta market açıklaması ve "yetiyor" satırı, "×1,0" çarpanı.
+
+**Yapılanlar**
+- Ders (`C.DERS`, `C.Ders`): sağ, sol, yukarı, aşağı; kayan el ve tek kelime. Engel yaklaşınca zaman yavaşlayıp bekler, yanlış harekette engel yeniden gelir, kimse ölmez. GEÇ düğmesi var, bitirene 25 ışık. Ayarlarda "Nasıl oynanır?" ile yeniden açılır.
+- İlk KOŞ! doğrudan oyuna girer; iki çekimlik kısa hikâye ikinci koşudan önce, tamamı ana sayfadaki Hikâye düğmesinde. Kükreme sahnesi ilk koşuyu kesmez.
+- İlk üç koşuda birkaç saniye içinde mıknatıs, ardından bir mücevher (`Game.ilkOdul`; Günün Parkuru'nda yok).
+- Ana sayfa: ortada önden görünen Pırpır (dokununca zıplar), tek büyük KOŞ!, altında Market, Parkur, Görevler, Hikâye. Yeni oyuncuda sıfırlar, çarpan ve başarımlar görünmez.
+- Dik ekranda kamera kuşu kenar şeritte ekranın içinde tutar (izleme payı 0,85, bakış payı 0,7, daha hızlı yana yetişme).
+- Ayarlar: müzik ve efekt sesi ayrı, titreşim, sarsıntıyı azalt. Eski tek ses ayarı ikisine taşınır.
+- Devam et: çarpınca 5 saniye, koşuda bir kez, 3 mücevher; Günün Parkuru'nda yok. Yanıt gelene kadar sonuç yazılmaz (`askida`, `surdur`, `bitir`).
+- Duraklatmada Baştan başla. Koşu sonunda puan, mesafe, ışık, TEKRAR KOŞ; görevler yanında ya da altında.
+- Günlük hediye: yedi kutu (15, 20, 25, 30, 35, 40 ışık, 1 mücevher), içi baştan görünür, kaçan gün sırayı bozmaz.
+- Test oyuncusu hediyesi: yalnız `window.TEST_PAKETI` açık pakette, ilk koşudan sonra bir kez Pilot Pırpır kostümü ve 150 ışık. Web sürümünde yok; kostüm sahibinde kalır, başkasına görünmez. Zorluk herkeste aynı.
+- Pırpır'ın yüzü ve gövdesi simgedeki gibi yumuşatıldı; kostümlerin kendi parçası var. 18 ürün resmi kendi renginde parlak zeminle yeniden çekildi.
+- Ekranda tek parmakla art arda iki hareket: parmak kalkmadan başka yöne hızlı dönünce ikincisi de sayılır, yavaş geri çekme sayılmaz.
+- Yeni sesler: ders, rütbe, rekor, hediye, sonuç; zayıf efektler yükseltildi, menü müziği koşudan yüksek değil.
+- `ortak.js` ve `market.js` bu oyunda öbür web oyunlarındakinden farklı: `Ortak.kur` içinde `ayarlar`, `dar` ve öğe olarak `pay`; markette `gizli()` ürün ve bir kez çıkan açıklama. Ortak dosyayı buraya kopyalama.
+
+**Bağlantılar.** Oyunda ve pakette Supabase, giriş, istatistik ya da dışarı istek yok; gerekmiyor. Google Play tarafında oyunun koduna eklenecek bir bağlantı yok, satış kodu yalnız `--para` paketinde ve o paket 0.17.0'da kaldı (yeni ekranlara uyarlanmadı).
+
+**Tanıtım resimleri.** `yayin-gorsel/` (itch.io kapağı, GitHub afişi, dört ekran, ikon) yeni Pırpır ve yeni logoyla yenilendi; itch.io'ya yayınla birlikte yüklenir.
+
+**Denenen (bilgisayar)**
+- `core.test.mjs` (ders, devam, hediye testleri eklendi), sekiz oyuncu profili, ekonomi ve tavan benzetimi: hepsi geçti, zorluk değişmedi.
+- Yedi ekran boyunda iki dilde bütün ekranlar: taşan yazı ve çevrilmemiş metin yok. Ders dik, yatay ve klavyeyle; yeni oyuncu gerçek tuş girdisiyle: ders 8 sn, ilk güç 11, ilk mücevher 16 sn sonra.
+- Eski sürümle yan yana: kare hızı aynı (56), çizim 54'ten 68'e çıktı, bellek aynı.
+
 ## Sonraki güncelleme (liste, 24.12.2026)
 
-23.12.2026 karakter testi ve telefon boyu denemesinden kalanlar. Hiçbiri oyunu bozmuyor; işe başlarken önce hâlâ geçerli mi bak.
-
-- Telefon: tur sonunda "Skoru paylaş", kayan sonuç listesinin üstünde duruyor.
-- İki yanı çentikli telefonda (yan) menüdeki ayar düğmesi başlığın ilk harfine geliyor; 960x540 menüde karakter görev panelinin arkasında kalıyor.
-- Marketteki "yetiyor" satırı aynı ürün için her seferinde çıkıyor: bir kez çıksın.
-- İlk kalp kaybında "bir daha çarparsan koşu biter" yazısı; ilk 15 saniyede bir hız patlaması ya da mıknatıs.
-- 1.200 ışık ve üstü kostümlere parça ya da efekt; ilk koşularda bir mücevher garanti.
-- Çarpansız mesafe rekoru ana ekranda; 10 başarım + rütbe 20 için "tamamlandı" ekranı; harcamayana rozet.
-- 540 px genişlikte "COŞKU! Daha hızlı, daha çok puan" yazısı iki kenara dayanıyor (kesilmiyor): `#banner` için yan boşluk.
+- 10 başarım + rütbe 20 için "tamamlandı" ekranı; harcamayana rozet.
+- Geç oyun: 5 km'den sonra yeni dizilimler.
+- `--para` paketi yeniden istenirse `android/pirpir/para.js` yeni koşu sonu ekranına uyarlanmalı; oyunun kendi Devam et'i ile reklamlı devam aynı anda durmamalı.

@@ -19,7 +19,8 @@ A single-file 3D endless runner for the browser, built with three.js.
 | Duraklat | P ya da Esc | Duraklat düğmesi |
 | Ses | M | Ses düğmesi |
 
-Parmakla oynarken dil, ses düzeyi ve kaynaklar sol üstteki ayar düğmesindedir. Devam deyince koşu üçten geri sayıp başlar.
+İlk koşuda kısa bir ders dört hareketi gösterir; ayarlardaki "Nasıl oynanır?" onu yeniden açar. Müzik, efekt sesi, titreşim,
+sarsıntı ve dil sol üstteki ayar düğmesindedir. Devam deyince koşu üçten geri sayıp başlar.
 
 ## Özellikler
 
@@ -27,6 +28,7 @@ Parmakla oynarken dil, ses düzeyi ve kaynaklar sol üstteki ayar düğmesindedi
 - Güçlendirmeler: mıknatıs, kalkan, çift puan, hız patlaması
 - Coşku: kıl payı, mücevher ve uzun kombo canlıyı coşturur; hız ve puan basamak basamak artar, taşınca ışıklar 10 sn çift sayılır. Sendeleyince söner ve yol bir süre yavaşlar
 - Yeni başlayana ve kısa koşana biraz daha yavaş yol (Günün Parkuru hariç)
+- Çarpınca koşuda bir kez, topladığın 3 mücevherle devam; her gün içi baştan görünen bir hediye kutusu
 - Kombo, kıl payı bonusu, görevler, günlük görev, rütbe
 - Günün Parkuru: herkes için aynı, tarihe bağlı parkur
 - Rekor kapısı: en uzak mesafen parkurda bir kapı olarak durur
@@ -60,6 +62,7 @@ Hata ayıklama parametreleri: `?bot=1` (otomatik oynatıcı), `?fps=1` (kare hı
 
 ## Sürüm
 
+- `v0.18.0`: ilk koşuda parmağın yolu gösterdiği kısa bir ders; yanlış yapınca kaybetmezsin. Yeni ana sayfa, yedi kutulu günlük hediye, çarpınca 3 mücevherle bir kez Devam et, duraklatmada Baştan başla. Müzik ve efekt sesi ayrı, titreşim ve sarsıntı ayarlanır; kuş dik ekranda kenardan taşmaz.
 - `v0.17.0`: marketteki her ürünün artık oyunun içinden çekilmiş resmi var. Kostümler, ayak izleri ve güçlerin ne yaptığı okumadan anlaşılır; kilit, kademe ve stok resmin üstünde görünür.
 - `v0.16.1`: yan tutulan telefonda tur sonundaki Tekrar koş ve Ana menü düğmeleri artık tam görünür, uzun koşu listesi onları aşağı itmez.
 - `v0.16.0`: ilk ders yazıları engelden iki üç saniye önce çıkar ve engel geçilene kadar durur; hız ilk 1000 metrede daha çabuk artar. Markette ürün alınca düğme yerinden oynamaz.

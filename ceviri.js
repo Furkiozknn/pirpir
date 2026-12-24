@@ -161,7 +161,7 @@ window.CEVIRI = [
   ["BAŞLA", "START"],
   ["Kapat", "Close"],
   ["EN İYİ KOŞULARIN", "YOUR BEST RUNS"],
-  ["Bugünün yolu herkeste aynı, yarın yenisi gelir. Koşu çantası burada çalışmaz.", "Everyone runs the same course today, and a new one comes tomorrow. The run bag does not work here."],
+  ["Bugünün yolu herkeste aynı, yarın yenisi gelir. Koşu çantası burada çalışmaz.", "Everyone runs the same course today, and a new one comes tomorrow. The run kit does not work here."],
   ["BUGÜN EN İYİ", "BEST TODAY"],
   ["DENEME", "TRIES"],
   ["GÜNÜN HEDİYESİ", "DAILY GIFT"],
