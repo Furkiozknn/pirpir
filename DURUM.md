@@ -308,10 +308,10 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 - İngilizcede Türkçe kalan koşu yazıları çevrildi: mıknatıs, kalkan, çift puan, hız patlaması ve coşku göstergesi.
 
 ## Android paketi (23.12.2026)
-- Paket adı `io.github.furkiozknn.pirpir`, v0.17.0, sürüm kodu 1. Kaynak bu deponun dışında, `D:\Claude Code\android` klasöründe; oyun dosyaları buradan kopyalanır. Oyun tarafındaki kancalar: `Ortak.geri()`, `Ortak.oyunda`, `window.GIZLILIK`.
+- Paket adı `io.github.furkiozknn.pirpir`, v0.17.0, sürüm kodu 2 (Google Play puan penceresi var, reklam ve satın alma yok). Kaynak bu deponun dışında, `D:\Claude Code\android` klasöründe; oyun dosyaları buradan kopyalanır. Oyun tarafındaki kancalar: `Ortak.geri()`, `Ortak.oyunda`, `window.GIZLILIK`.
 - Tablet (Galaxy Tab A7, Android 12) denemesi v0.15.1 ile 37/37, v0.16.1 ve v0.17.0 ile 38/38: temiz kurulum, uçak kipinde ilk açılış, geri tuşu, arka plan, zorla kapatma, güncelleme, döndürme, kenar kaydırması, çentik payı, büyük yazı, paylaşma, İngilizce. 20 dakikada 60 kare/sn, 31 derecenin altında.
 - v0.17.0 kablosuz tablette denendi: uçak kipi adımı atlandı (pakette internet izni zaten yok). AAB, Google'ın aracıyla (bundletool) parçalara ayrılıp kuruldu, oyun ve market açıldı.
-- Google Play'e yüklenecekler tek klasörde: `D:\Claude Code\android\pirpir\yukleme`. `python -X utf8 yukleme.py pirpir` klasörü yeniden kurar ve Google'ın koşullarına göre denetler. Gizlilik sayfası yayında (24.12.2026): `furkiozknn.github.io/pirpir/gizlilik.html`; aynı metin oyunun içinde de var, biri değişirse öteki de değişmeli.
+- Google Play'e yüklenecekler tek klasörde: `D:\Claude Code\android\pirpir\yukleme`. `python -X utf8 yukleme.py pirpir` klasörü yeniden kurar ve Google'ın koşullarına göre denetler. Gizlilik sayfası yayında (24.12.2026): `furkiozknn.github.io/pirpir/gizlilik.html`; 13 yaş ve puan penceresi yazan yeni hâli `android\pirpir\gizlilik.html` içinde, yayın onayı bekliyor; aynı metin oyunun içinde de var, biri değişirse öteki de değişmeli.
 - Elde denenemeyen: gelen arama, dar ve çentikli gerçek telefon, kulaklık çıkınca ses.
 
 ## v0.15.2 (23.12.2026)
