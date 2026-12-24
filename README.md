@@ -62,6 +62,7 @@ Hata ayıklama parametreleri: `?bot=1` (otomatik oynatıcı), `?fps=1` (kare hı
 
 ## Sürüm
 
+- `v0.19.0`: ekranlar baştan çizildi. Çarpınca Pırpır kendi sahnesine çıkar, görevler dolan resimli halkalar oldu, düğmeler büyüdü, yazılar azaldı. Gökyüzü ve yol her bölgede canlı renklerde. Kayıtların aynen durur.
 - `v0.18.0`: ilk koşuda parmağın yolu gösterdiği kısa bir ders; yanlış yapınca kaybetmezsin. Yeni ana sayfa, yedi kutulu günlük hediye, çarpınca 3 mücevherle bir kez Devam et, duraklatmada Baştan başla. Müzik ve efekt sesi ayrı, titreşim ve sarsıntı ayarlanır; kuş dik ekranda kenardan taşmaz.
 - `v0.17.0`: marketteki her ürünün artık oyunun içinden çekilmiş resmi var. Kostümler, ayak izleri ve güçlerin ne yaptığı okumadan anlaşılır; kilit, kademe ve stok resmin üstünde görünür.
 - `v0.16.1`: yan tutulan telefonda tur sonundaki Tekrar koş ve Ana menü düğmeleri artık tam görünür, uzun koşu listesi onları aşağı itmez.
