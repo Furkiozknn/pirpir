@@ -182,6 +182,11 @@
   @media (min-width:700px) and (min-height:700px) { body .mk-ic { zoom:1.18; } }
   /* tablette kartlar büyür, üst kurdele kenardan ayrılır */
   @media (min-width:700px) and (min-height:700px) { #parkur .pen { font-size:1.2em; } #gunluk .pen { font-size:1.1em; } #pause .pen { font-size:1.14em; } #devam .o-alt { max-width:26em; } }
+  /* yatayda görev bildirimi üst ortada durur: aynı anda çıkan büyük yazıyı (rekor, kükreme) örtmez */
+  /* dik ve kısa ekranda büyük yazı bildirimin altından başlar; büyük yazı varken küçük puan yazısı onun altında çıkar */
+  @media (max-aspect-ratio:1/1) { .kosuda #banner { top:max(29%, calc(7em + env(safe-area-inset-top, 0px))); } }
+  #banner.on ~ #pop { top:53%; }
+  @media (min-aspect-ratio:1/1) { .kosuda #toast.res { top:calc(14px + env(safe-area-inset-top, 0px)); } }
   /* itch.io çerçevesi (960x540) gibi alçak pencerede Görevler kaydırmadan sığar */
   @media (min-width:700px) and (min-aspect-ratio:1/1) and (min-height:421px) and (max-height:590px) { #gorev { padding-top:2.6em; padding-bottom:.8em; } #gorev .hlk { width:3.7em; height:3.7em; } #gorev .pen { padding-bottom:.8em; } #gorev .pen > header { margin-bottom:.45em; } #gorev .halkalar { gap:.5em; } }
   @media (min-width:700px) and (min-height:1000px) { #gorev .pen { font-size:1.1em; } #gunluk .pen, #hediye .pen { font-size:1.2em; } #over, #devam { padding-top:calc(40px + env(safe-area-inset-top, 0px)); } }
