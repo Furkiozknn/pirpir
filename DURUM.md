@@ -3,8 +3,8 @@
 Tarayıcıda çalışan 3D sonsuz koşu prototipi. Tek dosya: `index.html` (satır içi CSS + JS, derleme yok).
 three.js 0.160.0, `three/` klasöründen importmap ile yüklenir (v0.8.1'den beri; internet gerekmez).
 
-Son güncelleme: 24 Aralık 2026, **v0.18.0**. Yayındaki sürüm 0.17.0; 0.18.0 yalnız bu bilgisayarda, yayını kullanıcının onayını bekliyor.
-En yeni bilgi en altta: "v0.18.0", "Android paketi" ve "Sonraki güncelleme". Yukarıdaki eski bölümler o günün kaydıdır.
+Son güncelleme: 24 Aralık 2026, **v0.19.0** (yayında). 0.18.0 tek başına yayınlanmadı, içindekiler 0.19.0 ile çıktı.
+En yeni bilgi en altta: "v0.19.0", "v0.18.0", "Android paketi" ve "Sonraki güncelleme". Yukarıdaki eski bölümler o günün kaydıdır.
 
 ## Rekabet incelemesi (18 Aralık 2026, akşam)
 
@@ -298,15 +298,17 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 - İngilizcede Türkçe kalan koşu yazıları çevrildi: mıknatıs, kalkan, çift puan, hız patlaması ve coşku göstergesi.
 
 ## Android paketi (24.12.2026)
-- Paket adı `io.github.furkiozknn.pirpir`, v0.18.0, sürüm kodu 3 (reklam, satın alma ve Google Play puan penceresi yok; pencereyi 24.12.2026'da kullanıcı çıkarttı, çünkü oyun 9-12 yaşa da açık). Tek izin titreşim.
+- Paket adı `io.github.furkiozknn.pirpir`, v0.19.0, sürüm kodu 4 (Play Console'daki kapalı test taslağında hâlâ 0.18.0, kod 3 duruyor; reklam, satın alma ve Google Play puan penceresi yok; pencereyi 24.12.2026'da kullanıcı çıkarttı, çünkü oyun 9-12 yaşa da açık). Tek izin titreşim.
 - **Bu paket kapalı test içindir** (`oyunlar.mjs` içinde `test: true`): test oyuncusu hediyesi açıktır. Herkese açılacak pakette `test` satırı kaldırılır, sürüm kodu artırılır.
+- v0.19.0 tablette (24.12.2026, kablosuz): 0.18.0'ın üstüne kuruldu; koşu ve rekor durdu, ders yeniden çıkmadı, test hediyesi ikinci kez verilmedi, silinen sayfa kaydı Android tarafından geri geldi. Dik ve yatay, Türkçe ve İngilizce bütün ekranlar gerçek dokunuşla açıldı, taşan yazı ve sayfa hatası yok; ders parmakla 12,5 ve 13 saniye. Hız dik 59,5, yatay 59,7 kare/sn (en uzun kare 55 ve 94 ms); bellek koşarken 252-271 MB, büyümüyor. Tek izin titreşim, dışarı istek yok.
+- Bu turdan sonra iki küçük düzeltme girdi: Görevler alçak pencerede (itch.io çerçevesi) kaydırmadan sığar, görev bildirimi aynı anda çıkan büyük yazıyı örtmez. Son paketle güncelleme, kayıt, rekor ekranı ve çökünce kendiliğinden açılma yeniden denendi; ekranların tam turu bir önceki derlemeyle.
+- Google Play'e gidecek `.aab` de denendi: `node aab-dene.mjs pirpir` onu Play gibi parçalara böler, bizim anahtarla imzalar, kurulu sürümün üstüne kurar ve açar.
 - v0.18.0 tablette (24.12.2026, kablosuz): eski sürümün üstüne güncellendi, kayıt durdu; sayfa kaydı köprüden habersiz silinince Android tarafındaki kopyadan geri geldi. Ders parmakla dik ve yatay bitirildi. Bütün ekranlar dik ve yatay, Türkçe ve İngilizce: taşan yazı yok. Geri tuşu, arka plan, döndürme, kenar, çentik, en büyük yazı, paylaşma 29/29. Hız iki yönde 59-60 kare/sn; bellek (uygulama ve çizim süreci birlikte) açılışta 208 MB, 2,5 dakikalık koşuda 244-290 MB, sonunda 252 MB; büyümüyor.
-- Bu denemeden sonra yalnız görev bildiriminin satır bölünmesi değişti (tek biçim satırı) ve paket yeniden derlendi. **O son paket tablette açılmadı**, tabletin şarjı %5'teydi. Şarj olunca `D:\Claude Code\android` klasöründe: `node pirpir/surum.mjs bir,iki,uc,dort,geri` (güncelleme ve kayıt, yeni oyuncu, bütün ekranlar, hız ve bellek), sonra `node cihaz.mjs pirpir cokme` ve AAB'nin bundletool ile kurulumu. `surum.mjs` bugünkü denemenin betiğinden kalıcı yerine alındı; adımları tablette çalıştı, yeni yerinden yalnız yazımı ve şarj koruması denendi.
 - Tablette titreşim motoru olmadığı için titreşimin kendisi hissedilmedi; çağrı hatasız. Kaynak bu deponun dışında, `D:\Claude Code\android` klasöründe; oyun dosyaları buradan kopyalanır. Oyun tarafındaki kancalar: `Ortak.geri()`, `Ortak.oyunda`, `window.GIZLILIK`.
 - Tablet (Galaxy Tab A7, Android 12) denemesi v0.15.1 ile 37/37, v0.16.1 ve v0.17.0 ile 38/38: temiz kurulum, uçak kipinde ilk açılış, geri tuşu, arka plan, zorla kapatma, güncelleme, döndürme, kenar kaydırması, çentik payı, büyük yazı, paylaşma, İngilizce. 20 dakikada 60 kare/sn, 31 derecenin altında.
 - v0.17.0 kablosuz tablette denendi: uçak kipi adımı atlandı (pakette internet izni zaten yok). AAB, Google'ın aracıyla (bundletool) parçalara ayrılıp kuruldu, oyun ve market açıldı. Puan penceresi çıkan paket yeniden denendi: geri tuşu, arka plan, kayıt ve çökme sonrası açılış 21/21; ölçüm paketinde ve yüklenecek pakette birer tur sonuna kadar oynandı, pencere çıkmadı.
-- Mağaza görüntüleri 0.18.0'dan (24.12.2026): 8 telefon ve 5 tablet görüntüsü, kapak ve 27,9 saniyelik video, iki dilde. Üstte tek cümlelik bant, altta oyunun kendisi; `android/pirpir/magaza.mjs`, `video.mjs`, `android/kapak.mjs pirpir`.
-- Google Play'e yüklenecekler tek klasörde: `D:\Claude Code\android\pirpir\yukleme`. `python -X utf8 yukleme.py pirpir` klasörü yeniden kurar ve Google'ın koşullarına göre denetler. Gizlilik sayfası yayında (24.12.2026): `furkiozknn.github.io/pirpir/gizlilik.html`; titreşimi anlatan yeni metin bu depoda hazır, yayını 0.18.0 ile birlikte. Sayfa 9 yaş ve üstü der (reklamlı sürüm dahil her yerde 9); aynı metin oyunun içinde de var, biri değişirse öteki de değişmeli.
+- Mağaza görüntüleri 0.19.0'dan (24.12.2026): 8 telefon ve 5 tablet görüntüsü, kapak ve 27,9 saniyelik video, iki dilde. Üstte tek cümlelik bant, altta oyunun kendisi; `android/pirpir/magaza.mjs`, `video.mjs`, `android/kapak.mjs pirpir`.
+- Google Play'e yüklenecekler tek klasörde: `D:\Claude Code\android\pirpir\yukleme`. `python -X utf8 yukleme.py pirpir` klasörü yeniden kurar ve Google'ın koşullarına göre denetler. Gizlilik sayfası yayında (24.12.2026): `furkiozknn.github.io/pirpir/gizlilik.html`; titreşimi, günlük hediyeyi ve Google Play'deki adı anlatan metin 18.39'da yayınlandı, sürüm yayını ona dokunmadı. Sayfa 9 yaş ve üstü der (reklamlı sürüm dahil her yerde 9); aynı metin oyunun içinde de var, biri değişirse öteki de değişmeli.
 - Elde denenemeyen: gelen arama, dar ve çentikli gerçek telefon, kulaklık çıkınca ses.
 
 ## v0.15.2 (23.12.2026)
@@ -345,7 +347,7 @@ Baştan sona denetim ve rakip karşılaştırmasından çıkan liste (kullanıc�
 
 **Bağlantılar.** Oyunda ve pakette Supabase, giriş, istatistik ya da dışarı istek yok; gerekmiyor. Google Play tarafında oyunun koduna eklenecek bir bağlantı yok, satış kodu yalnız `--para` paketinde ve o paket 0.17.0'da kaldı (yeni ekranlara uyarlanmadı).
 
-**Tanıtım resimleri.** `yayin-gorsel/` (itch.io kapağı, GitHub afişi, dört ekran, ikon) yeni Pırpır ve yeni logoyla yenilendi; itch.io'ya yayınla birlikte yüklenir.
+**Tanıtım resimleri.** `yayin-gorsel/` (itch.io kapağı, GitHub afişi, dört ekran, ikon) 0.19.0 görünümüyle çekildi: `D:\Claude Code\android\pirpir\tanitim.mjs`.
 
 **Hikâye videosu (test ekibi çağrısı).** `D:\Claude Code\android\pirpir\hikaye\` içinde iki sürüm: `pirpir-hikaye.mp4` (15 sn) ve `pirpir-hikaye-30.mp4` (30 sn; ek sahneler kostümler, rekor kapısı, canlı yol, ışık yağmuru, test ekibi; bu sürümde Pırpır konuşarak anlatır, yazılar söylenen sözle birlikte gelir). İkisi de 1080×1920, görüntü 0.18.0'ın kendisi. Bağlantı çıkartması için boş yer var (ekranın 1390-1560 pikseli arası, hiçbir sahnede yazı yok). Yeniden üretmek için aynı klasörde `hikaye.mjs` (çekim), `sahne.js` (kurulu sahneler, yazılar), `kur.py` (geçiş, ses), `bolum.json` (kesme kareleri); sürüm `SURUM=kisa` ya da `SURUM=uzun` ile seçilir. Kuşun sesi ücretsiz yapay ses (`konus.py`, metin `ses/metin.txt`, söz zamanları `soz.json`; gerçek kişi taklidi değil), her sözde alttaki sesin en az 12,9 dB üstünde (500-4000 Hz). Hiçbir yerde paylaşılmadı.
 
@@ -353,6 +355,22 @@ Baştan sona denetim ve rakip karşılaştırmasından çıkan liste (kullanıc�
 - `core.test.mjs` (ders, devam, hediye testleri eklendi), sekiz oyuncu profili, ekonomi ve tavan benzetimi: hepsi geçti, zorluk değişmedi.
 - Yedi ekran boyunda iki dilde bütün ekranlar: taşan yazı ve çevrilmemiş metin yok. Ders dik, yatay ve klavyeyle; yeni oyuncu gerçek tuş girdisiyle: ders 8 sn, ilk güç 11, ilk mücevher 16 sn sonra.
 - Eski sürümle yan yana: kare hızı aynı (56), çizim 54'ten 68'e çıktı, bellek aynı.
+
+## v0.19.0 (24.12.2026)
+
+Kullanıcı 0.18.0'ın önizlemesini yeterli bulmadı; bütün ekranlar yeniden çizildi. Oyun kuralları (`<script id="core">`), zorluk ve kayıt biçimi 0.18.0 ile birebir aynı.
+
+**Yapılanlar**
+- Ana sayfa: kendi gökyüzü (`ANATEMA`), Pırpır'ın arkasında ışınlar, altında halka (`mIsin`, `mHalka`), çizilmiş KOŞ!/RUN! yazısı, dört resimli düğme.
+- Koşu sonu, yeni rekor ve Devam et: Pırpır kendi sahnesinde bir kürsüde (`onSahne`, `ondeKur`, `ondeDurus`, `ondeCiz`); çarpınca oturur ve başında yıldızlar döner, rekorda konfetiler içinde zıplar. Dünya o sırada çizilmez, bu yüzden koşu sonu hafifledi (69 bin üçgenden 2 bine).
+- Görevler dolan resimli halkalar, başarımlar resimli madalyalar; Günün Parkuru kartpostal ve takvim yaprağı; günlük hediyede ışık yığınları; koşu içi göstergeler ve güçler resimli; duraklatmada tek büyük düğme.
+- Üç bölge canlı renklerde (`THEMES`): pembe gün doğumu ve yeşil yol, altın gün batımı ve mavi yol, parlak gece ve mor yol.
+- Ayarlar ve market ortak dosyadan gelir; yalnız bu oyunun stiliyle giydirildi (`body .ortak-p`, `body .mk`). Ayar satırlarında simge var, sırası stilde yazılı: satır eklenirse stil de değişmeli.
+- Simgeler `market/s-*.webp`: oyunun kendi 3B sahnesinden, `yayin/araclar/pirpir-market-gorsel.mjs s-` ile yeniden üretilir. Bölge renkleri değişirse kartpostal için `s-yol` yeniden çalıştırılır.
+
+**Denenen (bilgisayar)**
+- `core.test.mjs`; gerçek dokunuş ve tıkla baştan sona tur (dik ve yatay telefon, masaüstü): ders, dört pencere, hediye, satın alma, ayar, koşu, duraklatma, Devam et, koşu sonu. Yedi ekran boyunda Türkçe, üç boyda İngilizce: taşan yazı yok.
+- Boş, bozuk, 0.17 biçimli ve dolu kayıtlar iki sürümde aynı sonucu verir. Kare süresi aynı (16,5-16,7 ms).
 
 ## Sonraki güncelleme (liste, 24.12.2026)
 
