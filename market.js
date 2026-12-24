@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   const K = typeof window === 'undefined' ? globalThis : window;
-  let a = null, kok = null, oncekiOdak = null, uyari = '';
+  let a = null, kok = null, oncekiOdak = null, uyari = '', lej = false;   // lej: rozetlerin anlamı yalnız market ilk kez açılınca yazılır
   const bul = id => a.urunler.find(u => u.id === id), sahip = id => a.kayit().al[id] || 0;
   const tavan = u => u.max || (u.tur === 'kademe' ? u.fiyat.length : 1), son = (d, n) => d[Math.min(n, d.length - 1)];
   const esik = n => (a.adim || 50) * n * (n - 1) / 2;              // n. seviye için gereken toplam kazanç
@@ -77,7 +77,8 @@
     const odak = kok.contains(document.activeElement) && document.activeElement.closest('.mk-kart'), oid = odak && odak.dataset.id;
     kok.innerHTML = `<div class="mk-ic"><div class="mk-bas"><h2>${D(a.baslik || ['Market', 'Shop'])}</h2><div class="mk-cuz">${a.paralar.map(p => `<span>${sembol(p)}<b>${S(c[p.id] || 0)}</b> ${D(p.ad)}</span>`).join('')}</div>
 <div class="mk-sv"><b>${SA()} ${x.n}</b><div><i style="width:${Math.round(x.oran * 100)}%"></i></div><small>${D(x.not)}</small></div><button class="mk-kapat" data-kapat aria-label="${Y('Kapat', 'Close')}">×</button></div>
-<div class="mk-liste"><p class="mk-lej">${['s', 'n', 'a', 'e'].map(k => `<span>${rozet(k)} ${D(KDN[k])}</span>`).join('')}</p>${a.gruplar.map(g => { const l = a.urunler.filter(u => u.grup === g.id); return `<h3>${D(g.ad)}</h3>${g.not ? `<p class="mk-not">${D(g.not)}</p>` : ''}<div class="mk-izgara${l.some(u => u.gorsel) ? ' mk-gi' : ''}">${l.map(kart).join('')}</div>`; }).join('')}<p class="mk-not">${D(a.nasil)}</p></div></div>`;
+<div class="mk-liste">${lej ? `<p class="mk-lej">${['s', 'n', 'a', 'e'].map(k => `<span>${rozet(k)} ${D(KDN[k])}</span>`).join('')}</p>` : ''}${a.gruplar.map(g => { const l = a.urunler.filter(u => u.grup === g.id && !(u.gizli && u.gizli()));   // gizli(): yalnız sahibine görünen ürün
+      return `<h3>${D(g.ad)}</h3>${g.not ? `<p class="mk-not">${D(g.not)}</p>` : ''}<div class="mk-izgara${l.some(u => u.gorsel) ? ' mk-gi' : ''}">${l.map(kart).join('')}</div>`; }).join('')}<p class="mk-not">${D(a.nasil)}</p></div></div>`;
     kok.querySelector('.mk-liste').scrollTop = y;
     const hedef = oid && kok.querySelector(`[data-id="${oid}"] button:not(:disabled)`); if (hedef) hedef.focus({ preventScroll: true });
   }
@@ -117,7 +118,7 @@
 .mk-im{position:absolute;left:7px;top:7px;width:30px;height:30px;padding:6px;border-radius:50%;background:rgba(18,10,38,.82);fill:#fff;fill-rule:evenodd}.mk-ok{background:#1b9c4b;box-shadow:0 0 0 2px #fff}.mk-nk{position:absolute;left:7px;bottom:7px;display:flex;gap:4px;padding:4px 6px;border-radius:9px;background:rgba(18,10,38,.72)}.mk-nk i{width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}.mk-nk .d{background:${r.vurgu || '#ffd166'};box-shadow:none}
 .mk-g .mk-ust{flex-wrap:wrap;gap:3px 6px}.mk-g .mk-ust b{flex:1 1 100%;line-height:1.2;overflow-wrap:anywhere}.mk-g .mk-ust em{flex:1 1 auto}.mk-g .mk-kd{align-self:center}.mk-g .mk-f{display:inline-block;white-space:normal}.mk-g .mk-dg button{padding-left:7px;padding-right:7px}
 .mk .mk-pi{display:inline-block;position:relative;width:20px;height:20px;margin-right:4px;vertical-align:-5px}.mk-pi i{position:absolute;left:5px;top:5px;margin:0!important}.mk-pi img{position:absolute;inset:0;width:100%;height:100%}.mk-pi.geldi i{visibility:hidden}.mk-dg button:disabled .mk-pi{opacity:.75}
-@media (min-width:640px) and (max-height:480px){.mk-gi{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:640px) and (max-height:480px){.mk-gi .mk-res{aspect-ratio:16/10}}
 @media (max-width:519px){.mk-gi{grid-template-columns:repeat(2,minmax(0,1fr))}.mk-gi .mk-iki{min-height:2.700em}
 .mk-gi>.mk-g:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;gap:6px 0}.mk-gi>.mk-g:last-child:nth-child(odd)>.mk-res{grid-row:1/3;align-self:start;border-radius:0 0 10px 0}.mk-gi>.mk-g:last-child:nth-child(odd)>.mk-ust{margin-top:9px}.mk-gi>.mk-g:last-child:nth-child(odd)>small{grid-column:1/-1;min-height:0}.mk-gi>.mk-g:last-child:nth-child(odd)>.mk-dg{grid-column:1/-1;flex-direction:row}.mk-gi>.mk-g:last-child:nth-child(odd)>.mk-dg>button{flex:1}}
 .mk-kart.yeni{animation:mkyeni .5s ease-out}@keyframes mkyeni{0%{background:${r.vurgu || '#ffd166'}}}@media (prefers-reduced-motion:reduce){.mk-kart.yeni{animation:none}}@media (max-width:560px){.mk-sv{flex-basis:100%}.mk h2{font-size:21px}}@media (max-height:430px){.mk-bas{padding-bottom:6px}.mk h3{margin:8px 0 6px}}`;
@@ -126,7 +127,7 @@
       for (const x of a.urunler.concat(a.paralar)) if (x.gorsel) { const i = new Image(); i.src = x.gorsel; sakla.push(i); }   // elde tutulur: alışverişte kart yeniden çizilince resim titremez
       kok.addEventListener('click', tikla); for (const o of ['pointerdown', 'pointerup', 'pointermove', 'mousedown', 'mouseup', 'mousemove', 'touchstart', 'touchmove', 'touchend', 'click', 'wheel', 'contextmenu']) kok.addEventListener(o, e => e.stopPropagation(), { passive: true });
     }
-    oncekiOdak = document.activeElement; M.acik = true; kok.classList.add('on'); ciz(); kok.querySelector('.mk-kapat').focus({ preventScroll: true }); if (a.acildi) a.acildi();
+    oncekiOdak = document.activeElement; M.acik = true; { const k = a.kayit(); lej = !k.lej; if (lej) { k.lej = 1; a.kaydet(); } } kok.classList.add('on'); ciz(); kok.querySelector('.mk-kapat').focus({ preventScroll: true }); if (a.acildi) a.acildi();
   }
   function kapat() { if (!M.acik) return; M.acik = false; kok.classList.remove('on'); if (oncekiOdak && oncekiOdak.focus && oncekiOdak !== document.body) oncekiOdak.focus({ preventScroll: true }); else if (document.activeElement) document.activeElement.blur(); if (a.kapandi) a.kapandi(); }
   for (const o of ['keydown', 'keyup', 'keypress']) K.addEventListener(o, tus, true);

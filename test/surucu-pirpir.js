@@ -18,6 +18,9 @@
   const ctr = e => { const r = e.getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }; };
   if (st === 'menu' && now - S.stT > 4000) { const c = ctr(el('bStart')); return { note: notes, a: 'click', x: c.x, y: c.y, log: 'tık: KOŞ' }; }
   if (st === 'over' && now - S.stT > 3500) { const c = ctr(el('bAgain')); return { note: notes, a: 'click', x: c.x, y: c.y, log: 'tık: TEKRAR' }; }
+  if (st === 'devam' && now - S.stT > 1500) { const c = ctr(el('bBitir')); return { note: notes, a: 'click', x: c.x, y: c.y, log: 'tık: BİTİR' }; }
+  const D = window.__ders && window.__ders();   // eğitim: istenen hareketi yapar
+  if (st === 'play' && D) { if (D.goster && !D.yapti) return { note: notes, a: 'key', k: [, 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'][Core.DERS[D.i].a], log: 'eğitim: ' + Core.DERS[D.i].ad }; return notes.length ? { note: notes } : null; }
   if (st === 'play') {
     const g = window.__game();
     // İnsan modeli: 0,2 sn'lik karar aralığı (hamleyi son kareye bırakmaz), 1,2 sn ileri bakış,

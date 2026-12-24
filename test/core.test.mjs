@@ -180,6 +180,38 @@ function runBot(seed, km, cfg, noPower) {
   g2.coins = 25; g2.earned = 5; g2.score = 80.7; g2.aktar(); ok(pr.wallet === 40 && pr.totalCoins === 30 && pr.best === 80, 'arka planda aktarılmadı'); g2.aktar(); ok(pr.wallet === 40, 'ışık iki kez sayıldı');
   g2.coins = 30; g2.score = 90; const ach = g2.earned; g2.die('low'); ok(pr.wallet === 10 + 30 + g2.earned && g2.newBest && pr.best === 90 && pr.runs === 1 && pr.recent.length === 1, `bitişte ${pr.wallet} ${g2.earned} ${ach}`);
   const g3 = new C.Game(6, pr), w = pr.wallet; g3.p.s = 400; g3.coins = 7; g3.die('cikis'); ok(pr.wallet === w + 7 + g3.earned && pr.recent.length === 1 && !g3.newBest, 'menüye çıkış'); ok(!!g, ''); }
+// eğitim: dört hareket, yanlışta engel yeniden gelir, beklerken kimse çarpılmaz; geçilince önü boşalır
+{ const ders = (gecikme, yanlis, gecSn) => {
+    const g = new C.Game(7, C.defaultProfile()), d = new C.Ders(g); let t = 0, acc = 0, ilk = -1, sonra = 0, n = 0, bitis = 0, gecti = null; const sira = [], yan = [];
+    for (let i = 0; i < 60 * 90 && !g.over && !(bitis && t > bitis + 1); i++) {
+      t += K.DT; acc += K.DT * d.kare(K.DT); let a = 0;
+      if (!d.bitti && d.goster && !d.yapti) { if (ilk < 0) ilk = t; if (t - ilk >= gecikme) { const w = C.DERS[d.i].a; a = yanlis && n++ % 2 === 0 ? w % 4 + 1 : w; ilk = -1; } } else ilk = -1;
+      if (gecSn && t > gecSn) d.son(true);
+      a = d.suz(a); if (a) sonra = a;
+      while (acc >= K.DT && !g.over) { g.step(K.DT, sonra); sonra = 0; acc -= K.DT; }
+      for (const e of g.events) { if (e.type === 'dersok') sira.push(e.a); if (e.type === 'dersyanlis') yan.push(e.a); if (e.type === 'dersbitti') { bitis = t; gecti = e.a; } } g.events.length = 0;
+    }
+    return { sira: sira.join(), yan: yan.length, bitis, gecti, olu: g.over, sendeleme: g.run.stumbles };
+  };
+  const D4 = 'sag,sol,yukari,asagi', h = ders(0.05), o = ders(0.8), y = ders(6), w = ders(0.5, true), u = ders(999), gec = ders(999, false, 3);
+  console.log(`eğitim: hızlı ${h.bitis.toFixed(1)} sn, orta ${o.bitis.toFixed(1)} sn, yavaş ${y.bitis.toFixed(1)} sn, yanlışlı ${w.bitis.toFixed(1)} sn (${w.yan} yanlış)`);
+  for (const [ad, r] of [['hızlı', h], ['orta', o], ['yavaş', y], ['yanlışlı', w]]) ok(r.sira === D4 && !r.olu && !r.sendeleme && r.gecti === false, `eğitim ${ad}: ${JSON.stringify(r)}`);
+  ok(h.bitis > 5 && o.bitis < 15 && w.yan === 4, `eğitim süresi ${h.bitis.toFixed(1)} / ${o.bitis.toFixed(1)}, yanlış ${w.yan}`); ok(!u.olu && !u.sendeleme && !u.bitis && u.sira === '', 'hareketsiz oyuncu eğitimde çarpıldı'); ok(gec.gecti === true && !gec.olu && gec.sira === '', 'eğitim geçilemedi');
+  const g = new C.Game(9, C.defaultProfile()), d = new C.Ders(g); d.son(true); g.world.ensure(g.p.s + 200); ok(!g.world.obs.some(q => q.s < g.p.s + g.v), 'geçince önünde engel kaldı'); }
+// devam et: çarpınca sonuç yazılmaz; dönünce sürer, vazgeçince aynı koşu bir kez yazılır; menüye çıkışta teklif yok
+{ const mk = () => { const g = new C.Game(12, C.defaultProfile()); g.teklif = true; g.world.ensure(400); g.p.s = 150; g.coins = 9; g.score = 777.6; g.die('low'); return g; };
+  const a = mk(); ok(a.over && a.askida === 'low' && a.profile.runs === 0 && a.profile.best === 0 && a.events.some(e => e.type === 'askida'), 'askıda sonuç yazıldı');
+  ok(a.surdur() && !a.over && a.devam && a.graceT > 1.5 && !a.surdur(), 'koşu sürmedi'); const s0 = a.p.s; for (let i = 0; i < 90; i++) a.step(K.DT, 0); ok(!a.over && a.p.s > s0 + 10, 'devamda hemen öldü');
+  a.die('high'); ok(a.over && !a.askida && a.profile.runs === 1 && a.profile.best >= 777, 'ikinci çarpışta koşu yazılmadı');
+  const b = mk(); b.bitir(); ok(b.over && b.profile.runs === 1 && b.profile.best === 777 && b.score === 777 && b.profile.top.length === 1, `vazgeçince ${b.profile.runs} ${b.profile.best} ${b.score}`); b.bitir(); ok(b.profile.runs === 1, 'koşu iki kez yazıldı');
+  const e = new C.Game(12, C.defaultProfile()); e.teklif = true; e.p.s = 90; e.die('cikis'); ok(!e.askida && e.over, 'menüye çıkışta teklif açıldı');
+  const f = new C.Game(12, C.defaultProfile()); f.teklif = true; f.world.ensure(200); f.world.obs = [{ id: 1, type: 'gap', s: 100, len: 8, lane: 0 }]; f.p.s = 103; f.die('gap'); ok(f.surdur() && f.p.s >= 110 && f.p.ground, 'boşluğun karşı kıyısına geçmedi'); }
+// günlük hediye: yedi gün sırayla, günde bir; kaçan gün sırayı sıfırlamaz, bozuk kayıt onarılır
+{ const pr = C.defaultProfile(), gun = i => new Date(Date.UTC(2026, 11, 1 + i)).toISOString().slice(0, 10), al = [];
+  for (const i of [0, 1, 5, 6, 20, 21, 22, 23]) { ok(C.hediyeVar(pr, gun(i)), 'hediye yok ' + i); const h = C.hediyeAl(pr, gun(i)); al.push(h.isik || 'm' + h.mucevher); ok(!C.hediyeVar(pr, gun(i)) && C.hediyeAl(pr, gun(i)) === null, 'aynı gün iki hediye'); }
+  ok(al.join() === '15,20,25,30,35,40,m1,15' && pr.wallet === 180 && pr.mucevher === 1, `hediye sırası ${al} ${pr.wallet} ${pr.mucevher}`);
+  const b = C.fixProfile({ hd: { sira: 'x', tarih: 5 } }), c = C.fixProfile({ hd: { sira: 9, tarih: '2026-12-24' } }); ok(C.hediyeVar(b, gun(3)) && C.HEDIYE[b.hd.sira] && C.HEDIYE[c.hd.sira] && !C.hediyeVar(c, '2026-12-24'), 'bozuk hediye kaydı');
+  ok(!C.buyCostume(Object.assign(C.defaultProfile(), { wallet: 99999 }), 'pilot'), 'hediye kostümü satın alındı'); }
 // çözünürlük: yavaşta iner, akıcıda çıkar, tutunamadıkça seyrek dener, sabit 30 karede bulanık bırakmaz
 { const cihaz = (taban, hiz, sn) => { const o = new C.Olcek(taban); let n = 0; const iz = []; for (let i = 0; i < sn; i++) { if (o.kare(hiz(o.o, i))) n++; iz.push(o.o); } return { o, n, iz }; };
   const guclu = cihaz(2, () => 60, 60); ok(guclu.o.o === 2 && guclu.n === 0, 'güçlü cihazda keskin kalmadı');

@@ -91,8 +91,10 @@
     },
     // ust: duraklatınca köşedeki göstergenin altına inmek için piksel. ana: geri tuşunun oyundan çıkabileceği ekran. gizlilik: [Türkçe, İngilizce] metin
     // kaynak satırı: düz yazı ya da [Türkçe, İngilizce]
-    kur({ menude, paylas, adres, kose, pay, ust, kaynak, gizlilik, ana, oyunda, geri: gk }) {   // geri: oyunun geri tuşuna özel cevabı, true dönerse Esc gönderilmez. oyunda: oynanan ekran (verilmezse menude'nin tersi)
-      anaMenude = ana || menude; oynaniyor = oyunda || (() => !menude()); oyunGeri = gk || null;
+    // ayarlar: ayar penceresinde oyunun kendi satırları. { ad:[tr,en], duzey:[oku,yaz] } 0-10 arası − ve +, { ad, anahtar:[oku,yaz] } açık/kapalı, { ad, is } düğme; gizli() true ise çıkmaz.
+    //   Düzey satırı varsa genel ses satırı kalkar ve genel ses tam açık sayılır. dar: köşede hep tek ayar düğmesi durur. pay: yer ya da oyunun kendi öğesi (paylaşma düğmesi onun içine girer)
+    kur({ menude, paylas, adres, kose, pay, ust, kaynak, gizlilik, ana, oyunda, geri: gk, ayarlar = [], dar }) {   // geri: oyunun geri tuşuna özel cevabı, true dönerse Esc gönderilmez. oyunda: oynanan ekran (verilmezse menude'nin tersi)
+      anaMenude = ana || menude; oynaniyor = oyunda || (() => !menude()); oyunGeri = gk || null; const kendiSes = ayarlar.some(x => x.duzey); if (kendiSes) { ses = 1; uygula(); }
       const stil = document.createElement('style');
       stil.textContent = `
 .ortak{position:fixed;z-index:40;display:none;gap:5px;align-items:center;font:600 13px system-ui,sans-serif;color:#fff}
@@ -106,7 +108,7 @@
 .ortak-p.genis>div{width:min(640px,100%)}.ortak-p header{display:flex;align-items:center;justify-content:space-between;gap:10px}.ortak-p h2{margin:0;font:700 20px/1.2 system-ui,sans-serif;color:#fff;text-shadow:none;letter-spacing:0}
 .ortak-p .sat{display:flex;align-items:center;gap:8px}.ortak-p .sat>span:first-child{flex:1}.ortak-p .sat b{min-width:34px;text-align:center;font-size:18px;font-variant-numeric:tabular-nums}
 .ortak-p button{font:600 15px system-ui,sans-serif;min-width:48px;min-height:48px;padding:0 14px;margin:0;border-radius:10px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;box-shadow:none}.ortak-p button.on{background:#ffd84a;border-color:#ffd84a;color:#241a10}.ortak-p button:focus-visible{outline:3px solid #7dffd9;outline-offset:2px}
-.ortak-p .iki{display:flex;gap:8px}.ortak-p .iki button{flex:1}.ortak-p small{opacity:.7;font-size:13px}.ortak-p .yz{overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;white-space:pre-line;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}`;
+.ortak-p .iki{display:flex;gap:8px}.ortak-p .izg{display:grid;gap:10px 22px;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}@media (max-height:520px) and (min-width:600px){.ortak-p .izg{grid-template-columns:1fr 1fr}.ortak-p.ayr>div{width:min(700px,100%)}}.ortak-p .iki button{flex:1}.ortak-p small{opacity:.7;font-size:13px}.ortak-p .yz{overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;white-space:pre-line;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}`;
       stil.textContent += '.dk{display:none}.dok .dk{display:inline}.dok .kl{display:none}';   // .kl yalnız klavyede, .dk yalnız dokunmatikte görünür
       document.head.appendChild(stil); document.body.classList.toggle('dok', dok);
       const yap = yer => { const d = document.createElement('div'); d.className = 'ortak'; d.dataset.dilsiz = ''; for (const k in yer) d.style[k] = /^[0-9.]+px$/.test(yer[k]) ? `calc(${yer[k]} + env(safe-area-inset-${k}, 0px))` : yer[k]; if (self !== top && yer.right && yer.bottom) d.style.right = '56px'; /* itch.io tam ekran düğmesi */ for (const o of ['pointerdown', 'mousedown', 'touchstart', 'click']) d.addEventListener(o, e => e.stopPropagation()); document.body.appendChild(d); return d; };
@@ -128,15 +130,19 @@
       const metin = (baslik, yz, donus) => ac(baslik, k => { el('div', yz, k).className = 'yz'; }, true, donus);
       const kaynakAc = donus => metin(en ? 'Credits' : 'Kaynaklar', kaynak.map(x => Array.isArray(x) ? x[en ? 1 : 0] : x).join('\n'), donus);
       const ayarAc = () => ac(en ? 'Settings' : 'Ayarlar', k => {
-        const s1 = el('div', '', k), s2 = el('div', '', k); s1.className = s2.className = 'sat';
-        el('span', en ? 'Language' : 'Dil', s1); dm(s1, 'Türkçe', () => { if (en) dilSec(); ayarAc(); }, !en); dm(s1, 'English', () => { if (!en) dilSec(); ayarAc(); }, en);
-        el('span', en ? 'Volume' : 'Ses düzeyi', s2); const az = dm(s2, '−', () => { sesSec(-0.1); n.textContent = Math.round(ses * 10); }), n = el('b', String(Math.round(ses * 10)), s2), cok = dm(s2, '+', () => { sesSec(0.1); n.textContent = Math.round(ses * 10); });
-        az.setAttribute('aria-label', en ? 'Quieter' : 'Sesi kıs'); cok.setAttribute('aria-label', en ? 'Louder' : 'Sesi aç');
-        const s3 = el('div', '', k); s3.className = 'iki'; if (kaynak) dm(s3, en ? 'Credits' : 'Kaynaklar', () => kaynakAc(ayarAc)); if (gizlilik) dm(s3, en ? 'Privacy' : 'Gizlilik', () => metin(en ? 'Privacy' : 'Gizlilik', gizlilik[en ? 1 : 0], ayarAc));
+        pencere.classList.add('ayr'); const z = el('div', '', k); z.className = 'izg';
+        const sat = a => { const s = el('div', '', z); s.className = 'sat'; el('span', a[en ? 1 : 0], s); return s; };
+        const duzey = (ad, oku2, yaz2) => { const s = sat(ad), sec = d => { yaz2(Math.min(10, Math.max(0, oku2() + d))); n.textContent = oku2(); }, az = dm(s, '−', () => sec(-1)), n = el('b', String(oku2()), s), cok = dm(s, '+', () => sec(1)); az.setAttribute('aria-label', ad[en ? 1 : 0] + ' −'); cok.setAttribute('aria-label', ad[en ? 1 : 0] + ' +'); };
+        const s1 = sat(['Dil', 'Language']); dm(s1, 'Türkçe', () => { if (en) dilSec(); ayarAc(); }, !en); dm(s1, 'English', () => { if (!en) dilSec(); ayarAc(); }, en);
+        if (!kendiSes) duzey(['Ses düzeyi', 'Volume'], () => Math.round(ses * 10), n => sesSec(n / 10 - ses));
+        for (const x of ayarlar) { if (x.is || x.gizli && x.gizli()) continue;
+          if (x.duzey) duzey(x.ad, ...x.duzey); else { const s = sat(x.ad); for (const b of [true, false]) dm(s, b ? (en ? 'On' : 'Açık') : (en ? 'Off' : 'Kapalı'), () => { x.anahtar[1](b); ayarAc(); }, x.anahtar[0]() === b); } }
+        for (const x of ayarlar) if (x.is) { const s = el('div', '', z); s.className = 'iki'; dm(s, x.ad[en ? 1 : 0], () => { kapatPencere(); x.is(); }); }
+        const s3 = el('div', '', z); s3.className = 'iki'; if (kaynak) dm(s3, en ? 'Credits' : 'Kaynaklar', () => kaynakAc(ayarAc)); if (gizlilik) dm(s3, en ? 'Privacy' : 'Gizlilik', () => metin(en ? 'Privacy' : 'Gizlilik', gizlilik[en ? 1 : 0], ayarAc));
         if (surum) el('small', 'v' + surum, k);
       });
       const ayar = dg(kutu, ayarAc); ayar.className = 'ayar'; ayar.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 12h3M12 12h8M4 17h9M18 17h2"/><circle cx="15.500" cy="7" r="2.300"/><circle cx="9.500" cy="12" r="2.300"/><circle cx="15.500" cy="17" r="2.300"/></svg>';
-      const darMi = () => dok || innerWidth < 720 || innerHeight < 480;   // parmakla oynanırken ve küçük pencerede köşede tek ayar düğmesi durur
+      const darMi = () => dar || dok || innerWidth < 720 || innerHeight < 480;   // parmakla oynanırken ve küçük pencerede köşede tek ayar düğmesi durur
       let kay = null;   // sürüm yazısı: dokununca hazır varlıkların kaynakları açılır
       if (surum) {
         const v = kaynak ? kay = dg(kutu, () => kaynakAc()) : kutu.appendChild(document.createElement('span'));
@@ -148,12 +154,13 @@
       dg(kutu, () => sesSec(-0.1)).textContent = '-';
       const sy = document.createElement('span'); kutu.appendChild(sy);
       dg(kutu, () => sesSec(0.1)).textContent = '+';
-      const pk = yap(pay || { right: '8px', bottom: '8px' }); let kop = 0;
+      const pk = pay instanceof Element ? pay : yap(pay || { right: '8px', bottom: '8px' }); let kop = 0;
       const pb = dg(pk, async () => {
         const t = T(paylas()), s = t + ' ' + adres; kop = performance.now() + 2000;
         if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ text: t, url: adres }); return; } catch (e) { if (e.name === 'AbortError') return; } }
         try { await navigator.clipboard.writeText(s); } catch (e) { const a = document.createElement('textarea'); a.value = s; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); }
       });
+      if (pk === pay) { pb.className = 'btn alt'; pb.tabIndex = 0; }
       function sesSec(d) { ses = Math.min(1, Math.max(0, Math.round((ses + d) * 10) / 10)); sakla('ses', String(ses)); uygula(); yaz(); }
       function yaz() { if (kay) kay.textContent = 'v' + surum + (en ? ' · credits' : ' · kaynaklar'); dil.textContent = en ? 'Türkçe' : 'English'; const gz = kutu.querySelector('.giz'); if (gz) gz.textContent = en ? 'Privacy' : 'Gizlilik'; ayar.setAttribute('aria-label', en ? 'Settings' : 'Ayarlar'); sy.textContent = (en ? 'Volume ' : 'Ses ') + Math.round(ses * 10); document.documentElement.lang = en ? 'en' : 'tr'; }
       yaz(); gez(document.body); gozcu.observe(document.body, { subtree: true, childList: true, characterData: true });
