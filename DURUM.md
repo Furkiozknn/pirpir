@@ -308,8 +308,10 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 - İngilizcede Türkçe kalan koşu yazıları çevrildi: mıknatıs, kalkan, çift puan, hız patlaması ve coşku göstergesi.
 
 ## Android paketi (23.12.2026)
-- Paket adı `io.github.furkiozknn.pirpir`, v0.16.1, sürüm kodu 1. Kaynak bu deponun dışında, `D:\Claude Code\android` klasöründe; oyun dosyaları buradan kopyalanır. Oyun tarafındaki kancalar: `Ortak.geri()`, `Ortak.oyunda`, `window.GIZLILIK`.
-- Tablet (Galaxy Tab A7, Android 12) denemesi v0.15.1 ile 37/37, v0.16.1 ile 38/38: temiz kurulum, uçak kipinde ilk açılış, geri tuşu, arka plan, zorla kapatma, güncelleme, döndürme, kenar kaydırması, çentik payı, büyük yazı, paylaşma, İngilizce. 20 dakikada 60 kare/sn, 31 derecenin altında.
+- Paket adı `io.github.furkiozknn.pirpir`, v0.17.0, sürüm kodu 1. Kaynak bu deponun dışında, `D:\Claude Code\android` klasöründe; oyun dosyaları buradan kopyalanır. Oyun tarafındaki kancalar: `Ortak.geri()`, `Ortak.oyunda`, `window.GIZLILIK`.
+- Tablet (Galaxy Tab A7, Android 12) denemesi v0.15.1 ile 37/37, v0.16.1 ve v0.17.0 ile 38/38: temiz kurulum, uçak kipinde ilk açılış, geri tuşu, arka plan, zorla kapatma, güncelleme, döndürme, kenar kaydırması, çentik payı, büyük yazı, paylaşma, İngilizce. 20 dakikada 60 kare/sn, 31 derecenin altında.
+- v0.17.0 kablosuz tablette denendi: uçak kipi adımı atlandı (pakette internet izni zaten yok). AAB, Google'ın aracıyla (bundletool) parçalara ayrılıp kuruldu, oyun ve market açıldı.
+- Google Play'e yüklenecekler tek klasörde: `D:\Claude Code\android\pirpir\yukleme`. `python -X utf8 yukleme.py pirpir` klasörü yeniden kurar ve Google'ın koşullarına göre denetler. Eksik: gizlilik sayfasının yayını.
 - Elde denenemeyen: gelen arama, dar ve çentikli gerçek telefon, kulaklık çıkınca ses.
 
 ## v0.15.2 (23.12.2026)
@@ -334,3 +336,4 @@ türdeşlerin yanında açıkça bir prototip gibi duruyor; oynanış döngüsü
 - İlk kalp kaybında "bir daha çarparsan koşu biter" yazısı; ilk 15 saniyede bir hız patlaması ya da mıknatıs.
 - 1.200 ışık ve üstü kostümlere parça ya da efekt; ilk koşularda bir mücevher garanti.
 - Çarpansız mesafe rekoru ana ekranda; 10 başarım + rütbe 20 için "tamamlandı" ekranı; harcamayana rozet.
+- 540 px genişlikte "COŞKU! Daha hızlı, daha çok puan" yazısı iki kenara dayanıyor (kesilmiyor): `#banner` için yan boşluk.
