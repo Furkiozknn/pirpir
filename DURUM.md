@@ -347,6 +347,8 @@ Baştan sona denetim ve rakip karşılaştırmasından çıkan liste (kullanıc�
 
 **Tanıtım resimleri.** `yayin-gorsel/` (itch.io kapağı, GitHub afişi, dört ekran, ikon) yeni Pırpır ve yeni logoyla yenilendi; itch.io'ya yayınla birlikte yüklenir.
 
+**Hikâye videosu (test ekibi çağrısı).** `D:\Claude Code\android\pirpir\hikaye\pirpir-hikaye.mp4`: 15 sn, 1080×1920, görüntü 0.18.0'ın kendisi. Son sahnede bağlantı çıkartması için boş yer var (ekranın 1390-1560 pikseli arası, hiçbir sahnede yazı yok). Yeniden üretmek için aynı klasörde `hikaye.mjs` (çekim), `sahne.js` (kurulu sahneler, yazılar), `kur.py` (geçiş, ses). Hiçbir yerde paylaşılmadı.
+
 **Denenen (bilgisayar)**
 - `core.test.mjs` (ders, devam, hediye testleri eklendi), sekiz oyuncu profili, ekonomi ve tavan benzetimi: hepsi geçti, zorluk değişmedi.
 - Yedi ekran boyunda iki dilde bütün ekranlar: taşan yazı ve çevrilmemiş metin yok. Ders dik, yatay ve klavyeyle; yeni oyuncu gerçek tuş girdisiyle: ders 8 sn, ilk güç 11, ilk mücevher 16 sn sonra.
@@ -354,6 +356,7 @@ Baştan sona denetim ve rakip karşılaştırmasından çıkan liste (kullanıc�
 
 ## Sonraki güncelleme (liste, 24.12.2026)
 
+- Kuşun gölgesi hız ışığının üstüne çiziliyor, parlak ışığın içinde kısa süre gri leke görünüyor. Parçacıklar gölgeden sonra çizilmeli (`renderOrder`); küçük, yalnız görüntü.
 - 10 başarım + rütbe 20 için "tamamlandı" ekranı; harcamayana rozet.
 - Geç oyun: 5 km'den sonra yeni dizilimler.
 - `--para` paketi yeniden istenirse `android/pirpir/para.js` yeni koşu sonu ekranına uyarlanmalı; oyunun kendi Devam et'i ile reklamlı devam aynı anda durmamalı.
