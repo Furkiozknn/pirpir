@@ -218,5 +218,15 @@ function runBot(seed, km, cfg, noPower) {
   const orta = cihaz(2, o => Math.min(60, 60 * 1.3 ** 2 / (o * o)), 600); ok(orta.iz.slice(20).every(x => x > 0.95 && x < 1.75) && orta.n < 24, `orta cihaz ${orta.n} değişim, son ${orta.o.o.toFixed(2)}`);
   const zayif = cihaz(1.5, o => Math.min(60, 26 / (o * o)), 120); ok(zayif.iz[8] < 0.95 && zayif.o.o >= 0.5, `zayıf cihaz ${zayif.o.o.toFixed(2)}`);
   const pil = cihaz(2, () => 30, 60); ok(pil.o.o === 1 && pil.o.sabit, `sabit 30 kare ${pil.o.o}`); ok(new C.Olcek(2, 0.9).o === 0.9 && new C.Olcek(1, 1.8).o === 1, 'son ölçek'); }
+// aynı koşuda kazanılan başarımların yazısı İngilizcede bütünüyle çevrilir
+{ const oku = f => fs.readFileSync(path.join(dir, '..', f), 'utf8').replace(/\r\n/g, '\n'), w = {}, ortak = oku('ortak.js'), son = ortak.indexOf('  const P = CanvasRenderingContext2D');
+  ok(son > 0, 'ortak.js içinde çeviri bölümü bulunamadı');
+  new Function('window', oku('ceviri.js'))(w);
+  const T = dokunma => new Function('window', 'document', 'localStorage', 'matchMedia', 'navigator', ortak.slice(0, son).replace(/^\(function \(\) \{$/m, 'return (function () {') + ' return T; })()')(w, {}, { getItem: k => k === 'fo_dil' ? 'en' : null }, () => ({ matches: dokunma }), { language: 'en-US' });
+  const yazi = [...html.matchAll(/toast\(('Başarım: ' \+ (\w+)\.newAch\.join\([^)]*\))\)/g)], adlar = C.ACH.map(a => a.name), ing = Object.fromEntries(w.CEVIRI);
+  ok(yazi.length === 2, 'başarım yazısı ' + yazi.length + ' yerde');
+  for (const [, ifade, ad] of yazi) for (const n of [1, 2, adlar.length]) for (const d of [false, true]) {
+    const s = T(d)(new Function(ad, 'return ' + ifade)({ newAch: adlar.slice(0, n) }));
+    ok(s.startsWith('Achievement: ') && adlar.slice(0, n).every(a => ing[a] && s.includes(ing[a]) && !s.includes(a)), `${n} başarım İngilizcede: ${s}`); } }
 console.log(`${fails === 0 ? 'TÜM TESTLER GEÇTİ' : fails + ' HATA'}  (${((Date.now() - t0) / 1000).toFixed(1)} sn)`);
 process.exit(fails ? 1 : 0);
