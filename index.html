@@ -1761,7 +1761,7 @@ function startRun(mode, egit) {   // egit: ayarlardan açılan "Nasıl oynanır?
 function toMenu() { menuKur(); setState('menu'); testHediyesi(); }
 // Koşuyu yarıda bırakma: toplanan ışık, görevler ve rekor kayda geçer. Kısa koşu listeye ve koşu sayısına girmez.
 function birak() { const g = kosu; if (g && !g.over) { if (g.dist() >= 100) g.die('cikis'); else g.aktar(); g.events.length = 0; save(); } return g; }
-function cik() { const g = birak(); toMenu(); if (g && g.newAch && g.newAch.length) toast('Başarım: ' + g.newAch.join(', ')); }
+function cik() { const g = birak(); toMenu(); if (g && g.newAch && g.newAch.length) toast('Başarım: ' + g.newAch.join(' · ')); }
 function bastan() { birak(); startRun(); }
 function biriktir() { if (kosu && (!kosu.over || kosu.askida)) kosu.aktar(); save(); }   // uygulama arka planda kapatılabilir
 
@@ -1895,7 +1895,7 @@ function showOver() { setTimeout(fitOvl, 0);
   $('oReason').textContent = R[game.reason] || '';
   $('oScore').textContent = game.score.toLocaleString('tr-TR'); $('oDist').textContent = fmt(game.dist()) + ' m'; $('oCoins').textContent = game.coins + (game.earned ? ' +' + game.earned : '');
   $('oBest').textContent = game.dayKey && profile.dayRun ? (game.dayBest ? 'Bugünün en iyisi!' : 'Bugün en iyi: ' + fmt(profile.dayRun.best)) : rekor ? 'Eski rekorun: ' + fmt(game.best0) : game.best0 > 0 ? 'En iyi: ' + fmt(profile.best) : '';
-  if (game.newAch && game.newAch.length) toast('Başarım: ' + game.newAch.join(', '));
+  if (game.newAch && game.newAch.length) toast('Başarım: ' + game.newAch.join(' · '));
   $('oMis').innerHTML = misHtml(profile.missions, profile.daily);
   shopYaz(); setState('over'); sfx(rekor ? 'rekor' : 'sonuc');
 }
